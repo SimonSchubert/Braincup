@@ -25,7 +25,7 @@ play-review = "2.0.2"
 play-games = "22.1.0"
 paparazzi = "2.0.0-alpha05.1"
 coil = "3.6.3"
-ktor = "3.6.1"
+ktor = "3.6.2"
 
 [libraries]
 compose-runtime = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "compose-multiplatform" }
