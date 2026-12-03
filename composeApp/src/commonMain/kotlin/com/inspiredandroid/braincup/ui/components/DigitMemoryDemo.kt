@@ -116,6 +116,7 @@ fun DigitMemoryDemo(modifier: Modifier = Modifier) {
                     fontWeight = FontWeight.Bold,
                     color = if (solveAnswered) SuccessGreen else MaterialTheme.colorScheme.onSurface,
                 )
+
                 else -> {
                     val display = if (phase == DemoPhase.MEMORIZE) Sequence else Sequence.take(typed)
                     DigitMemorySlots(

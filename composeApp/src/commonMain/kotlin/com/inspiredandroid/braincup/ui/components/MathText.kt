@@ -208,8 +208,11 @@ fun String.withFormulaColors(
                         figureRole == FigureRole.WORKING -> working
                         else -> given
                     }
+
                     figureRole == FigureRole.ANSWER -> answer
+
                     figureRole == FigureRole.WORKING -> working
+
                     else -> given
                 }
                 withStyle(SpanStyle(color = role, fontWeight = FontWeight.Bold)) { append(text) }
@@ -249,6 +252,17 @@ fun String.withFormulaColors(
 private val AnswerValue = Regex("""[-+]?\d+(?:[.,]\d+)?(?:/\d+)?[%\u00B2\u00B3]?""")
 
 /**
+ * Whether this line works something out and says what it comes to, as opposed to asking, restating
+ * or relating two things.
+ *
+ * The public face of [answerTailStart], for the callers that only need to know *that* a line
+ * settles its own answer: [withFormulaColors] hands such a line the green itself and stops the
+ * figure beside it naming a second one, and the content tests need the same question answered the
+ * same way rather than each re-deriving it from the punctuation.
+ */
+fun String.statesItsResult(): Boolean = answerTailStart() != null
+
+/**
  * Where the answer begins in a formula that ends in one, or null when nothing on the card is one.
  *
  * A taught formula states its result - "7 + 3 = 10" - and that result is the same number the
@@ -267,17 +281,6 @@ private val AnswerValue = Regex("""[-+]?\d+(?:[.,]\d+)?(?:/\d+)?[%\u00B2\u00B3]?
  *   alone. A tight-slash fraction counts as one value: "3/5 + 1/5 = 4/5" answers with 4/5.
  * - **An already-tagged tail is left to its tag**, which is how a resolved `{c:}` keeps working.
  */
-/**
- * Whether this line works something out and says what it comes to, as opposed to asking, restating
- * or relating two things.
- *
- * The public face of [answerTailStart], for the callers that only need to know *that* a line
- * settles its own answer: [withFormulaColors] hands such a line the green itself and stops the
- * figure beside it naming a second one, and the content tests need the same question answered the
- * same way rather than each re-deriving it from the punctuation.
- */
-fun String.statesItsResult(): Boolean = answerTailStart() != null
-
 private fun String.answerTailStart(): Int? {
     if (contains('?')) return null
     val equals = indexOf('=')

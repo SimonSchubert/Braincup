@@ -54,6 +54,7 @@ internal fun ColumnScope.ColoredShapesContent(
                 onClick = { onAnswer(button.value) },
                 value = button.value,
             )
+
             AnswerFeedbackState.WRONG -> PrismTile(
                 face = MaterialTheme.colorScheme.errorContainer,
                 modifier = Modifier.size(56.dp),
@@ -69,6 +70,7 @@ internal fun ColumnScope.ColoredShapesContent(
                     FeedbackCornerMark(button.state, size = 16.dp, alignment = Alignment.TopEnd)
                 }
             }
+
             AnswerFeedbackState.CORRECT -> PrismTile(
                 face = SuccessGreen,
                 modifier = Modifier.size(56.dp),
@@ -84,6 +86,7 @@ internal fun ColumnScope.ColoredShapesContent(
                     FeedbackCornerMark(button.state, size = 16.dp, alignment = Alignment.TopEnd)
                 }
             }
+
             AnswerFeedbackState.DIMMED -> Box(
                 modifier = Modifier.size(56.dp).alpha(0.3f),
                 contentAlignment = Alignment.Center,

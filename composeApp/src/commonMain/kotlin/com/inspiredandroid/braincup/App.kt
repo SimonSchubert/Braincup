@@ -114,8 +114,11 @@ fun App(
     val resolvedColorScheme = when (themeMode) {
         ThemeMode.SYSTEM -> systemColorSchemeProvider?.invoke(systemDark)
             ?: if (systemDark) DarkColorScheme else LightColorScheme
+
         ThemeMode.LIGHT -> LightColorScheme
+
         ThemeMode.DARK -> DarkColorScheme
+
         ThemeMode.OLED -> OledColorScheme
     }
 

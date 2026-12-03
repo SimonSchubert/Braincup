@@ -41,10 +41,13 @@ class LearnContentTextTest {
     /** A run of catalog text: notation reads as authored, words come from the resource. */
     private fun CatalogText.text(): String = when (this) {
         is CatalogText.Value -> text
+
         is CatalogText.Words -> res.text()
+
         is CatalogText.Counted -> runBlocking {
             getPluralString(getSystemResourceEnvironment(), res, count, count)
         }
+
         is CatalogText.Formatted -> runBlocking {
             getString(getSystemResourceEnvironment(), res, *args.toTypedArray())
         }
@@ -72,6 +75,7 @@ class LearnContentTextTest {
                     explanation = step.explanation.text(),
                     answer = step.options[step.correctIndex].text(),
                 )
+
                 is LessonStep.Numeric -> Question(
                     where = "${lesson.id} step $index",
                     formula = step.formula?.text(),
@@ -79,6 +83,7 @@ class LearnContentTextTest {
                     explanation = step.explanation.text(),
                     answer = step.answer,
                 )
+
                 else -> null
             }
         }
@@ -187,13 +192,16 @@ class LearnContentTextTest {
                 when (step) {
                     is LessonStep.Concept ->
                         check(where, step.visual, listOfNotNull(step.formula?.text(), step.body.text()))
+
                     is LessonStep.Worked ->
                         check(where, step.visual, listOf(step.problem.text()) + step.lines.texts())
+
                     is LessonStep.Choice -> check(
                         where,
                         step.visual,
                         listOfNotNull(step.formula?.text(), step.question.text(), step.explanation.text()),
                     )
+
                     is LessonStep.Numeric -> check(
                         where,
                         step.visual,
@@ -431,6 +439,7 @@ class LearnContentTextTest {
             val travel = if (hopSteps.isNotEmpty()) hopSteps.sum() else jump
             if (travel == 0) emptySet() else setOf(abs(travel).toString())
         }
+
         // A gauge only gives its reading away when the needle parks on a *numbered* mark. The
         // point of an unnumbered tick is that the learner has to work out what it is worth, which
         // is the whole of what a scale-reading lesson teaches, and the rest of the numbers on the
@@ -439,13 +448,16 @@ class LearnContentTextTest {
             val onANumber = (0..ticks).any { isNumbered(it) && valueAt(it) == value }
             if (onANumber) setOf(value.toString()) else emptySet()
         }
+
         else -> emptySet()
     }
 
     private fun LearnVisual.readableValues(): Set<String> = when (this) {
         is LearnVisual.Counters -> setOf("${groups.sum()}")
+
         // Two frames filling to fifteen have already done the regrouping the question asks for.
         is LearnVisual.TenFrame -> setOf("${filled + added}")
+
         // Hops are the working, and the working ends on the answer whether or not it is labelled:
         // the tick it lands on can be read off an axis that numbers every tick.
         is LearnVisual.NumberLine -> {
@@ -458,11 +470,13 @@ class LearnContentTextTest {
                 addAll(compare.map { it.toString() })
             }
         }
+
         is LearnVisual.PlaceValue -> buildSet {
             add("${tens * 10 + ones}")
             compare?.let { (t, o) -> add("${t * 10 + o}") }
             plus?.let { (t, o) -> add("${t * 10 + o}") }
         }
+
         // An array prints its own row count in words, which for a division is the answer, and its
         // remainder sits under it in the shape the option is written in.
         is LearnVisual.ArrayDots -> buildSet {
@@ -470,15 +484,20 @@ class LearnContentTextTest {
             add("$rows")
             if (leftover > 0) add("$rows r $leftover")
         }
+
         // The cell count only. A grid's side labels are the dimensions the question already
         // states, and counting them as "drawn" made a 3 x 3 grid look like it was offering a
         // choice between 3 and 9 rather than answering with the 9.
         is LearnVisual.AreaGrid -> setOf("${cols * rows}")
+
         // A ladder is drawn to be continued, so its terms are what it hands over, not where it
         // stops - but a term that is itself an option has been handed over all the same.
         is LearnVisual.Steps -> terms.map { it.toString() }.toSet()
+
         is LearnVisual.Coins -> setOf("${values.sum()}")
+
         is LearnVisual.Tally -> setOf("$count")
+
         else -> emptySet()
     }
 

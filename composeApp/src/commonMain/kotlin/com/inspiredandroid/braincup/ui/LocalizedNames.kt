@@ -11,12 +11,19 @@ import org.jetbrains.compose.resources.stringResource
 @Composable
 fun GameColor.localizedName(): String = when (this) {
     GameColor.RED -> stringResource(Res.string.color_red)
+
     GameColor.GREEN -> stringResource(Res.string.color_green)
+
     GameColor.BLUE -> stringResource(Res.string.color_blue)
+
     GameColor.PURPLE -> stringResource(Res.string.color_purple)
+
     GameColor.YELLOW -> stringResource(Res.string.color_yellow)
+
     GameColor.ORANGE -> stringResource(Res.string.color_orange)
+
     GameColor.TURQUOISE -> stringResource(Res.string.color_turquoise)
+
     // The accessible palette repaints ROSA as the achromatic slot (black on light backgrounds,
     // near-white on dark), so calling it "pink" would contradict the shape on screen.
     GameColor.ROSA -> when {
@@ -24,6 +31,7 @@ fun GameColor.localizedName(): String = when (this) {
         isDarkColorScheme -> stringResource(Res.string.color_white)
         else -> stringResource(Res.string.color_black)
     }
+
     GameColor.GREY_LIGHT -> stringResource(Res.string.color_light_grey)
 }.uppercase()
 

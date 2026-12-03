@@ -67,6 +67,7 @@ private fun SimonPad(
         SequenceCellType.TAPPED,
         SequenceCellType.MISSED,
         -> true
+
         SequenceCellType.WRONG,
         SequenceCellType.INACTIVE,
         -> false

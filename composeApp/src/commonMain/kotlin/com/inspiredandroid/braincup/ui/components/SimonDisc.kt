@@ -52,18 +52,21 @@ internal fun simonQuadrantShape(quadrant: SimonQuadrant) = GenericShape { size, 
             arcTo(Rect(0f, 0f, 2 * w, 2 * w), startAngleDegrees = -90f, sweepAngleDegrees = -90f, forceMoveTo = false)
             close()
         }
+
         SimonQuadrant.TOP_RIGHT -> {
             moveTo(0f, w)
             lineTo(0f, 0f)
             arcTo(Rect(-w, 0f, w, 2 * w), startAngleDegrees = -90f, sweepAngleDegrees = 90f, forceMoveTo = false)
             close()
         }
+
         SimonQuadrant.BOTTOM_LEFT -> {
             moveTo(w, 0f)
             lineTo(0f, 0f)
             arcTo(Rect(0f, -w, 2 * w, w), startAngleDegrees = 180f, sweepAngleDegrees = -90f, forceMoveTo = false)
             close()
         }
+
         SimonQuadrant.BOTTOM_RIGHT -> {
             moveTo(0f, 0f)
             lineTo(w, 0f)

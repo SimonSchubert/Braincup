@@ -129,11 +129,13 @@ fun ChessSquare(
                     .matchParentSize()
                     .background(ChessCaptureTint),
             )
+
             ChessSquareTarget.Stalemate -> Box(
                 modifier = Modifier
                     .matchParentSize()
                     .background(ChessDrawTint),
             )
+
             ChessSquareTarget.None, ChessSquareTarget.LegalEmpty -> Unit
         }
         content()
@@ -143,11 +145,13 @@ fun ChessSquare(
                     .size(markerSize)
                     .background(ChessLegalDot),
             )
+
             ChessSquareTarget.Stalemate -> Box(
                 modifier = Modifier
                     .size(markerSize)
                     .background(ChessDrawDot),
             )
+
             ChessSquareTarget.None, ChessSquareTarget.Capture -> Unit
         }
     }

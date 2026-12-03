@@ -143,12 +143,16 @@ fun GameScreen(
     // Wordle) have no clock at all. Everything else gets the 60s countdown.
     val needsProgressBar = when (gameUiState) {
         is VisualMemoryUiState -> gameUiState.phase == VisualMemoryGame.Phase.MEMORIZING
+
         is SpotTheNewUiState -> gameUiState.phase == SpotTheNewGame.Phase.MEMORIZING
+
         // A level with no clock, but its block is a paced stream that runs past a minute, so the
         // bar tracks the block instead of a countdown. Kept for every phase, empty at the lead-in
         // and full at the result, so the arena never jumps as the block starts and ends.
         is NBackUiState -> true
+
         is UntimedUiState -> false
+
         else -> true
     }
 
@@ -178,56 +182,98 @@ fun GameScreen(
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
             when (gameUiState) {
                 is MentalCalculationUiState -> MentalCalculationContent(gameUiState, onAnswer)
+
                 is QuickSumUiState -> QuickSumContent(gameUiState, onAnswer)
+
                 is HeadCountUiState -> HeadCountContent(gameUiState, onAnswer)
+
                 is BubbleSumUiState -> BubbleSumContent(
                     uiState = gameUiState,
                     liveFrames = bubbleSumFrames,
                     onAnswer = onAnswer,
                     onArenaSize = onBubbleSumArenaSize,
                 )
+
                 is ChainCalculationUiState -> ChainCalculationContent(gameUiState, onAnswer, onGiveUp)
+
                 is MissingOperatorsUiState -> MissingOperatorsContent(gameUiState, onAnswer, onGiveUp)
+
                 is FractionCalculationUiState -> FractionCalculationContent(gameUiState, onAnswer, onGiveUp)
+
                 is ColoredShapesUiState -> ColoredShapesContent(gameUiState, onAnswer)
+
                 is SherlockCalculationUiState -> SherlockCalculationContent(gameUiState, onAnswer, onGiveUp)
+
                 is ValueComparisonUiState -> ValueComparisonContent(gameUiState, onAnswer)
+
                 is AnomalyPuzzleUiState -> AnomalyPuzzleContent(gameUiState, onAnswer)
+
                 is PathFinderUiState -> PathFinderContent(gameUiState, onAnswer)
+
                 is MiniSudokuUiState -> MiniSudokuContent(gameUiState, onAnswer)
+
                 is LightsOutUiState -> LightsOutContent(gameUiState, onAnswer, onGiveUp)
+
                 is SlidingPuzzleUiState -> SlidingPuzzleContent(gameUiState, onAnswer, onGiveUp)
+
                 is TowerOfHanoiUiState -> TowerOfHanoiContent(gameUiState, onAnswer, onGiveUp)
+
                 is ShikakuUiState -> ShikakuContent(gameUiState, onAnswer, onGiveUp)
+
                 is NurikabeUiState -> NurikabeContent(gameUiState, onAnswer, onGiveUp)
+
                 is CatQueensUiState -> CatQueensContent(gameUiState, onAnswer, onGiveUp)
+
                 is KnotUiState -> KnotContent(gameUiState, onAnswer, onGiveUp)
+
                 is SoloChessUiState -> SoloChessContent(gameUiState, onAnswer, onGiveUp)
+
                 is PrismClearUiState -> PrismClearContent(gameUiState, onAnswer)
+
                 is SchulteTableUiState -> SchulteTableContent(gameUiState, onAnswer)
+
                 is PatternSequenceUiState -> PatternSequenceContent(gameUiState, onAnswer)
+
                 is VisualMemoryUiState -> VisualMemoryContent(gameUiState, onAnswer)
+
                 is SpotTheNewUiState -> SpotTheNewContent(gameUiState, onAnswer)
+
                 is GhostGridUiState -> GhostGridContent(gameUiState, onAnswer)
+
                 is SimonSaysUiState -> SimonSaysContent(gameUiState, onAnswer)
+
                 is ColorConfusionUiState -> ColorConfusionContent(gameUiState, onAnswer)
+
                 is FlockUiState -> FlockContent(gameUiState, onAnswer)
+
                 is RailYardUiState -> RailYardContent(gameUiState, onAnswer, railYardTrains)
+
                 is TrioUiState -> TrioContent(gameUiState, onAnswer, onGiveUp)
+
                 is OrbitTrackerUiState -> OrbitTrackerContent(
                     uiState = gameUiState,
                     livePositions = orbitBallPositions,
                     onAnswer = onAnswer,
                 )
+
                 is FlashCrowdUiState -> FlashCrowdContent(gameUiState, onAnswer)
+
                 is MentalRotationsUiState -> MentalRotationsContent(gameUiState, onAnswer)
+
                 is MentalFlexUiState -> MentalFlexContent(gameUiState, onAnswer)
+
                 is RuleShiftUiState -> RuleShiftContent(gameUiState, onAnswer)
+
                 is MiniChessUiState -> MiniChessContent(gameUiState, onAnswer)
+
                 is MiniCheckersUiState -> MiniCheckersContent(gameUiState, onAnswer)
+
                 is FlagsUiState -> FlagsContent(gameUiState, onAnswer)
+
                 is DigitMemoryUiState -> DigitMemoryContent(gameUiState, onAnswer)
+
                 is NBackUiState -> NBackContent(gameUiState, onAnswer)
+
                 is WordleUiState -> WordleContent(
                     uiState = gameUiState,
                     onAnswer = onAnswer,
@@ -235,6 +281,7 @@ fun GameScreen(
                     inSessionMode = inSessionMode,
                     onFinishedAction = onWordleFinishedAction,
                 )
+
                 is BullsAndCowsUiState -> BullsAndCowsContent(
                     uiState = gameUiState,
                     onAnswer = onAnswer,
@@ -302,6 +349,7 @@ private fun GameProgressBar(
                 modifier = modifier,
             )
         }
+
         gameUiState is SpotTheNewUiState &&
             gameUiState.phase == SpotTheNewGame.Phase.MEMORIZING -> {
             MemorizeTimeProgressBar(
@@ -310,13 +358,16 @@ private fun GameProgressBar(
                 modifier = modifier,
             )
         }
+
         gameUiState is NBackUiState -> {
             TimeProgressIndicator(progress = { gameUiState.blockProgress }, modifier = modifier)
         }
+
         gameUiState is SchulteTableUiState -> {
             val elapsed by elapsedTime.collectAsStateWithLifecycle()
             StopwatchDisplay(elapsedMillis = elapsed, modifier = modifier)
         }
+
         else -> {
             val remaining = timeRemaining.collectAsStateWithLifecycle()
             TimeProgressIndicator(

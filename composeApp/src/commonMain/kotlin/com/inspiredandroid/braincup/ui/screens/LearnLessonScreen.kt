@@ -249,7 +249,9 @@ fun LearnLessonScreenContent(
         LearnStepColumn {
             when (step) {
                 is LessonStep.Concept -> ConceptStep(step)
+
                 is LessonStep.Worked -> WorkedStep(step, revealedLines)
+
                 is LessonStep.Choice -> {
                     // Answers are recorded as the text the learner tapped, so the options are
                     // resolved once here and the step below works in plain strings.
@@ -368,6 +370,7 @@ private fun ColumnScope.LessonActionBar(
  */
 private fun LessonAnswer.visualAnswer(correctValue: String): VisualAnswer? = when (this) {
     LessonAnswer.Unanswered -> null
+
     // A revealed answer is still the answer, so the figure marks it the way it marks a found one.
     // What was guessed on the way there is no longer what the picture is about.
     is LessonAnswer.Correct, is LessonAnswer.Revealed ->
@@ -543,10 +546,12 @@ private fun QuestionHeading(
             LearnFormulaCard(
                 when {
                     solved != null -> formula.replace("?", "{c:$solved}")
+
                     // Neutral, the colour the question mark it replaces was printed in: what is
                     // being typed has no role on the card yet. It turns green on the same spot
                     // once it is checked and right.
                     typed.isNotEmpty() -> formula.replace("?", "{n:$typed}")
+
                     else -> formula
                 },
                 roles = roles,

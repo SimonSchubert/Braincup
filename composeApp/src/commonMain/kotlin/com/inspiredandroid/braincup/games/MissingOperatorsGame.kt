@@ -91,6 +91,7 @@ class MissingOperatorsGame : Game() {
                         if (r > 200) return null
                         r
                     }
+
                     Operator.DIVIDE -> {
                         if (right == 0 || left % right != 0) return null
                         left / right
@@ -117,6 +118,7 @@ class MissingOperatorsGame : Game() {
                         if (r > 200) return null
                         r
                     }
+
                     Operator.MINUS -> {
                         val r = left - right
                         if (r < 0) return null
@@ -173,10 +175,12 @@ class MissingOperatorsGame : Game() {
             val next = numbers[index + 1].toLong()
             when (operator) {
                 Operator.MULTIPLY -> termNumerator *= next
+
                 Operator.DIVIDE -> {
                     if (next == 0L) return false
                     termDenominator *= next
                 }
+
                 Operator.PLUS, Operator.MINUS -> {
                     addTerm()
                     termSign = if (operator == Operator.PLUS) 1L else -1L

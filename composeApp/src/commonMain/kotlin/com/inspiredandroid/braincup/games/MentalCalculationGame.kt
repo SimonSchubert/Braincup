@@ -67,17 +67,20 @@ class MentalCalculationGame : Game() {
                     number += addition
                     "+ $addition"
                 }
+
                 Operator.MINUS -> {
                     val subtraction = Random.nextInt(3, max(number - 3, 4))
                     number -= subtraction
                     "- $subtraction"
                 }
+
                 Operator.MULTIPLY -> {
                     val maxMulti = (maxNumber.toFloat() / number).toInt()
                     val multi = max(Random.nextInt(min(2, maxMulti - 1), maxMulti), 2)
                     number *= multi
                     "* $multi"
                 }
+
                 Operator.DIVIDE -> {
                     number /= division
                     "/ $division"
@@ -102,6 +105,7 @@ class MentalCalculationGame : Game() {
     private fun getNextOperator(): Operator {
         when {
             number < 10 -> return increaseOperators.random()
+
             number > 60 -> {
                 if (Random.nextBoolean()) {
                     allowedDivisions.shuffle()
@@ -114,6 +118,7 @@ class MentalCalculationGame : Game() {
                 }
                 return Operator.MINUS
             }
+
             else -> return defaultOperators.random()
         }
     }

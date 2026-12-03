@@ -208,6 +208,7 @@ private fun ExpressionRow(
                             )
                         }
                     }
+
                     is ExpressionToken.OperatorToken -> {
                         PrismTile(
                             face = MaterialTheme.colorScheme.surfaceVariant,

@@ -401,6 +401,7 @@ class RailYardGame(
                     colorOf[index] = colors[slot]
                     childrenOf[index] = emptyList()
                 }
+
                 is Shape.Split -> {
                     val left = place(node.left, row + 1)
                     val right = place(node.right, row + 1)

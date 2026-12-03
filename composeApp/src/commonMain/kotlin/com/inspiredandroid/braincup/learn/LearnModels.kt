@@ -7,7 +7,7 @@ import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
-/**
+/*
  * Content model for the Learn section.
  *
  * The catalog is organised as `topic -> sub-topic -> lessons + test`. A sub-topic is a [LearnUnit],

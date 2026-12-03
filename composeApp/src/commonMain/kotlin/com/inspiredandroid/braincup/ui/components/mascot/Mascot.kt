@@ -215,10 +215,14 @@ private class MascotAnimator(seed: Int) {
 
     private fun restGlasses(mood: MascotMood) = when (mood) {
         MascotMood.NEUTRAL, MascotMood.APPROVING -> 0f
+
         MascotMood.DELIGHTED -> -1f
+
         MascotMood.SAD -> 1f
+
         // No sunglasses at night: pushed up, they leave the heavy eyelids in view.
         MascotMood.SLEEPY -> -0.85f
+
         MascotMood.WORRIED -> 0.75f
     }
 
@@ -301,10 +305,12 @@ private class MascotAnimator(seed: Int) {
         val sinceStart = time - nextFootTapAt
         toeAngle = when {
             sinceStart < 0f -> 0f
+
             sinceStart < taps * TAP_DURATION_S && (worried || mood == MascotMood.NEUTRAL) -> {
                 val phase = (sinceStart % TAP_DURATION_S) / TAP_DURATION_S
                 -11f * sin(PI.toFloat() * phase)
             }
+
             else -> {
                 nextFootTapAt = time + if (worried) 1.2f + random.nextFloat() else 7f + random.nextFloat() * 5f
                 0f
@@ -316,7 +322,9 @@ private class MascotAnimator(seed: Int) {
         val sinceStart = time - nextYawnAt
         yawn = when {
             mood != MascotMood.SLEEPY || sinceStart < 0f -> 0f
+
             sinceStart < YAWN_DURATION_S -> sin(PI.toFloat() * sinceStart / YAWN_DURATION_S).let { it * it }
+
             else -> {
                 nextYawnAt = time + 7f + random.nextFloat() * 5f
                 0f
@@ -328,7 +336,9 @@ private class MascotAnimator(seed: Int) {
         val sinceStart = time - nextBlinkAt
         eyeOpenness = when {
             sinceStart < 0f -> 1f
+
             sinceStart < BLINK_DURATION_S -> 1f - 0.9f * sin(PI.toFloat() * sinceStart / BLINK_DURATION_S)
+
             else -> {
                 nextBlinkAt = time + 2.2f + random.nextFloat() * 2.5f
                 1f
@@ -389,6 +399,7 @@ private class MascotDeformer {
     fun map(part: MascotPart, px: Float, py: Float) {
         when (part) {
             MascotPart.BODY, MascotPart.MOUTH -> mapBody(px, py, bodyBreath)
+
             // Tucked, the arm sits wholly behind the body; it swings out about the shoulder.
             MascotPart.ARM -> {
                 val dx = px - SHOULDER.x
@@ -399,6 +410,7 @@ private class MascotDeformer {
                     bodyBreath,
                 )
             }
+
             MascotPart.GLASSES, MascotPart.LENS, MascotPart.GLASSES_SHADOW -> {
                 mapBody(px, py, glassesBreath)
                 val dx = x - GLASSES_HINGE.x
@@ -406,12 +418,14 @@ private class MascotDeformer {
                 x = GLASSES_HINGE.x + dx * glassesCos - dy * glassesSin
                 y = GLASSES_HINGE.y + dx * glassesSin + dy * glassesCos + glassesLift
             }
+
             MascotPart.RIGHT_SHOE -> {
                 val dx = px - RIGHT_HEEL.x
                 val dy = py - RIGHT_HEEL.y
                 x = RIGHT_HEEL.x + dx * toeCos - dy * toeSin
                 y = RIGHT_HEEL.y + dx * toeSin + dy * toeCos - lift
             }
+
             MascotPart.LEFT_LEG, MascotPart.RIGHT_LEG, MascotPart.LEFT_SHOE -> {
                 x = px
                 y = py - lift
@@ -504,7 +518,9 @@ private fun DrawScope.drawMascot(animator: MascotAnimator, deformer: MascotDefor
             MascotMood.WORRIED -> MascotMouth.WAVY
             else -> MascotMouth.FROWN
         }
+
         animator.mood == MascotMood.APPROVING && animator.arm > 0.4f -> MascotMouth.SMILE
+
         else -> MascotMouth.TRACED
     }
     // The traced mouth is cut out of the face too; fill the cut before drawing another mouth.
@@ -613,18 +629,21 @@ private fun DrawScope.drawEyes(animator: MascotAnimator) {
             drawBrow(Offset(300f, 272f), Offset(360f, 262f), alpha)
             drawBrow(Offset(550f, 252f), Offset(615f, 250f), alpha)
         }
+
         MascotMood.SLEEPY -> {
             drawEye(Offset(335f, 345f), 30f, 40f, openness, 46f, 46f, alpha)
             drawEye(Offset(585f, 330f), 32f, 42f, openness, 48f, 48f, alpha)
             drawBrow(Offset(302f, 284f), Offset(360f, 282f), alpha)
             drawBrow(Offset(552f, 266f), Offset(612f, 266f), alpha)
         }
+
         MascotMood.WORRIED -> {
             drawEye(Offset(335f, 318f), 27f, 32f, openness, 0f, 0f, alpha)
             drawEye(Offset(585f, 300f), 28f, 34f, openness, 0f, 0f, alpha)
             drawBrow(Offset(300f, 256f), Offset(362f, 232f), alpha)
             drawBrow(Offset(552f, 224f), Offset(612f, 244f), alpha)
         }
+
         else -> {
             drawEye(Offset(335f, 318f), 27f, 32f, openness, 26f, 8f, alpha)
             drawEye(Offset(585f, 300f), 28f, 34f, openness, 10f, 28f, alpha)
@@ -651,14 +670,19 @@ private fun DrawScope.drawMouth(mouth: MascotMouth, yawn: Float) {
             drawPath(grinPath, MouthRed)
             drawPath(tonguePath, Tongue)
         }
+
         MascotMouth.FROWN -> drawPath(frownPath, MouthRed, style = mouthStroke)
+
         MascotMouth.SMILE -> drawPath(smilePath, MouthRed, style = mouthStroke)
+
         MascotMouth.WAVY -> drawPath(wavyPath, MouthRed, style = mouthStroke)
+
         MascotMouth.YAWN -> {
             val width = 34f + 22f * yawn
             val height = 14f + 62f * yawn
             drawOval(MouthRed, topLeft = Offset(458f - width / 2f, 512f - height / 2f), size = Size(width, height))
         }
+
         MascotMouth.TRACED -> Unit
     }
 }

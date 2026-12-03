@@ -223,9 +223,15 @@ class MiniChessGame(
          *  here align with [com.inspiredandroid.braincup.games.GameType.MINI_CHESS]'s
          *  silver/gold scores so winning at Easy = bronze, Medium = silver, Hard = gold. */
         fun winPointsForDepth(depth: Int): Int = when (depth) {
-            1 -> 5 // Easy → bronze
-            3 -> 10 // Medium → silver
-            5 -> 15 // Hard → gold
+            1 -> 5
+
+            // Easy → bronze
+            3 -> 10
+
+            // Medium → silver
+            5 -> 15
+
+            // Hard → gold
             else -> 10
         }
 

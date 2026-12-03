@@ -38,6 +38,7 @@ object Calculator {
                 }
                 sum
             }
+
             Operator.MULTIPLY -> {
                 var product = 0.0
                 expression.split(Operator.MULTIPLY.char).forEachIndexed { index, factor ->
@@ -46,6 +47,7 @@ object Calculator {
                 }
                 product
             }
+
             Operator.DIVIDE -> {
                 var quotient = 0.0
                 expression.split(Operator.DIVIDE.char).forEachIndexed { index, divisor ->
@@ -54,6 +56,7 @@ object Calculator {
                 }
                 quotient
             }
+
             Operator.MINUS -> expression.toDouble()
         }
     }

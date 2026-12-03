@@ -330,10 +330,13 @@ private fun StatusLine(puzzle: CheckmatePuzzle, attempt: CheckmateAttempt) {
     )
     val detail = when (outcome) {
         CheckmateOutcome.SOLVED -> null
+
         CheckmateOutcome.NOT_MATE -> stringResource(
             if (whiteSolves) Res.string.checkmate_black_king_escapes else Res.string.checkmate_white_king_escapes,
         )
+
         CheckmateOutcome.MATED -> stringResource(Res.string.checkmate_mated_detail)
+
         CheckmateOutcome.STALEMATE -> stringResource(Res.string.checkmate_stalemate_detail)
     }
     PrismCard(

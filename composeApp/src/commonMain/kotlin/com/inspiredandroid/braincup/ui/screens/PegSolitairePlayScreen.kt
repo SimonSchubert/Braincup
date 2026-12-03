@@ -122,6 +122,7 @@ fun PegSolitairePlayScreen(
                 }
                 awardedThisGame = true
             }
+
             else -> Unit
         }
     }
@@ -208,10 +209,13 @@ private fun StatusHeader(board: PegSolitaireBoard, result: PegSolitaireResult) {
     val (text, color) = when (result) {
         PegSolitaireResult.WON_PERFECT ->
             stringResource(Res.string.peg_solitaire_won_perfect) to SuccessGreen
+
         PegSolitaireResult.WON ->
             stringResource(Res.string.peg_solitaire_won) to SuccessGreen
+
         PegSolitaireResult.STUCK ->
             stringResource(Res.string.peg_solitaire_stuck) to MaterialTheme.colorScheme.error
+
         PegSolitaireResult.ONGOING ->
             stringResource(Res.string.peg_solitaire_howto) to MaterialTheme.colorScheme.onSurfaceVariant
     }
@@ -332,6 +336,7 @@ private fun PegCellContent(
                     modifier = Modifier.size(pegSize),
                 )
             }
+
             isTarget -> {
                 // Legal landing: small dark prism marker in the empty socket.
                 ColorPrismCell(

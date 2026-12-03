@@ -263,9 +263,13 @@ private fun WordleStatusLine(uiState: WordleUiState, modifier: Modifier = Modifi
             uiState.guessesUsed,
             uiState.rows.size,
         )
+
         uiState.answer != null -> stringResource(Res.string.wordle_answer_was, uiState.answer)
+
         uiState.notInWordList -> stringResource(Res.string.wordle_not_in_word_list)
+
         uiState.notEnoughLetters -> stringResource(Res.string.wordle_not_enough_letters)
+
         else -> ""
     }
     val color = when {

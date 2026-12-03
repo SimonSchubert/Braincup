@@ -132,6 +132,7 @@ class MentalFlexGame(
                 Figure(cueShapes[0], cueColors[0]),
                 Figure(cueShapes[0], cueColors[1]),
             )
+
             Rule.COLOR -> listOf(
                 Figure(cueShapes[0], cueColors[0]),
                 Figure(cueShapes[1], cueColors[0]),

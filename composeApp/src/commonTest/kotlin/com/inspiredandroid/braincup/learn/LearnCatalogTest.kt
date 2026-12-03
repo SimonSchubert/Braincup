@@ -143,16 +143,20 @@ class LearnCatalogTest {
         // the two readings is the answer.
         is LearnVisual.AlgebraRect,
         -> true
+
         // An area grid captions itself only when it was asked for a total.
         is LearnVisual.AreaGrid -> showArea || showPerimeter
+
         // A right triangle writes all three sides only when it is labelled and nothing is marked
         // unknown; `unknown` already replaces the side being asked for with a question mark. It
         // has no `reveal` of its own, so these two are the whole of its answer-hiding.
         is LearnVisual.RightTriangle -> labels && unknown == null
+
         // A plot only gives something away when it names it. Roots, a turning point and a point
         // printed with its coordinates are all values a question can ask the learner to find; the
         // curve and the unnumbered grid on their own are the situation, not the answer.
         is LearnVisual.Plot -> namesAValue
+
         else -> false
     }
 

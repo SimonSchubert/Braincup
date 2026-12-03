@@ -269,12 +269,16 @@ fun BullsAndCowsDemo(modifier: Modifier = Modifier) {
                         }
                         val label = when {
                             !showLabels || digit == null -> null
+
                             role == DemoDigitRole.BULL ->
                                 stringResource(Res.string.bulls_and_cows_demo_bull)
+
                             role == DemoDigitRole.COW ->
                                 stringResource(Res.string.bulls_and_cows_demo_cow)
+
                             role == DemoDigitRole.MISS ->
                                 stringResource(Res.string.bulls_and_cows_demo_miss)
+
                             else -> null
                         }
                         DemoDigitColumn(
@@ -361,7 +365,9 @@ private fun coloredCaption(
         BullsAndCowsDemoPhase.GUESS,
         BullsAndCowsDemoPhase.REVEAL,
         -> return AnnotatedString("")
+
         BullsAndCowsDemoPhase.EXPLAIN -> define
+
         BullsAndCowsDemoPhase.MOVE,
         BullsAndCowsDemoPhase.IMPROVED,
         -> move

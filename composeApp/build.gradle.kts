@@ -17,14 +17,14 @@ kotlin {
     applyDefaultHierarchyTemplate()
     android {
         namespace = "com.inspiredandroid.braincup"
-        // Compose 1.13 AARs require compile SDK 37.1.
+        // Compose 1.13 AARs require compile SDK 37.1. 37.2 is the current stable platform.
         compileSdk {
             version =
                 release(
                     libs.versions.android.compileSdk
                         .get()
                         .toInt(),
-                ) { minorApiLevel = 1 }
+                ) { minorApiLevel = 2 }
         }
         minSdk =
             libs.versions.android.minSdk
@@ -190,7 +190,7 @@ compose.desktop {
 spotless {
     kotlin {
         target("src/**/*.kt")
-        ktlint("1.5.0").editorConfigOverride(
+        ktlint("1.8.0").editorConfigOverride(
             mapOf(
                 "ktlint_standard_no-wildcard-imports" to "disabled",
                 "ktlint_standard_function-naming" to "disabled",
@@ -200,7 +200,7 @@ spotless {
     }
     kotlinGradle {
         target("*.gradle.kts")
-        ktlint("1.5.0")
+        ktlint("1.8.0")
     }
 }
 

@@ -123,6 +123,7 @@ fun QuickSumDemo(modifier: Modifier = Modifier) {
                     color = SuccessGreen,
                     fontWeight = FontWeight.Bold,
                 )
+
                 else -> if (showing) {
                     Text(
                         text = DemoTerms[index].toString(),

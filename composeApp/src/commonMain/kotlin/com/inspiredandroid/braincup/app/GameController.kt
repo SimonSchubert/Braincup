@@ -270,9 +270,12 @@ class GameController(
         navigateToMainMenu()
         when (route) {
             SessionInterstitial -> startDailySession()
+
             // Peg Solitaire has no menu in front of it, so opening it is already playing it.
             PegSolitaire -> navigateToPegSolitaire()
+
             is Instructions -> getGameTypeById(route.gameTypeId)?.let { navigateToInstructions(it) }
+
             else -> navController.navigate(route)
         }
     }
@@ -406,6 +409,7 @@ class GameController(
         navController.navigate(
             when (topic) {
                 MathTopic.GEOMETRY -> LearnShapeGuide
+
                 // Algebra reads the same rules guide: it is written in letters already -
                 // a + b = b + a, a x (b + c) = a x b + a x c - so it is the algebra reference too.
                 // Measurement reads it for its units section, which is the one table a learner
@@ -464,23 +468,38 @@ class GameController(
         // themselves; the rest take the generic timed-round path.
         when (gameType) {
             GameType.VISUAL_MEMORY -> startVisualMemoryGame(gameType)
+
             GameType.GHOST_GRID -> startGhostGridGame(gameType)
+
             GameType.SIMON_SAYS -> startSimonSaysGame(gameType)
+
             GameType.ORBIT_TRACKER -> startOrbitTrackerGame(gameType)
+
             GameType.SCHULTE_TABLE -> startSchulteTableGame(gameType)
+
             GameType.MINI_CHESS -> startMiniChessGame(gameType)
+
             GameType.MINI_CHECKERS -> startMiniCheckersGame(gameType)
+
             GameType.FLAGS -> startFlagsGame(gameType)
+
             GameType.DIGIT_MEMORY,
             GameType.QUICK_SUM,
             GameType.HEAD_COUNT,
             -> startRevealRoundGame(gameType)
+
             GameType.BUBBLE_SUM -> startBubbleSumGame(gameType)
+
             GameType.RAIL_YARD -> startRailYardGame(gameType)
+
             GameType.SPOT_THE_NEW -> startSpotTheNewGame(gameType)
+
             GameType.WORDLE -> startWordleGame(gameType)
+
             GameType.BULLS_AND_COWS -> startBullsAndCowsGame(gameType)
+
             GameType.RULE_SHIFT -> startRuleShiftGame(gameType)
+
             else -> startTimedRoundGame(gameType)
         }
     }
@@ -569,8 +588,9 @@ class GameController(
         }
     }
 
-    /** Correct/incorrect plus a one-second feedback beat, for games without bespoke handling. */
     /**
+     * Correct/incorrect plus a one-second feedback beat, for games without bespoke handling.
+     *
      * The default answer flow: score it, then hold the feedback screen for a beat.
      *
      * [showsSolutionOnWrong] is off for Flash Crowd, where the answer is the dot count the player
@@ -671,6 +691,7 @@ class GameController(
     ): Boolean {
         when (input) {
             KeyboardCommand.ENTER -> return submit()
+
             KeyboardCommand.DELETE -> {
                 backspace()
                 return false
@@ -711,14 +732,17 @@ class GameController(
                 game.markGiveUp()
                 finishCurrentGame(gameType, game)
             }
+
             is MiniCheckersGame -> {
                 game.markGiveUp()
                 finishCurrentGame(gameType, game)
             }
+
             is LevelGame -> {
                 points = 0
                 finishCurrentGame(gameType, game)
             }
+
             // Boards that stay up with the answer revealed; the player leaves them by hand.
             is WordleGame -> {
                 game.giveUp()
@@ -726,23 +750,27 @@ class GameController(
                 emitUiState(game)
                 recordWordleScore(gameType)
             }
+
             is BullsAndCowsGame -> {
                 game.giveUp()
                 points = 0
                 emitUiState(game)
                 recordBullsAndCowsScore(gameType)
             }
+
             // Games that reveal the solution on their own board before the next round.
             is TrioGame -> {
                 if (!game.revealSolution()) return
                 emitUiState(game)
                 scheduleNextRound(gameType, game, after = 1.seconds, advanceDifficulty = false)
             }
+
             is SherlockCalculationGame -> {
                 val ui = _gameUiState.value as? SherlockCalculationUiState ?: return
                 _gameUiState.value = ui.copy(solutionTokens = game.solutionTokens.toImmutableList())
                 scheduleNextRound(gameType, game, after = 1.seconds, advanceDifficulty = false)
             }
+
             is MissingOperatorsGame -> {
                 val ui = _gameUiState.value as? MissingOperatorsUiState ?: return
                 if (ui.correctOperators != null) return
@@ -759,6 +787,7 @@ class GameController(
                     )
                 }
             }
+
             // Everyone else: the feedback screen shows the solution, then the round moves on.
             else -> showFeedbackScreen(gameType, game, isCorrect = false, message = game.solutionMessage())
         }
@@ -910,6 +939,7 @@ class GameController(
                 stopwatchJob?.cancel()
                 stopwatchJob = null
             }
+
             timerJob != null -> {
                 pausedTimerKind = TimerKind.GAME_COUNTDOWN
                 pausedRemainingMillis = _timeRemaining.value
@@ -936,11 +966,13 @@ class GameController(
                 _timeRemaining.value = pausedRemainingMillis
                 startTimer(onTimerExpired)
             }
+
             TimerKind.STOPWATCH -> {
                 startTime = Clock.System.now().toEpochMilliseconds() - pausedElapsedMillis
                 _elapsedTime.value = pausedElapsedMillis
                 startStopwatch()
             }
+
             null -> Unit
         }
         pausedTimerKind = null
@@ -950,15 +982,25 @@ class GameController(
 
     private fun createGame(gameType: GameType): Game = when (gameType) {
         GameType.COLORED_SHAPES -> ColoredShapesGame()
+
         GameType.MENTAL_CALCULATION -> MentalCalculationGame()
+
         GameType.SHERLOCK_CALCULATION -> SherlockCalculationGame()
+
         GameType.CHAIN_CALCULATION -> ChainCalculationGame()
+
         GameType.MISSING_OPERATORS -> MissingOperatorsGame()
+
         GameType.VALUE_COMPARISON -> ValueComparisonGame()
+
         GameType.FRACTION_CALCULATION -> FractionCalculationGame()
+
         GameType.ANOMALY_PUZZLE -> AnomalyPuzzleGame()
+
         GameType.PATH_FINDER -> PathFinderGame()
+
         GameType.MINI_SUDOKU -> MiniSudokuGame()
+
         // Level puzzles are normally built at the stored level by startGame; this covers the
         // instructions/preview path, which only ever needs the first one.
         GameType.LIGHTS_OUT,
@@ -972,29 +1014,53 @@ class GameController(
         GameType.PRISM_CLEAR,
         GameType.N_BACK,
         -> createLevelGame(gameType, level = 1)
+
         GameType.SCHULTE_TABLE -> SchulteTableGame()
+
         GameType.VISUAL_MEMORY -> VisualMemoryGame()
+
         GameType.PATTERN_SEQUENCE -> PatternSequenceGame()
+
         GameType.GHOST_GRID -> GhostGridGame()
+
         GameType.SIMON_SAYS -> SimonSaysGame()
+
         GameType.COLOR_CONFUSION -> ColorConfusionGame()
+
         GameType.FLOCK -> FlockGame()
+
         GameType.RAIL_YARD -> RailYardGame()
+
         GameType.ORBIT_TRACKER -> OrbitTrackerGame()
+
         GameType.BUBBLE_SUM -> BubbleSumGame()
+
         GameType.FLASH_CROWD -> FlashCrowdGame()
+
         GameType.MENTAL_ROTATIONS -> MentalRotationsGame()
+
         GameType.MINI_CHESS -> MiniChessGame()
+
         GameType.MINI_CHECKERS -> MiniCheckersGame()
+
         GameType.FLAGS -> FlagsGame()
+
         GameType.DIGIT_MEMORY -> DigitMemoryGame()
+
         GameType.QUICK_SUM -> QuickSumGame()
+
         GameType.HEAD_COUNT -> HeadCountGame()
+
         GameType.SPOT_THE_NEW -> SpotTheNewGame()
+
         GameType.BULLS_AND_COWS -> BullsAndCowsGame()
+
         GameType.TRIO -> TrioGame()
+
         GameType.MENTAL_FLEX -> MentalFlexGame()
+
         GameType.RULE_SHIFT -> RuleShiftGame()
+
         // Wordle needs an async-loaded, locale-specific word list, so it is built in startWordleGame.
         GameType.WORDLE -> error("WordleGame is created in startWordleGame")
     }
@@ -1078,11 +1144,13 @@ class GameController(
                 emitUiState(game)
                 _intermediateCorrectEvents.tryEmit(Unit)
             }
+
             SpotTheNewGame.SubmitResult.PoolExhausted -> {
                 // Player beat every unique combo; count the final tap and finish gracefully.
                 points++
                 finishCurrentGame(currentState.gameType, game)
             }
+
             SpotTheNewGame.SubmitResult.Wrong -> {
                 emitUiState(game)
                 scope.launch {
@@ -1290,11 +1358,13 @@ class GameController(
             TrioGame.TapResult.Toggled -> {
                 emitUiState(game)
             }
+
             TrioGame.TapResult.Correct -> {
                 points++
                 emitUiState(game)
                 scheduleNextRound(currentState.gameType, game, after = 700.milliseconds)
             }
+
             TrioGame.TapResult.Wrong -> {
                 emitUiState(game)
                 scope.launch {
@@ -1305,6 +1375,7 @@ class GameController(
                     }
                 }
             }
+
             TrioGame.TapResult.Ignored -> Unit
         }
     }
@@ -1533,18 +1604,23 @@ class GameController(
                 game.restart()
                 PrismClearGame.PrismClearResult.Updated
             }
+
             input == BoardCommand.UNDO -> {
                 game.undo()
                 PrismClearGame.PrismClearResult.Updated
             }
+
             tapped != null -> game.tap(tapped)
+
             swapped != null -> game.trySwap(swapped[0], swapped[1])
+
             else -> return
         }
         when (result) {
             PrismClearGame.PrismClearResult.Updated,
             PrismClearGame.PrismClearResult.Rejected,
             -> emitUiState(game)
+
             PrismClearGame.PrismClearResult.Solved -> onPrismClearSolved(currentState, game)
         }
     }
@@ -1789,6 +1865,7 @@ class GameController(
             SchulteTableGame.TapResult.Correct -> {
                 emitUiState(game)
             }
+
             SchulteTableGame.TapResult.Complete -> {
                 val elapsedMillis = Clock.System.now().toEpochMilliseconds() - startTime
                 stopwatchRunning = false
@@ -1801,6 +1878,7 @@ class GameController(
                     finishCurrentGame(currentState.gameType, game)
                 }
             }
+
             SchulteTableGame.TapResult.Wrong -> {
                 game.answeredAllCorrect = false
                 emitUiState(game)
@@ -1850,6 +1928,7 @@ class GameController(
         emitUiState(game)
         when (result) {
             SequenceSubmitResult.CorrectContinue -> Unit
+
             SequenceSubmitResult.RoundComplete -> {
                 points++
                 _gameState.value = GameState.Feedback(
@@ -1866,6 +1945,7 @@ class GameController(
                     startNextRound()
                 }
             }
+
             SequenceSubmitResult.Wrong -> {
                 scope.launch {
                     delay(2.seconds)
@@ -1960,14 +2040,17 @@ class GameController(
                 emitUiState(game)
                 _intermediateCorrectEvents.tryEmit(Unit)
             }
+
             VisualMemoryGame.SubmitResult.RoundComplete -> {
                 points++
                 game.startCountdown(scope) { emitUiState(game) }
             }
+
             VisualMemoryGame.SubmitResult.GameComplete -> {
                 points++
                 finishCurrentGame(currentState.gameType, game)
             }
+
             VisualMemoryGame.SubmitResult.Wrong -> {
                 emitUiState(game)
                 scope.launch {
@@ -2174,6 +2257,7 @@ class GameController(
                     }
                 }
             }
+
             DigitMemoryGame.Phase.RECALL -> {
                 // Only a correct recall makes the next sequence longer; a wrong recall (like a wrong
                 // math answer) replays at the same length with a fresh sequence.
@@ -2185,6 +2269,7 @@ class GameController(
                     advanceRevealRound(currentState.gameType, game, advanceDifficulty = correct)
                 }
             }
+
             DigitMemoryGame.Phase.SHOWING -> Unit // ignore input while memorizing
         }
     }
@@ -2320,6 +2405,7 @@ class GameController(
         when (result) {
             MiniChessGame.PlayerMoveResult.RoundOver ->
                 handleMiniChessRoundOver(currentState, game)
+
             MiniChessGame.PlayerMoveResult.AiToMove ->
                 scheduleMiniChessAi(currentState, game)
         }

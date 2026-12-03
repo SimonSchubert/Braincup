@@ -240,26 +240,32 @@ private fun StatusHeader(
             }
             color = if (vsCpu) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface
         }
+
         result == CheckersResult.BLACK_WINS -> {
             text = stringResource(if (vsCpu) Res.string.checkers_won else Res.string.checkers_black_wins)
             color = if (vsCpu) SuccessGreen else MaterialTheme.colorScheme.onSurface
         }
+
         result == CheckersResult.WHITE_WINS -> {
             text = stringResource(if (vsCpu) Res.string.checkers_lost else Res.string.checkers_white_wins)
             color = if (vsCpu) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface
         }
+
         result == CheckersResult.DRAW -> {
             text = stringResource(Res.string.checkers_draw)
             color = MaterialTheme.colorScheme.onSurface
         }
+
         aiThinking || (vsCpu && board.sideToMove == CPU) -> {
             text = stringResource(Res.string.checkers_thinking)
             color = MaterialTheme.colorScheme.onSurfaceVariant
         }
+
         midJump -> {
             text = stringResource(Res.string.checkers_keep_jumping)
             color = CheckersMustCaptureRing
         }
+
         // A piece that will not move is baffling unless the forced capture is spelled out.
         mustCapture -> {
             text = when {
@@ -269,6 +275,7 @@ private fun StatusHeader(
             }
             color = CheckersMustCaptureRing
         }
+
         else -> {
             text = when {
                 vsCpu -> stringResource(Res.string.checkers_turn_you)

@@ -94,6 +94,7 @@ private fun NBackArena(uiState: NBackUiState, size: Dp) {
         when (uiState.phase) {
             // Announces the level before the first item, so the stream never starts cold.
             NBackGame.Phase.LEAD_IN -> NBackBanner(level = uiState.level)
+
             // Null during the blank; the box keeps its size so nothing jumps.
             NBackGame.Phase.STREAM -> uiState.currentShape?.let {
                 PrismPolygon(
@@ -147,7 +148,9 @@ private fun NBackMatchButton(
             // colour alone to say whether the tap landed.
             when (response) {
                 NBackGame.Response.HIT -> ChunkyCheck(Color.White, Modifier.size(24.dp))
+
                 NBackGame.Response.FALSE_ALARM -> ChunkyCross(Color.White, Modifier.size(24.dp))
+
                 else -> Text(
                     text = stringResource(Res.string.n_back_match),
                     color = if (enabled) Color.White else scheme.onSurfaceVariant,

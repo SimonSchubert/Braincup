@@ -104,7 +104,9 @@ private fun SpotTheNewTile(
     val face = when (cell.type) {
         // Strong red (not the pale errorContainer) so the tile the player got wrong is unmistakable.
         SpotTheNewGame.CellType.WRONG -> SpotTheNewColors.wrongFace()
+
         SpotTheNewGame.CellType.CORRECT -> SpotTheNewColors.highlightFace()
+
         SpotTheNewGame.CellType.NORMAL -> SpotTheNewColors.normalFace()
     }
     PrismTile(

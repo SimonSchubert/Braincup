@@ -40,10 +40,12 @@ internal fun ColumnScope.MiniChessContent(
         ) {
             when {
                 uiState.outcome != null -> Unit
+
                 uiState.isAiThinking -> Text(
                     text = stringResource(Res.string.mini_chess_thinking),
                     style = MaterialTheme.typography.bodyMedium,
                 )
+
                 selectedHasDrawMove -> Row(verticalAlignment = Alignment.CenterVertically) {
                     ColorPrismCell(
                         face = ChessDrawDot,
@@ -58,6 +60,7 @@ internal fun ColumnScope.MiniChessContent(
                         fontWeight = FontWeight.Bold,
                     )
                 }
+
                 else -> Text(
                     text = stringResource(
                         Res.string.mini_chess_move_counter,

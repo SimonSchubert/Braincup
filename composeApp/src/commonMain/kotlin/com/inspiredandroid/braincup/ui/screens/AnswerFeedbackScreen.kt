@@ -50,6 +50,7 @@ fun AnswerFeedbackScreen(
 @Composable
 private fun FeedbackMessage.toLocalizedString(): String = when (this) {
     is FeedbackMessage.Plain -> text
+
     is FeedbackMessage.FigureDescription -> {
         val colorName = color.localizedName()
         val shapeName = shape.localizedName()
@@ -66,16 +67,20 @@ private fun FeedbackMessage.toLocalizedString(): String = when (this) {
             stringResource(Res.string.solution_figure, colorName, shapeName)
         }
     }
+
     is FeedbackMessage.GridPosition -> stringResource(Res.string.solution_column_row, column, row)
+
     is FeedbackMessage.SideCount -> {
         val side = if (isLeft) stringResource(Res.string.solution_left) else stringResource(Res.string.solution_right)
         "$side ($count)"
     }
+
     is FeedbackMessage.MirrorAnswer -> if (isMirrored) {
         stringResource(Res.string.game_mental_rotations_mirrored)
     } else {
         stringResource(Res.string.game_mental_rotations_same)
     }
+
     is FeedbackMessage.Remember -> stringResource(Res.string.hint_remember, number)
 }
 

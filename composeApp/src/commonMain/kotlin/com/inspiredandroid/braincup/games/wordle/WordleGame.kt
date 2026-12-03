@@ -106,6 +106,7 @@ class WordleGame(
                 solved = true
                 finished = true
             }
+
             submitted.size >= MAX_GUESSES -> finished = true
         }
         return true

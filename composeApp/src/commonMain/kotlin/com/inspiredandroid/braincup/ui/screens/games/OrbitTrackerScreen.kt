@@ -196,7 +196,9 @@ private fun OrbitTrackerArena(
                 OrbitTrackerGame.BallFeedback.CORRECT_SELECTED,
                 OrbitTrackerGame.BallFeedback.MISSED,
                 -> FeedbackMarkKind.CORRECT
+
                 OrbitTrackerGame.BallFeedback.WRONG_SELECTED -> FeedbackMarkKind.WRONG
+
                 else -> null
             }
             if (mark != null) {

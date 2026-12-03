@@ -168,12 +168,15 @@ private fun VisualMemoryCell(
 ) {
     val targetContainerColor = when (cell.type) {
         VisualMemoryUiState.CellType.CURRENT_TARGET -> PrimaryContainer
+
         VisualMemoryUiState.CellType.HIDDEN,
         VisualMemoryUiState.CellType.EMPTY,
         -> MaterialTheme.colorScheme.surfaceVariant
+
         VisualMemoryUiState.CellType.MEMORIZING,
         VisualMemoryUiState.CellType.REVEALED,
         -> MaterialTheme.colorScheme.surfaceContainer
+
         VisualMemoryUiState.CellType.WRONG -> MaterialTheme.colorScheme.errorContainer
     }
     val containerColor by animateColorAsState(

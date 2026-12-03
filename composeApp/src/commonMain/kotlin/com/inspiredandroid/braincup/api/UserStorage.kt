@@ -1415,8 +1415,11 @@ class UserStorage(
         if (score <= 0) return 0
         return when {
             gameType.meetsScore(score, gameType.goldScore) -> 12
+
             gameType.meetsScore(score, gameType.silverScore) -> 6
+
             gameType.meetsScore(score, gameType.bronzeScore) -> 3
+
             // Finished outside bronze (e.g. too many tries) — small completion credit.
             else -> 1
         }

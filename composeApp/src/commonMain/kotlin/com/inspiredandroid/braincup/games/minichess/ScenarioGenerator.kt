@@ -98,7 +98,9 @@ object ScenarioGenerator {
 
     /** CPU army size depends on difficulty so Easy gives the player a clear material edge. */
     private fun blackPieceCount(difficultyDepth: Int, random: Random): Int = when {
-        difficultyDepth <= EASY_DEPTH -> (2..3).random(random) // Easy: fewer defenders
+        difficultyDepth <= EASY_DEPTH -> (2..3).random(random)
+
+        // Easy: fewer defenders
         else -> (3..4).random(random)
     }
 
@@ -120,6 +122,7 @@ object ScenarioGenerator {
                 maxEval = 900 + slack,
                 minMatePlies = if (relaxSteps > 0) 2 else 4,
             )
+
             else -> QualityWindow(
                 minEval = 120 - slack,
                 maxEval = 500 + slack,

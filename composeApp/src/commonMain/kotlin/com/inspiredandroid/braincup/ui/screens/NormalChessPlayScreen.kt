@@ -173,6 +173,7 @@ fun NormalChessPlayScreen(
                     GameResult.DRAW_INSUFFICIENT_MATERIAL,
                     GameResult.DRAW_REPETITION,
                     -> true
+
                     else -> false
                 }
             }
@@ -324,6 +325,7 @@ private fun TurnHeader(
             text = stringResource(Res.string.normal_chess_checkmate_black)
             color = MaterialTheme.colorScheme.error
         }
+
         humanResigned -> {
             text = stringResource(
                 if (board.sideToMove == PieceColor.WHITE) {
@@ -334,42 +336,52 @@ private fun TurnHeader(
             )
             color = MaterialTheme.colorScheme.error
         }
+
         result == GameResult.WHITE_WINS -> {
             text = stringResource(Res.string.normal_chess_checkmate_white)
             color = SuccessGreen
         }
+
         result == GameResult.BLACK_WINS -> {
             text = stringResource(Res.string.normal_chess_checkmate_black)
             color = SuccessGreen
         }
+
         result == GameResult.DRAW_STALEMATE -> {
             text = stringResource(Res.string.normal_chess_stalemate)
             color = MaterialTheme.colorScheme.onSurface
         }
+
         result == GameResult.DRAW_FIFTY_MOVE -> {
             text = stringResource(Res.string.normal_chess_draw_50)
             color = MaterialTheme.colorScheme.onSurface
         }
+
         result == GameResult.DRAW_INSUFFICIENT_MATERIAL -> {
             text = stringResource(Res.string.normal_chess_draw_material)
             color = MaterialTheme.colorScheme.onSurface
         }
+
         result == GameResult.DRAW_REPETITION -> {
             text = stringResource(Res.string.normal_chess_draw_repetition)
             color = MaterialTheme.colorScheme.onSurface
         }
+
         aiThinking -> {
             text = stringResource(Res.string.normal_chess_thinking)
             color = MaterialTheme.colorScheme.onSurfaceVariant
         }
+
         selectedHasDrawMove -> {
             text = stringResource(Res.string.normal_chess_draw_warning)
             color = ChessWarning
         }
+
         board.sideToMove == PieceColor.WHITE -> {
             text = stringResource(Res.string.normal_chess_turn_white)
             color = MaterialTheme.colorScheme.onSurface
         }
+
         else -> {
             text = stringResource(Res.string.normal_chess_turn_black)
             color = MaterialTheme.colorScheme.onSurface

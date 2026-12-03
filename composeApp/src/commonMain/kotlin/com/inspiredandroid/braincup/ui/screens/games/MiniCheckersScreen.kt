@@ -42,14 +42,20 @@ internal fun ColumnScope.MiniCheckersContent(
         ) {
             val (text, color) = when {
                 uiState.outcome != null -> null to MaterialTheme.colorScheme.onSurface
+
                 uiState.isAiThinking -> stringResource(Res.string.checkers_thinking) to MaterialTheme.colorScheme.onSurfaceVariant
+
                 selectedPath.size > 1 -> stringResource(Res.string.checkers_keep_jumping) to CheckersMustCaptureRing
+
                 // Stays up while the player is on the line and drops away once they leave it.
                 uiState.combinationMoves != null ->
                     pluralStringResource(Res.plurals.mini_checkers_win_in, uiState.combinationMoves, uiState.combinationMoves) to SuccessGreen
+
                 mustCapture -> stringResource(Res.string.checkers_must_capture_you) to CheckersMustCaptureRing
+
                 movesUntilDraw <= DRAW_WARNING_MOVES ->
                     pluralStringResource(Res.plurals.mini_checkers_draw_in, movesUntilDraw, movesUntilDraw) to ChessWarning
+
                 else -> stringResource(Res.string.checkers_turn_you) to MaterialTheme.colorScheme.onSurface
             }
             if (text != null) {
@@ -77,6 +83,7 @@ internal fun ColumnScope.MiniCheckersContent(
                         selectedPath = emptyList()
                         onAnswer(MiniCheckersGame.encodeMove(tap.move.path))
                     }
+
                     is CheckersTap.Select -> selectedPath = tap.path
                 }
             },

@@ -32,8 +32,11 @@ class MiniSudokuGame : Game() {
             round >= 10 -> 16
             else -> 18
         }
+
         round >= 5 -> 6
+
         round >= 3 -> 8
+
         else -> 10
     }
 

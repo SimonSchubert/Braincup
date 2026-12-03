@@ -280,6 +280,7 @@ private fun StatusHeader(
             }
             color = if (vsCpu) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface
         }
+
         winner == Disc.BLACK -> {
             text = if (vsCpu) {
                 stringResource(Res.string.reversi_won, black, white)
@@ -288,6 +289,7 @@ private fun StatusHeader(
             }
             color = if (vsCpu) SuccessGreen else MaterialTheme.colorScheme.onSurface
         }
+
         winner == Disc.WHITE -> {
             text = if (vsCpu) {
                 stringResource(Res.string.reversi_lost, white, black)
@@ -296,14 +298,17 @@ private fun StatusHeader(
             }
             color = if (vsCpu) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface
         }
+
         result == ReversiResult.DRAW -> {
             text = stringResource(Res.string.reversi_draw, black)
             color = MaterialTheme.colorScheme.onSurface
         }
+
         aiThinking -> {
             text = stringResource(Res.string.reversi_thinking)
             color = MaterialTheme.colorScheme.onSurfaceVariant
         }
+
         // A pass leaves the turn indicator apparently unchanged, so it has to say so outright.
         passedSide != null -> {
             text = when {
@@ -314,6 +319,7 @@ private fun StatusHeader(
             }
             color = MaterialTheme.colorScheme.onSurfaceVariant
         }
+
         else -> {
             text = when {
                 !vsCpu && board.sideToMove == Disc.BLACK -> stringResource(Res.string.reversi_turn_black)
@@ -436,6 +442,7 @@ private fun BoardCell(
                 facet = PrismFacet.Dot,
                 modifier = Modifier.size(size * 0.78f),
             )
+
             isLegal -> Box(
                 Modifier
                     .size(size * 0.26f)

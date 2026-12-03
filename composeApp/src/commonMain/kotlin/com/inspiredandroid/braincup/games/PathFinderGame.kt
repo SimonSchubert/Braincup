@@ -34,12 +34,16 @@ class PathFinderGame : Game() {
             when {
                 direction == Direction.UP && currentY == 0 -> {
                 }
+
                 direction == Direction.DOWN && currentY == gridSize - 1 -> {
                 }
+
                 direction == Direction.LEFT && currentX == 0 -> {
                 }
+
                 direction == Direction.RIGHT && currentX == gridSize - 1 -> {
                 }
+
                 direction != lastDirection -> {
                     lastDirection = direction
                     directions.add(direction)

@@ -445,9 +445,12 @@ private fun SudokuCell(
 ) {
     val containerColor = when {
         isSolved -> SuccessGreen.copy(alpha = 0.22f)
+
         // Brand-pinned lavender so notes use OnPrimaryContainer with proper contrast in every theme.
         isSelected -> PrimaryContainer
+
         isClue -> MaterialTheme.colorScheme.surfaceVariant
+
         else -> MaterialTheme.colorScheme.surface
     }
     val textColor = when {
@@ -479,6 +482,7 @@ private fun SudokuCell(
                     textAlign = TextAlign.Center,
                 )
             }
+
             noteMask != 0 -> {
                 CellNotesText(
                     noteMask = noteMask,

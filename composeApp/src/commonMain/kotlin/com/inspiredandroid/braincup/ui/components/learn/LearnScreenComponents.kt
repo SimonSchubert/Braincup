@@ -99,15 +99,6 @@ internal fun LearnPrimaryButton(
 internal enum class LearnOptionState { NORMAL, CORRECT, WRONG, DIMMED }
 
 /**
- * Notation in the number face, prose in the display face.
- *
- * A test question, its options and its review line are a mix: "9 + 6 = ?" is notation and belongs
- * in Rubik, "Which number is smaller, 62 or 26?" is a sentence and belongs in the display face the
- * rest of the section's teaching prose is set in. Routing all of them through [MathText] set the
- * sentences in the number face as well, so the same wording read one way in a lesson and another
- * in a test.
- */
-/**
  * What this language writes between a number's whole part and its fraction.
  *
  * Read here rather than baked into the content, because the catalog is authored once with a point
@@ -118,6 +109,15 @@ internal enum class LearnOptionState { NORMAL, CORRECT, WRONG, DIMMED }
 @Composable
 internal fun learnDecimalSeparator(): Char = decimalSeparatorFor(ComposeLocale.current.language)
 
+/**
+ * Notation in the number face, prose in the display face.
+ *
+ * A test question, its options and its review line are a mix: "9 + 6 = ?" is notation and belongs
+ * in Rubik, "Which number is smaller, 62 or 26?" is a sentence and belongs in the display face the
+ * rest of the section's teaching prose is set in. Routing all of them through [MathText] set the
+ * sentences in the number face as well, so the same wording read one way in a lesson and another
+ * in a test.
+ */
 @Composable
 internal fun LearnText(
     text: String,

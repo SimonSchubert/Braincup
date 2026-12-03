@@ -19,8 +19,8 @@ android {
         libs.versions.android.compileSdk
             .get()
             .toInt()
-    // Compose 1.13 AARs require compile SDK 37.1.
-    compileSdkMinor = 1
+    // Compose 1.13 AARs require compile SDK 37.1. 37.2 is the current stable platform.
+    compileSdkMinor = 2
 
     defaultConfig {
         minSdk =

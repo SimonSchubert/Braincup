@@ -143,7 +143,9 @@ private fun equalSideGroups(kind: QuadKind): List<List<Int>> = when (kind) {
 private fun parallelSideGroups(kind: QuadKind): List<List<Int>> = when (kind) {
     QuadKind.SQUARE, QuadKind.RECTANGLE, QuadKind.RHOMBUS, QuadKind.PARALLELOGRAM ->
         listOf(listOf(0, 2), listOf(1, 3))
+
     QuadKind.TRAPEZIUM -> listOf(listOf(0, 2))
+
     QuadKind.KITE -> emptyList()
 }
 
@@ -846,7 +848,6 @@ internal fun VisualScope.drawRightTriangle(visual: LearnVisual.RightTriangle) {
     }
 }
 
-/** A circle showing only the measurement the step is about. */
 /** The size an angle's reading is drawn at, small enough to sit inside a narrow wedge. */
 private const val AngleLabelFactor = 0.09f
 
@@ -885,6 +886,7 @@ private fun VisualScope.angleReading(
     }
 }
 
+/** A circle showing only the measurement the step is about. */
 internal fun VisualScope.drawCircleFigure(visual: LearnVisual.CircleFigure) {
     val radius = size.minDimension * 0.36f
     val center = Offset(width / 2f, height / 2f)
@@ -1134,7 +1136,6 @@ private fun VisualScope.labelWedge(
     )
 }
 
-/** An equation as a balance, with the same blocks lifted off both pans. */
 /** The size an algebra rectangle's side and cell readings are set at. */
 private const val AlgebraLabelFactor = 0.095f
 
@@ -1239,6 +1240,7 @@ internal fun VisualScope.drawAlgebraRect(visual: LearnVisual.AlgebraRect) {
     }
 }
 
+/** An equation as a balance, with the same blocks lifted off both pans. */
 internal fun VisualScope.drawBalance(visual: LearnVisual.Balance) {
     // How many of each kind fit across a pan, and where counting them out stops being a picture
     // of a number and becomes a worse way of writing one.

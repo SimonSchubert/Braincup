@@ -208,12 +208,14 @@ private fun evaluateAdditiveChain(chain: String): Int? {
     for (ch in chain) {
         when (ch) {
             in '0'..'9' -> number.append(ch)
+
             '+', '-' -> {
                 if (number.isEmpty()) return null
                 total += sign * number.toString().toInt()
                 number.clear()
                 sign = if (ch == '+') 1 else -1
             }
+
             else -> return null
         }
     }

@@ -1348,6 +1348,7 @@ private fun ChainCalculationPreview() {
                     val cell = Modifier.fillMaxHeight().aspectRatio(1f)
                     when {
                         token == null -> PreviewSlot(modifier = cell, selected = true)
+
                         token.first().isDigit() -> PreviewKey(
                             label = token,
                             fitter = fitter,
@@ -1355,6 +1356,7 @@ private fun ChainCalculationPreview() {
                             ink = PreviewCardInk,
                             modifier = cell,
                         )
+
                         else -> PreviewKey(label = token, fitter = fitter, modifier = cell)
                     }
                 }
