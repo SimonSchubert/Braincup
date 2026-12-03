@@ -32,6 +32,7 @@ fun NormalChessBoardView(
     lastMoveTo: Square?,
     interactive: Boolean,
     onSquareTapped: (Square) -> Unit,
+    modifier: Modifier = Modifier,
     stalematingTargets: ImmutableSet<Square> = persistentSetOf(),
     flipped: Boolean = false,
     // Header, spacers and action buttons around the board take roughly this much height.
@@ -43,7 +44,7 @@ fun NormalChessBoardView(
     // comes from LocalScaffoldBodyHeight (provideCompactHeight on AppScaffold).
     val scaffoldBodyHeight = LocalScaffoldBodyHeight.current
     BoxWithConstraints(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp),
     ) {

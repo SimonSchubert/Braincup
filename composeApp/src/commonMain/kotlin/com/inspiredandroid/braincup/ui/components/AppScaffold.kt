@@ -63,6 +63,9 @@ private val MinSharedBarTitleSize = 12.sp
  * True once the user's text is large enough that two labels stop fitting beside each other. The
  * layouts that read this stack instead of splitting a row they can no longer share.
  */
+// Lint resolves the public Density API to its restricted FontScalingLinear implementation on
+// desktop and reports RestrictedApi; the call itself is public API.
+@Suppress("RestrictedApi")
 @Composable
 @ReadOnlyComposable
 internal fun isLargeFontScale(): Boolean = LocalDensity.current.fontScale >= 1.3f
