@@ -19,6 +19,8 @@ android {
         libs.versions.android.compileSdk
             .get()
             .toInt()
+    // Compose 1.13 AARs require compile SDK 37.1.
+    compileSdkMinor = 1
 
     defaultConfig {
         minSdk =
