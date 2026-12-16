@@ -128,8 +128,6 @@ fun SlidingPuzzleDemo(modifier: Modifier = Modifier) {
                     for (col in 0 until DemoGridSize) {
                         val index = row * DemoGridSize + col
                         val isSliding = index == slidingIndex
-                        val dx = if (isSliding) step * slideDir.x * slideProgress.value else 0.dp
-                        val dy = if (isSliding) step * slideDir.y * slideProgress.value else 0.dp
                         // Once counted in the finish flourish, the tile settles to green; the most
                         // recently counted one pops to draw the eye along the sequence.
                         val isLit = index in litCells
@@ -153,7 +151,19 @@ fun SlidingPuzzleDemo(modifier: Modifier = Modifier) {
                             textColor = textColor,
                             modifier = Modifier
                                 .size(cell)
-                                .offset { IntOffset(dx.roundToPx(), dy.roundToPx()) }
+                                // The slide is read here, during placement, so it does not
+                                // recompose the grid every frame.
+                                .offset {
+                                    if (isSliding) {
+                                        val t = slideProgress.value
+                                        IntOffset(
+                                            (step * slideDir.x * t).roundToPx(),
+                                            (step * slideDir.y * t).roundToPx(),
+                                        )
+                                    } else {
+                                        IntOffset.Zero
+                                    }
+                                }
                                 .graphicsLayer {
                                     scaleX = scale
                                     scaleY = scale
