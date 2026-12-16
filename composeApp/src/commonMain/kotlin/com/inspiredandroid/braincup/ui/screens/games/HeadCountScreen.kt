@@ -66,7 +66,7 @@ private fun HeadCountWatchingContent(uiState: HeadCountUiState) {
             entering = uiState.entering,
             leaving = uiState.leaving,
             entersFromLeft = uiState.entersFromLeft,
-            walkProgress = walk.value,
+            walkProgress = { walk.value },
             modifier = Modifier.houseSize(),
         )
         Spacer(Modifier.height(20.dp))
@@ -153,7 +153,7 @@ private fun HeadCountRevealedHouse(count: Int) {
         entering = 0,
         leaving = 0,
         entersFromLeft = true,
-        walkProgress = 0f,
+        walkProgress = { 0f },
         revealedOccupants = count,
         modifier = Modifier.houseSize(),
     )

@@ -1196,7 +1196,7 @@ private fun HeadCountPreview() {
         entering = 2,
         leaving = 0,
         entersFromLeft = true,
-        walkProgress = 0.45f,
+        walkProgress = { 0.45f },
         modifier = Modifier.fillMaxWidth().aspectRatio(HeadCountSceneAspect),
     )
 }

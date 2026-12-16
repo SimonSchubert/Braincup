@@ -42,7 +42,8 @@ private const val RevealPerRow = 5
  *
  * One move is drawn at [walkProgress] 0..1: [entering] people queue in from one side and vanish
  * into the door, [leaving] people step out of it and walk off the other side. A batch walks at one
- * pace in single file, so the last of them reaches the door exactly at 1.
+ * pace in single file, so the last of them reaches the door exactly at 1. It is a lambda read while
+ * drawing, so an animated walk redraws the canvas each frame without recomposing the caller.
  *
  * With [revealedOccupants] set the roof lifts and the front wall is drawn as a cutaway with that
  * many people standing inside, which is how the answer is shown: as the house the player was
@@ -53,7 +54,7 @@ fun HeadCountHouse(
     entering: Int,
     leaving: Int,
     entersFromLeft: Boolean,
-    walkProgress: Float,
+    walkProgress: () -> Float,
     modifier: Modifier = Modifier,
     revealedOccupants: Int? = null,
 ) {
@@ -64,8 +65,9 @@ fun HeadCountHouse(
         } else {
             drawHouse(roofLift = 0f, isCutaway = false)
         }
-        drawEntering(entering, entersFromLeft, walkProgress)
-        drawLeaving(leaving, leavesToRight = entersFromLeft, walkProgress)
+        val progress = walkProgress()
+        drawEntering(entering, entersFromLeft, progress)
+        drawLeaving(leaving, leavesToRight = entersFromLeft, progress)
     }
 }
 

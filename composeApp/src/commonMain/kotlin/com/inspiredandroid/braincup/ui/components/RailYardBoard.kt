@@ -1,13 +1,16 @@
 package com.inspiredandroid.braincup.ui.components
 
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
@@ -17,6 +20,7 @@ import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
@@ -90,19 +94,42 @@ fun RailYardBoard(
         }
     }
 
+    // Trains ride over the switches so one is never lost under a key, and slip under the tunnel and
+    // the stations so they come out of one and disappear into the other. Only the middle layer reads
+    // trains(), and it has a graphics layer of its own, so a frame of the motion loop re-records
+    // just the trains; the yard below and above them is drawn again only when uiState changes.
     PrismCard(face = ground, facet = facet, modifier = modifier) {
-        Canvas(modifier = Modifier.fillMaxSize().then(tapModifier)) {
-            val geometry = BoardGeometry(size, uiState, this)
-            uiState.tracks.filter { !it.isOpen }.forEach { drawTrack(it, geometry, rail) }
-            uiState.tracks.filter { it.isOpen }.forEach { drawTrack(it, geometry, rail) }
-            uiState.switches.forEach { drawSwitch(it, geometry, isPressed = it.nodeIndex == pressedSwitch) }
-            // Trains ride over the switches so one is never lost under a key, and slip under the
-            // tunnel and the stations so they come out of one and disappear into the other.
-            trains().forEach { drawTrain(it, geometry, faces.getValue(it.color), patterns.getValue(it.color)) }
-            drawTunnel(geometry.toPx(uiState.tunnel), geometry)
-            uiState.stations.forEach {
-                drawStation(it, geometry, faces.getValue(it.color), patterns.getValue(it.color))
-            }
+        Box(modifier = Modifier.fillMaxSize().then(tapModifier)) {
+            Spacer(
+                modifier = Modifier.fillMaxSize().drawBehind {
+                    val geometry = BoardGeometry(size, uiState, this)
+                    uiState.tracks.filter { !it.isOpen }.forEach { drawTrack(it, geometry, rail) }
+                    uiState.tracks.filter { it.isOpen }.forEach { drawTrack(it, geometry, rail) }
+                    uiState.switches.forEach { drawSwitch(it, geometry, isPressed = it.nodeIndex == pressedSwitch) }
+                },
+            )
+            Spacer(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .graphicsLayer()
+                    .drawWithCache {
+                        val geometry = BoardGeometry(size, uiState, this)
+                        onDrawBehind {
+                            trains().forEach {
+                                drawTrain(it, geometry, faces.getValue(it.color), patterns.getValue(it.color))
+                            }
+                        }
+                    },
+            )
+            Spacer(
+                modifier = Modifier.fillMaxSize().drawBehind {
+                    val geometry = BoardGeometry(size, uiState, this)
+                    drawTunnel(geometry.toPx(uiState.tunnel), geometry)
+                    uiState.stations.forEach {
+                        drawStation(it, geometry, faces.getValue(it.color), patterns.getValue(it.color))
+                    }
+                },
+            )
         }
     }
 }
