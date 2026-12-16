@@ -87,10 +87,6 @@ fun App(
     DisposableEffect(iqTestController) {
         onDispose { iqTestController.dispose() }
     }
-    val audioPlayer = rememberAudioPlayer()
-    // Separate player so pad one-shots never stop ambient/game music.
-    val soundEffectPlayer = rememberAudioPlayer()
-
     var isMusicMuted by remember { mutableStateOf(controller.storage.isMusicMuted()) }
     var isSoundEffectsMuted by remember { mutableStateOf(controller.storage.isSoundEffectsMuted()) }
     var colorblindPaletteEnabled by remember {
@@ -111,15 +107,20 @@ fun App(
     }
 
     val systemDark = isSystemInDarkTheme()
-    val resolvedColorScheme = when (themeMode) {
-        ThemeMode.SYSTEM -> systemColorSchemeProvider?.invoke(systemDark)
-            ?: if (systemDark) DarkColorScheme else LightColorScheme
+    // Remembered because ColorScheme has no equals() and MaterialTheme provides it through a static
+    // CompositionLocal: a new instance recomposes every composable below the theme. On Android 12+
+    // the System theme's provider builds a new dynamic scheme on every call.
+    val resolvedColorScheme = remember(themeMode, systemDark, systemColorSchemeProvider) {
+        when (themeMode) {
+            ThemeMode.SYSTEM -> systemColorSchemeProvider?.invoke(systemDark)
+                ?: if (systemDark) DarkColorScheme else LightColorScheme
 
-        ThemeMode.LIGHT -> LightColorScheme
+            ThemeMode.LIGHT -> LightColorScheme
 
-        ThemeMode.DARK -> DarkColorScheme
+            ThemeMode.DARK -> DarkColorScheme
 
-        ThemeMode.OLED -> OledColorScheme
+            ThemeMode.OLED -> OledColorScheme
+        }
     }
 
     // Drive the system bar icon brightness from the resolved theme rather than the OS setting, so an
@@ -131,52 +132,10 @@ fun App(
         ThemeMode.DARK, ThemeMode.OLED -> true
     }
 
-    var menuAudio by remember { mutableStateOf<ByteArray?>(null) }
-    var gameAudio by remember { mutableStateOf<ByteArray?>(null) }
-    var simonPadAudio by remember { mutableStateOf<Map<GameColor, ByteArray>>(emptyMap()) }
-
     LaunchedEffect(Unit) {
         val opens = controller.storage.incrementAndGetTotalAppOpens()
         if (opens % 5 == 0) {
             ReviewBridge.requestInAppReview?.invoke()
-        }
-    }
-
-    // Music is only fetched once it can actually be heard. On web these are plain WAV files served
-    // uncompressed, so a visitor with music off would otherwise pay 1.1 MB for ambient audio on
-    // every load and another 3.5 MB the moment they start a game.
-    LaunchedEffect(isMusicMuted) {
-        if (isMusicMuted) return@LaunchedEffect
-        if (menuAudio == null) {
-            try {
-                menuAudio = Res.readBytes("files/menu_ambient.wav")
-            } catch (_: Exception) {
-            }
-        }
-    }
-
-    // Small one-shots (~18 KB each). Loaded on their own so muting music still leaves Simon audible.
-    LaunchedEffect(isSoundEffectsMuted) {
-        if (isSoundEffectsMuted || simonPadAudio.isNotEmpty()) return@LaunchedEffect
-        val loaded = mutableMapOf<GameColor, ByteArray>()
-        for ((color, path) in SimonPadSounds.paths) {
-            try {
-                loaded[color] = Res.readBytes(path)
-            } catch (_: Exception) {
-            }
-        }
-        simonPadAudio = loaded
-    }
-
-    val currentEntry by navController.currentBackStackEntryAsState()
-    val isPlayingGame = currentEntry?.destination?.isGamePlayRoute() == true
-
-    LaunchedEffect(isPlayingGame, isMusicMuted) {
-        if (isPlayingGame && !isMusicMuted && gameAudio == null) {
-            try {
-                gameAudio = Res.readBytes("files/game_focus.wav")
-            } catch (_: Exception) {
-            }
         }
     }
 
@@ -197,42 +156,12 @@ fun App(
         }
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
-    DisposableEffect(lifecycleOwner, audioPlayer, isMusicMuted) {
-        val observer = LifecycleEventObserver { _, event ->
-            when (event) {
-                Lifecycle.Event.ON_PAUSE -> if (!isMusicMuted) audioPlayer.pause()
-                Lifecycle.Event.ON_RESUME -> if (!isMusicMuted) audioPlayer.resume()
-                else -> {}
-            }
-        }
-        lifecycleOwner.lifecycle.addObserver(observer)
-        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
-    }
-
-    LaunchedEffect(isPlayingGame, isMusicMuted, menuAudio, gameAudio) {
-        if (isMusicMuted) {
-            audioPlayer.stop()
-            return@LaunchedEffect
-        }
-        val data = if (isPlayingGame) gameAudio else menuAudio
-        if (data != null) {
-            audioPlayer.play(data, loop = true)
-        }
-    }
-
-    LaunchedEffect(isSoundEffectsMuted) {
-        if (isSoundEffectsMuted) soundEffectPlayer.stop()
-    }
-
-    val latestSoundEffectsMuted by rememberUpdatedState(isSoundEffectsMuted)
-    val latestSimonPadAudio by rememberUpdatedState(simonPadAudio)
-    LaunchedEffect(controller, soundEffectPlayer) {
-        controller.simonPadSoundEvents.collect { color ->
-            if (latestSoundEffectsMuted) return@collect
-            val data = latestSimonPadAudio[color] ?: return@collect
-            soundEffectPlayer.play(data, loop = false)
-        }
-    }
+    AppAudio(
+        controller = controller,
+        navController = navController,
+        isMusicMuted = isMusicMuted,
+        isSoundEffectsMuted = isSoundEffectsMuted,
+    )
 
     // Forces the whole subtree to recompose against the new locale; see LocalAppLanguage for why
     // this is a static CompositionLocal and not key(). Nothing below reads it.
@@ -1037,7 +966,7 @@ fun App(
         val pathSuffix = pendingExternalRoute ?: return@LaunchedEffect
         externalRoutes.consume()
         // The IQ test runs on its own controller, whose timer stops nowhere else.
-        if (currentEntry?.destination?.hasRoute<IqTestPlay>() == true) {
+        if (navController.currentBackStackEntry?.destination?.hasRoute<IqTestPlay>() == true) {
             iqTestController.abandon()
         }
         controller.openExternalRoute(pathSuffix)
@@ -1065,3 +994,99 @@ private fun NavDestination.isGamePlayRoute(): Boolean = hasRoute<Playing>() ||
     hasRoute<CheckersPlay>() ||
     hasRoute<IqTestPlay>() ||
     hasRoute<CheckmatePlay>()
+
+/**
+ * Music and sound effects. A composable of its own so that the state it reads, the back stack and
+ * the audio buffers as they finish loading, recomposes only this and not the whole [App].
+ */
+@Composable
+private fun AppAudio(
+    controller: GameController,
+    navController: NavController,
+    isMusicMuted: Boolean,
+    isSoundEffectsMuted: Boolean,
+) {
+    val audioPlayer = rememberAudioPlayer()
+    // Separate player so pad one-shots never stop ambient/game music.
+    val soundEffectPlayer = rememberAudioPlayer()
+
+    var menuAudio by remember { mutableStateOf<ByteArray?>(null) }
+    var gameAudio by remember { mutableStateOf<ByteArray?>(null) }
+    var simonPadAudio by remember { mutableStateOf<Map<GameColor, ByteArray>>(emptyMap()) }
+
+    // Music is only fetched once it can actually be heard. On web these are plain WAV files served
+    // uncompressed, so a visitor with music off would otherwise pay 1.1 MB for ambient audio on
+    // every load and another 3.5 MB the moment they start a game.
+    LaunchedEffect(isMusicMuted) {
+        if (isMusicMuted) return@LaunchedEffect
+        if (menuAudio == null) {
+            try {
+                menuAudio = Res.readBytes("files/menu_ambient.wav")
+            } catch (_: Exception) {
+            }
+        }
+    }
+
+    // Small one-shots (~18 KB each). Loaded on their own so muting music still leaves Simon audible.
+    LaunchedEffect(isSoundEffectsMuted) {
+        if (isSoundEffectsMuted || simonPadAudio.isNotEmpty()) return@LaunchedEffect
+        val loaded = mutableMapOf<GameColor, ByteArray>()
+        for ((color, path) in SimonPadSounds.paths) {
+            try {
+                loaded[color] = Res.readBytes(path)
+            } catch (_: Exception) {
+            }
+        }
+        simonPadAudio = loaded
+    }
+
+    val currentEntry by navController.currentBackStackEntryAsState()
+    val isPlayingGame = currentEntry?.destination?.isGamePlayRoute() == true
+
+    LaunchedEffect(isPlayingGame, isMusicMuted) {
+        if (isPlayingGame && !isMusicMuted && gameAudio == null) {
+            try {
+                gameAudio = Res.readBytes("files/game_focus.wav")
+            } catch (_: Exception) {
+            }
+        }
+    }
+
+    val lifecycleOwner = LocalLifecycleOwner.current
+    DisposableEffect(lifecycleOwner, audioPlayer, isMusicMuted) {
+        val observer = LifecycleEventObserver { _, event ->
+            when (event) {
+                Lifecycle.Event.ON_PAUSE -> if (!isMusicMuted) audioPlayer.pause()
+                Lifecycle.Event.ON_RESUME -> if (!isMusicMuted) audioPlayer.resume()
+                else -> {}
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
+
+    LaunchedEffect(isPlayingGame, isMusicMuted, menuAudio, gameAudio) {
+        if (isMusicMuted) {
+            audioPlayer.stop()
+            return@LaunchedEffect
+        }
+        val data = if (isPlayingGame) gameAudio else menuAudio
+        if (data != null) {
+            audioPlayer.play(data, loop = true)
+        }
+    }
+
+    LaunchedEffect(isSoundEffectsMuted) {
+        if (isSoundEffectsMuted) soundEffectPlayer.stop()
+    }
+
+    val latestSoundEffectsMuted by rememberUpdatedState(isSoundEffectsMuted)
+    val latestSimonPadAudio by rememberUpdatedState(simonPadAudio)
+    LaunchedEffect(controller, soundEffectPlayer) {
+        controller.simonPadSoundEvents.collect { color ->
+            if (latestSoundEffectsMuted) return@collect
+            val data = latestSimonPadAudio[color] ?: return@collect
+            soundEffectPlayer.play(data, loop = false)
+        }
+    }
+}
