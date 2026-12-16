@@ -21,6 +21,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -221,8 +222,9 @@ fun BullsAndCowsDemo(modifier: Modifier = Modifier) {
     val spacing = 6.dp
     val density = LocalDensity.current
     val slidePx = with(density) { (tileSize + spacing).toPx() }
-    // Cow slides left by one slot (from index 2 → 1).
-    val cowOffsetX = -(cowSlide.value * slidePx)
+    // Cow slides left by one slot (from index 2 → 1). Read in the offset lambda, and the colour only
+    // as it crosses its threshold, so the slide does not recompose the demo every frame.
+    val cowSettled by remember { derivedStateOf { cowSlide.value >= 0.85f } }
 
     Column(
         modifier = modifier.fillMaxWidth(),
@@ -295,13 +297,12 @@ fun BullsAndCowsDemo(modifier: Modifier = Modifier) {
                     val originX = with(density) {
                         ((tileSize + spacing) * CowFromIndex).toPx()
                     }
-                    val flyingRole =
-                        if (cowSlide.value >= 0.85f) DemoDigitRole.BULL else DemoDigitRole.COW
+                    val flyingRole = if (cowSettled) DemoDigitRole.BULL else DemoDigitRole.COW
                     Box(
                         modifier = Modifier
                             .offset {
                                 IntOffset(
-                                    x = (originX + cowOffsetX).roundToInt(),
+                                    x = (originX - cowSlide.value * slidePx).roundToInt(),
                                     y = 0,
                                 )
                             },
