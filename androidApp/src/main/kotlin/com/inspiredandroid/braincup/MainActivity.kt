@@ -9,6 +9,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.core.content.pm.ShortcutManagerCompat
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import com.inspiredandroid.braincup.api.ReviewBridge
+import com.inspiredandroid.braincup.learn.LearnCatalog
 import com.inspiredandroid.braincup.licenses.AttributionRegistry
 import com.inspiredandroid.braincup.navigation.ExternalRouteRequests
 import kotlinx.coroutines.CoroutineScope
@@ -23,6 +24,7 @@ class MainActivity : ComponentActivity() {
     private val shortcutScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        warmUpOffMainThread()
         installSplashScreen()
         enableEdgeToEdge(
             statusBarStyle = SystemBarStyle.auto(
@@ -49,6 +51,18 @@ class MainActivity : ComponentActivity() {
                 externalRoutes = externalRoutes,
             )
         }
+    }
+
+    /**
+     * The main menu's first frame reads the Learn progress, which builds the whole Learn catalog
+     * (every unit, lesson and their string resources), and the preferences file that UserStorage
+     * reads. Both used to happen on the main thread during that first composition. Starting them
+     * here overlaps them with window and Compose setup; the menu then only waits for what is left.
+     */
+    private fun warmUpOffMainThread() {
+        // Fetching the default preferences starts the platform's own background load of the file.
+        getSharedPreferences("${packageName}_preferences", MODE_PRIVATE)
+        Thread({ LearnCatalog.allUnits }, "braincup-warmup").start()
     }
 
     override fun onNewIntent(intent: Intent) {
