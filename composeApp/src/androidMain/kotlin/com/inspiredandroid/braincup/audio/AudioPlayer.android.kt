@@ -152,8 +152,14 @@ private fun parsePcm16Wav(bytes: ByteArray): Pcm16Wav? {
  * Streams the samples on its own thread and wraps by writing the start right after the end, so
  * the loop is sample-accurate. stop() and pause() interrupt a blocked write, which lets the thread
  * notice it was stopped and release the track itself.
+ *
+ * While paused the thread waits for resume() or stop(). A blocking write to a paused track returns
+ * at once without writing, so looping on it kept a CPU core busy for as long as the app was in the
+ * background.
  */
 private class PcmLoop(private val wav: Pcm16Wav) {
+    private val lock = Object()
+
     @Volatile
     private var stopped = false
 
@@ -200,6 +206,12 @@ private class PcmLoop(private val wav: Pcm16Wav) {
             val end = wav.dataOffset + wav.dataLength
             var position = wav.dataOffset
             while (!stopped) {
+                if (paused) {
+                    synchronized(lock) {
+                        while (paused && !stopped) lock.wait()
+                    }
+                    continue
+                }
                 val written =
                     audioTrack.write(wav.bytes, position, end - position, AudioTrack.WRITE_BLOCKING)
                 if (written < 0) break
@@ -224,6 +236,7 @@ private class PcmLoop(private val wav: Pcm16Wav) {
             track?.flush()
         } catch (_: Exception) {
         }
+        synchronized(lock) { lock.notifyAll() }
     }
 
     fun pause() {
@@ -240,5 +253,6 @@ private class PcmLoop(private val wav: Pcm16Wav) {
             track?.play()
         } catch (_: Exception) {
         }
+        synchronized(lock) { lock.notifyAll() }
     }
 }
