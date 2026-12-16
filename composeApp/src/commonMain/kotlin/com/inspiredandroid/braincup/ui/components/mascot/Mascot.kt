@@ -108,6 +108,9 @@ private const val BLINK_DURATION_S = 0.14f
 private const val YAWN_DURATION_S = 1.9f
 private const val SNORE_PERIOD_S = 3f
 
+// A little under 1/30 s, so 60 Hz draws every second frame and 120 Hz every fourth.
+private const val CALM_FRAME_NANOS = 30_000_000L
+
 private val FaceFront = Color(0xFFFF9678)
 private val FaceSide = Color(0xFFF87B57)
 private val Ink = Color(0xFF2B2622)
@@ -239,6 +242,25 @@ private class MascotAnimator(seed: Int) {
     }
 
     fun sway() = 7f * sin(2f * PI.toFloat() * time / SWAY_PERIOD_S)
+
+    /**
+     * Only breathing and the crown's sway are moving. Both are slow: on the main menu the crown
+     * moves under 9 px a second, well under a pixel between frames at [CALM_FRAME_NANOS]. Anything
+     * quicker (a hop, a blink, a glint, a foot tap, a spring settling, the snore) is not calm.
+     */
+    fun isCalm(): Boolean = !airborne &&
+        anticipationLeft <= 0f &&
+        glint < 0f &&
+        toeAngle == 0f &&
+        eyeOpenness == 1f &&
+        yawn == 0f &&
+        sleepiness < 0.01f &&
+        abs(squashVelocity) < 0.01f &&
+        abs(squash - squashTarget) < 0.001f &&
+        abs(glassesVelocity) < 0.01f &&
+        abs(glasses - glassesTarget) < 0.001f &&
+        abs(armVelocity) < 0.01f &&
+        abs(arm - armTarget) < 0.001f
 
     fun step(dt: Float) {
         var remaining = min(dt, 1f / 20f)
@@ -477,11 +499,18 @@ fun Mascot(
         LaunchedEffect(mood) { animator.setMood(mood) }
         LaunchedEffect(animator) {
             var last = withFrameNanos { it }
+            var lastDrawn = last
             while (true) {
                 withFrameNanos { now ->
                     animator.step((now - last) / 1_000_000_000f)
                     last = now
-                    frameNanos = now
+                    // Each redraw re-rasterizes every deformed shape, several milliseconds of
+                    // render-thread work. While calm the pose barely moves, so redraw at about
+                    // 30 fps instead of the display's 60 or 120.
+                    if (!animator.isCalm() || now - lastDrawn >= CALM_FRAME_NANOS) {
+                        frameNanos = now
+                        lastDrawn = now
+                    }
                 }
             }
         }
