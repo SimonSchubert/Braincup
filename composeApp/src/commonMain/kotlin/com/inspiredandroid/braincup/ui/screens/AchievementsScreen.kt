@@ -26,7 +26,7 @@ fun AchievementsScreen(
     storage: UserStorage,
     onBack: () -> Unit,
 ) {
-    val unlockedAchievements = storage.getUnlockedAchievements()
+    val unlockedAchievements = remember(storage) { storage.getUnlockedAchievements().toSet() }
     val allAchievements = UserStorage.Achievements.displayOrder
 
     // The list runs under the gesture/navigation bar, as on the home screen, and holds the last

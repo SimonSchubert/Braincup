@@ -118,7 +118,9 @@ fun CheckersPlayScreen(
         }
     }
 
-    val result = board.result()
+    // The board is immutable and replaced on every move, so it keys what is derived from it: both
+    // run a legal-move search, and a remembered list lets the board skip when nothing changed.
+    val result = remember(board) { board.result() }
 
     // Only a win over the CPU earns XP. Resigning leaves the result ONGOING, so it never counts.
     LaunchedEffect(result, mode) {
@@ -131,7 +133,7 @@ fun CheckersPlayScreen(
         resignedBy == null &&
         result == CheckersResult.ONGOING &&
         (mode == CheckersMode.VS_HUMAN || board.sideToMove == HUMAN)
-    val legalMoves = if (humanCanInteract) board.legalMoves() else emptyList()
+    val legalMoves = remember(board, humanCanInteract) { if (humanCanInteract) board.legalMoves() else emptyList() }
     val mustCapture = legalMoves.firstOrNull()?.isCapture == true
 
     fun onSquareTapped(index: Int) {
