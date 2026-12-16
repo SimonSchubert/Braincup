@@ -11,6 +11,10 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Braincup"
         tools:targetApi="33">
+        <!-- Lets :baselineprofile and Perfetto measure release builds without making them debuggable. -->
+        <profileable
+            android:shell="true"
+            tools:targetApi="29" />
         <activity
             android:name="com.inspiredandroid.braincup.MainActivity"
             android:exported="true"
