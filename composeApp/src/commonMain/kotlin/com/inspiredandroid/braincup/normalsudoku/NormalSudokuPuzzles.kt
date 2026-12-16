@@ -1,7 +1,5 @@
 package com.inspiredandroid.braincup.normalsudoku
 
-import kotlin.random.Random
-
 enum class SudokuDifficulty { BEGINNER, EASY, MEDIUM, HARD, EXPERT }
 
 data class NormalSudokuPuzzle(
@@ -12,204 +10,143 @@ data class NormalSudokuPuzzle(
 )
 
 /**
- * Curated set of 50 9x9 sudoku puzzles, 10 per difficulty tier. Puzzles are produced
- * deterministically from a fixed base solution by applying validity-preserving
- * transforms (digit relabel, row/column/band/stack swaps, optional transpose) and then
- * removing cells in a seeded order while the backtracking solver still reports a single
- * solution. This guarantees every puzzle is uniquely solvable; the matching solution
- * is precomputed and stored alongside the clue string.
+ * Curated set of 50 9x9 sudoku puzzles, 10 per difficulty tier, each uniquely solvable. Clues and
+ * solutions are rows of 81 digits, 0 for an empty cell.
  *
- * Generation runs once on first access via `lazy` and takes well under a second on
- * typical hardware. Seeds are stable, so the same 50 puzzles ship in every build.
+ * They are fixed data rather than generated at runtime: the generator (NormalSudokuGenerator in
+ * the tests, which also checks it still produces exactly these) runs a backtracking solver once per
+ * removed cell, and took several hundred milliseconds on the main thread the first time the Sudoku
+ * menu opened.
  */
 object NormalSudokuPuzzles {
-    val all: List<NormalSudokuPuzzle> by lazy { generate() }
+    val all: List<NormalSudokuPuzzle> by lazy {
+        SudokuDifficulty.entries.flatMap { difficulty ->
+            tiers.getValue(difficulty).mapIndexed { index, (clues, solution) ->
+                NormalSudokuPuzzle(
+                    id = "${difficulty.name.lowercase()}-${(index + 1).toString().padStart(2, '0')}",
+                    difficulty = difficulty,
+                    clues = clues,
+                    solution = solution,
+                )
+            }
+        }
+    }
 
     fun byDifficulty(difficulty: SudokuDifficulty): List<NormalSudokuPuzzle> = all.filter { it.difficulty == difficulty }
 
     fun byId(id: String): NormalSudokuPuzzle? = all.firstOrNull { it.id == id }
 
-    private val baseSolution: IntArray = intArrayOf(
-        5, 3, 4, 6, 7, 8, 9, 1, 2,
-        6, 7, 2, 1, 9, 5, 3, 4, 8,
-        1, 9, 8, 3, 4, 2, 5, 6, 7,
-        8, 5, 9, 7, 6, 1, 4, 2, 3,
-        4, 2, 6, 8, 5, 3, 7, 9, 1,
-        7, 1, 3, 9, 2, 4, 8, 5, 6,
-        9, 6, 1, 5, 3, 7, 2, 8, 4,
-        2, 8, 7, 4, 1, 9, 6, 3, 5,
-        3, 4, 5, 2, 8, 6, 1, 7, 9,
+    // Clues to solution, in id order within each tier.
+    private val tiers: Map<SudokuDifficulty, List<Pair<String, String>>> = mapOf(
+        SudokuDifficulty.BEGINNER to listOf(
+            "270805109803096500150720064715004390904360050000000401020908005501402008490607200" to
+                "276845139843196527159723864715284396984361752632579481327918645561432978498657213",
+            "800023040500700902030650807610000493007346100420900065380000601040860079096031284" to
+                "879123546561784932234659817618275493957346128423918765382497651145862379796531284",
+            "603548001400030780900070436080069070006487193107320064000603208031700040000810307" to
+                "673548921412936785958271436384169572526487193197325864745693218831752649269814357",
+            "305040701070061083208009050003712846020900305007603029182496530730000900506000400" to
+                "365248791479561283218379654953712846621984375847653129182496537734125968596837412",
+            "706000001845000290021690004500016000214780905060400187182300509050029010639500420" to
+                "796245831845137296321698754578916342214783965963452187182364579457829613639571428",
+            "008065037600038410900700856470089061026043790193070204760804023002007040009050000" to
+                "218465937657938412934721856475289361826143795193576284761894523582317649349652178",
+            "400150967800029435065070200500000700000793010020015043256900300140206050390507126" to
+                "432158967871629435965374281513462798684793512729815643256981374147236859398547126",
+            "050300060902580300800407052045278090000140000218650430106000843500806710083910506" to
+                "457392168962581374831467952345278691679143285218659437196725843524836719783914526",
+            "408900237003274856257806019602105090819760000045090000086500920074000380000080070" to
+                "468951237193274856257836419632145798819762543745398162386517924574629381921483675",
+            "700639018190508607508400020000860072030014005071200003685307201010906700947100800" to
+                "724639518193528647568471329459863172236714985871295463685347291312986754947152836",
+        ),
+        SudokuDifficulty.EASY to listOf(
+            "013052070000670004078009060030800600056203000009007000705946003060305700384721500" to
+                "613452978592678134478139265237814659156293487849567321725946813961385742384721596",
+            "647982000000007400008000900965031000001000640002600005506120800319864057020000361" to
+                "647982513293517486158346972965431728731258649482679135576123894319864257824795361",
+            "980041070500000481004005069340000006079008203005034090063409700051720030097000010" to
+                "986341572532697481714285369348972156179568243625134897863419725451726938297853614",
+            "004000290000984030003562841040850000710003056509010000400008312091025080380000060" to
+                "864137295125984637973562841246859173718243956539716428457698312691325784382471569",
+            "001000308007008004086040079304580790875903602019007000100095000592760000000002906" to
+                "451279368937658214286341579324586791875913642619427835163895427592764183748132956",
+            "345002601720100043601003008900200000030090102170350006003009005000500300207431809" to
+                "345982671728165943691743258986214537534697182172358496463829715819576324257431869",
+            "490710020270403109083692000010500060000270300000906407548369201027000000901000000" to
+                "495718623276453189183692754719534862864271395352986417548369271627145938931827546",
+            "600508390019000200000900067053009020401060073026700005190850032067000510000012709" to
+                "672548391819376254345921867753189426481265973926734185194857632267493518538612749",
+            "180090204000475008400218037056000071000054300004030090508160723720003000600800009" to
+                "187396254932475618465218937356982471891754362274631895548169723729543186613827549",
+            "081706004700108020695400000010547902900802710870310000509000030130680090008030000" to
+                "281796354743158629695423871316547982954862713872319546569271438137684295428935167",
+        ),
+        SudokuDifficulty.MEDIUM to listOf(
+            "308009706020800395900230000100060000000007640786092000000025069000080004009003010" to
+                "348159726621874395975236481134568972592317648786492153413725869267981534859643217",
+            "062400300000632105000500060910000578003980000080000000608750002300009006000364090" to
+                "562417389879632145134598267916243578723985614485176923698751432341829756257364891",
+            "500080000037504090012006358703000080094200000108000000041057902000020073000009005" to
+                "569382147837514296412796358723145689694278531158963724341857962985621473276439815",
+            "000030000453106000000070563060000010500020049020000730038200974000043080006980050" to
+                "687532491453196827912874563369457218571328649824619735138265974295743186746981352",
+            "302100705560239000900000000019000080800007000074000153098020000006450000450061008" to
+                "342186795567239814981574362219345687835617429674892153198723546726458931453961278",
+            "000001020048000006392000071900706018203000600060000030025300000030040100600027345" to
+                "576891423148273596392564871954736218213489657867152934425318769739645182681927345",
+            "240030000379020000600905027000309006700250913000617040051802000800000075000000000" to
+                "245736891379128564618945327124389756786254913593617248451872639862493175937561482",
+            "070040020102070400000852907210700000000000100035980060000007089720000340309400001" to
+                "978143625152679438643852917216735894897264153435981762564317289721598346389426571",
+            "000005200043078065570004800410930000000000300000750419007800004800019002000607100" to
+                "681395247243178965579264831416932758795481326328756419167823594834519672952647183",
+            "001800236000250000608004907000090005092503000800000002000018504179040020400000609" to
+                "541879236937256148628134957316492785792583461854761392263918574179645823485327619",
+        ),
+        SudokuDifficulty.HARD to listOf(
+            "800002000003000007970000260000010005700850640180000000030607002027031009500900000" to
+                "856792314243168597971345268364219875792853641185476923439687152627531489518924736",
+            "300070090020006005800039064000001000000758001001940600003004006000007080940100000" to
+                "316475298429816735857239164734621859692758341581943627273584916165397482948162573",
+            "900000205082000003000200000530080600060401000000007000096010300400300100371060940" to
+                "943876215682145793715293486534982671867431529129657834296714358458329167371568942",
+            "080930000006070010003002009000009024018000970000200031850007000000150000700308040" to
+                "587931462926475318143862759635719824218543976479286531854627193392154687761398245",
+            "000426310200000070036000008072800004000007003098000000005003067020060000804000502" to
+                "587426319249318675136759248672835194451697823398142756915283467723564981864971532",
+            "016004007400000000000605010000502060750803000080040305040700800000010400021400900" to
+                "216984537475321689398675214134592768759863142682147395943756821867219453521438976",
+            "400870013007305090005104070000009307042008000600000800000900030050000400030000026" to
+                "469872513817365294325194678581249367742638951693517842274986135156723489938451726",
+            "600000007050049800028600004700056030900013000001400570500004000000070090000000785" to
+                "649825317357149862128637954784256139965713248231498576573984621816572493492361785",
+            "900000026000000000000506090008003005070000010001009600030610500100008207790320860" to
+                "953481726416792358287536194628143975379865412541279683832617549164958237795324861",
+            "900062370080500060000007400520000040000723000000004100200009000003270804070008006" to
+                "951462378487531269362897451529186743814723695736954182248619537693275814175348926",
+        ),
+        SudokuDifficulty.EXPERT to listOf(
+            "080000020002003000531006000000004050009765100000100704000400308000000070095000600" to
+                "684917523972583416531246987167324859849765132253198764726451398418639275395872641",
+            "000004000000900602690008000405000070001000060000089004006090050000207040708043000" to
+                "512364789874915632693728415425136978981472563367589124246891357139257846758643291",
+            "080005000025700800000000009000030740900100005700200100000070300004050000001620908" to
+                "689315472425796831137482569812539746943167285756248193568971324294853617371624958",
+            "020000010000410000100360008068050090200000064090000000730020900500000240000000081" to
+                "623785419879412635154369728468257193217938564395641872731824956586193247942576381",
+            "000000000960000020200400800040800006500070040790200053600002731003704000000000000" to
+                "485627319967138524231495867342851976516379248798246153654982731823714695179563482",
+            "100030080807006000000020000900300050000005090304190000009210000080007002070040008" to
+                "126739485897456123543821769968374251712685394354192876639218547481567932275943618",
+            "004030000000900008000006040400000050500800901068001000805000002073050180000007006" to
+                "254738619316945278987126345491362857532874961768591423845613792673259184129487536",
+            "530020900001907028700000100800090002000105300000003005005002000609000000000410000" to
+                "538621947461937528792854163853796412276145389914283675185362794649578231327419856",
+            "001830500205000009007000201000600072000021000500300006000060000069080000400200300" to
+                "691832547235147689847596231913654872786921453524378916152463798369785124478219365",
+            "009001005070020001300900004800400360000000000400563002000000100120700900030040000" to
+                "249681735578324691361975284852417369613892457497563812984256173125738946736149528",
+        ),
     )
-
-    private fun targetClues(difficulty: SudokuDifficulty): Int = when (difficulty) {
-        SudokuDifficulty.BEGINNER -> 44
-        SudokuDifficulty.EASY -> 38
-        SudokuDifficulty.MEDIUM -> 32
-        SudokuDifficulty.HARD -> 28
-        SudokuDifficulty.EXPERT -> 25
-    }
-
-    private fun generate(): List<NormalSudokuPuzzle> {
-        val result = mutableListOf<NormalSudokuPuzzle>()
-        for (difficulty in SudokuDifficulty.entries) {
-            val target = targetClues(difficulty)
-            for (i in 1..10) {
-                val seed = difficulty.ordinal * 1000L + i
-                val solution = transform(baseSolution, Random(seed))
-                val puzzle = removeCells(solution, target, Random(seed * 31 + 7))
-                result += NormalSudokuPuzzle(
-                    id = "${difficulty.name.lowercase()}-${i.toString().padStart(2, '0')}",
-                    difficulty = difficulty,
-                    clues = puzzle.toGridString(),
-                    solution = solution.toGridString(),
-                )
-            }
-        }
-        return result
-    }
-
-    private fun transform(source: IntArray, rng: Random): IntArray {
-        var grid = source.copyOf()
-
-        val digitPerm = (1..9).shuffled(rng)
-        grid = IntArray(81) { digitPerm[grid[it] - 1] }
-
-        for (band in 0..2) {
-            val order = (0..2).shuffled(rng)
-            grid = permuteRowsInBand(grid, band, order)
-        }
-        grid = permuteBands(grid, (0..2).shuffled(rng))
-
-        for (stack in 0..2) {
-            val order = (0..2).shuffled(rng)
-            grid = permuteColsInStack(grid, stack, order)
-        }
-        grid = permuteStacks(grid, (0..2).shuffled(rng))
-
-        if (rng.nextBoolean()) {
-            val transposed = IntArray(81)
-            for (r in 0..8) for (c in 0..8) transposed[c * 9 + r] = grid[r * 9 + c]
-            grid = transposed
-        }
-        return grid
-    }
-
-    private fun permuteRowsInBand(grid: IntArray, band: Int, order: List<Int>): IntArray {
-        val out = grid.copyOf()
-        for (r in 0..2) {
-            val srcRow = band * 3 + order[r]
-            val dstRow = band * 3 + r
-            for (c in 0..8) out[dstRow * 9 + c] = grid[srcRow * 9 + c]
-        }
-        return out
-    }
-
-    private fun permuteBands(grid: IntArray, order: List<Int>): IntArray {
-        val out = IntArray(81)
-        for (band in 0..2) {
-            for (r in 0..2) {
-                for (c in 0..8) {
-                    out[(band * 3 + r) * 9 + c] = grid[(order[band] * 3 + r) * 9 + c]
-                }
-            }
-        }
-        return out
-    }
-
-    private fun permuteColsInStack(grid: IntArray, stack: Int, order: List<Int>): IntArray {
-        val out = grid.copyOf()
-        for (c in 0..2) {
-            val srcCol = stack * 3 + order[c]
-            val dstCol = stack * 3 + c
-            for (r in 0..8) out[r * 9 + dstCol] = grid[r * 9 + srcCol]
-        }
-        return out
-    }
-
-    private fun permuteStacks(grid: IntArray, order: List<Int>): IntArray {
-        val out = IntArray(81)
-        for (stack in 0..2) {
-            for (c in 0..2) {
-                for (r in 0..8) {
-                    out[r * 9 + stack * 3 + c] = grid[r * 9 + order[stack] * 3 + c]
-                }
-            }
-        }
-        return out
-    }
-
-    private fun removeCells(solution: IntArray, targetClues: Int, rng: Random): IntArray {
-        val puzzle = solution.copyOf()
-        val positions = (0..80).shuffled(rng)
-        var remaining = 81
-        for (pos in positions) {
-            if (remaining <= targetClues) break
-            val saved = puzzle[pos]
-            puzzle[pos] = 0
-            if (countSolutions(puzzle.copyOf(), max = 2) == 1) {
-                remaining--
-            } else {
-                puzzle[pos] = saved
-            }
-        }
-        return puzzle
-    }
-
-    private fun countSolutions(grid: IntArray, max: Int): Int {
-        var found = 0
-        fun backtrack(): Boolean {
-            var bestPos = -1
-            var bestCount = 10
-            for (i in 0..80) {
-                if (grid[i] == 0) {
-                    var c = 0
-                    for (d in 1..9) if (canPlace(grid, i, d)) c++
-                    if (c < bestCount) {
-                        bestCount = c
-                        bestPos = i
-                        if (c <= 1) break
-                    }
-                }
-            }
-            if (bestPos == -1) {
-                found++
-                return found >= max
-            }
-            if (bestCount == 0) return false
-            for (d in 1..9) {
-                if (canPlace(grid, bestPos, d)) {
-                    grid[bestPos] = d
-                    if (backtrack()) {
-                        grid[bestPos] = 0
-                        return true
-                    }
-                    grid[bestPos] = 0
-                }
-            }
-            return false
-        }
-        backtrack()
-        return found
-    }
-
-    private fun canPlace(grid: IntArray, pos: Int, digit: Int): Boolean {
-        val row = pos / 9
-        val col = pos % 9
-        for (i in 0..8) {
-            if (grid[row * 9 + i] == digit) return false
-            if (grid[i * 9 + col] == digit) return false
-        }
-        val br = (row / 3) * 3
-        val bc = (col / 3) * 3
-        for (r in br until br + 3) {
-            for (c in bc until bc + 3) {
-                if (grid[r * 9 + c] == digit) return false
-            }
-        }
-        return true
-    }
-
-    private fun IntArray.toGridString(): String = buildString(81) {
-        for (v in this@toGridString) append(v)
-    }
 }
