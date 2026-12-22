@@ -46,6 +46,7 @@ import com.inspiredandroid.braincup.locale.appLanguageForTag
 import com.inspiredandroid.braincup.locale.isRightToLeftLanguage
 import com.inspiredandroid.braincup.navigation.AppNavHost
 import com.inspiredandroid.braincup.navigation.ExternalRouteRequests
+import com.inspiredandroid.braincup.navigation.popRestoredScreensWithoutState
 import com.inspiredandroid.braincup.normalchess.NormalChessDifficulty
 import com.inspiredandroid.braincup.normalchess.NormalChessMode
 import com.inspiredandroid.braincup.reversi.ReversiDifficulty
@@ -959,6 +960,7 @@ fun App(
     }
 
     LaunchedEffect(navController) {
+        navController.popRestoredScreensWithoutState()
         onNavHostReady(navController)
     }
 
