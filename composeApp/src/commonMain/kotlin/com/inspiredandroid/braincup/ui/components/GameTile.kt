@@ -1005,7 +1005,7 @@ private fun PathFinderPreview() {
                 Row(modifier = Modifier.fillMaxWidth()) {
                     row.forEach { figure ->
                         ColorPrismCell(
-                            face = figure.color.composeColor(),
+                            face = if (figure.color == GameColor.GREY_LIGHT) PreviewCardFace else figure.color.composeColor(),
                             facet = PreviewDepth,
                             modifier = Modifier.weight(1f).aspectRatio(1f).padding(1.dp),
                         )

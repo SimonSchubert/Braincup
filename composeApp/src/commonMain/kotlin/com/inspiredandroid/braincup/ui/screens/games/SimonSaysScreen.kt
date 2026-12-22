@@ -12,27 +12,45 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
+import braincup.composeapp.generated.resources.Res
+import braincup.composeapp.generated.resources.simon_says_demo_repeat
 import com.inspiredandroid.braincup.app.*
 import com.inspiredandroid.braincup.games.SimonSaysGame
 import com.inspiredandroid.braincup.games.tools.composeColor
 import com.inspiredandroid.braincup.ui.components.*
+import com.inspiredandroid.braincup.ui.components.LocalIsRoomyHeight
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.delay
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 internal fun ColumnScope.SimonSaysContent(
     uiState: SimonSaysUiState,
     onAnswer: (String) -> Unit,
 ) {
-    val cellMax = if (LocalIsCompactHeight.current) 96.dp else 140.dp
+    val cellMax = when {
+        LocalIsCompactHeight.current -> 96.dp
+        LocalIsRoomyHeight.current -> 150.dp
+        else -> 140.dp
+    }
     val isClickable = uiState.phase == SimonSaysGame.Phase.ANSWERING
     // Bumps on every accepted tap so a second press of the same color can re-pulse the pad
     // (pad type alone stays TAPPED and would not restart the color animation).
     val tapFlashKey = uiState.tappedCount
 
+    if (!LocalIsCompactHeight.current) {
+        SequencePrompt(
+            isShowing = uiState.phase == SimonSaysGame.Phase.SHOWING,
+            isAnswering = isClickable,
+            repeatPrompt = stringResource(Res.string.simon_says_demo_repeat),
+        )
+        // The disc's rim is drawn outside its own bounds.
+        Spacer(Modifier.height(12.dp))
+    }
+
     SimonDisc(
         modifier = Modifier
-            .padding(horizontal = 24.dp)
+            .padding(horizontal = 32.dp)
             .widthIn(max = cellMax * 2)
             .align(Alignment.CenterHorizontally),
     ) { index, quadrant, padModifier ->

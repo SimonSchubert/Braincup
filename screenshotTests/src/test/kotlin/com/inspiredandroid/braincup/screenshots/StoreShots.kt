@@ -16,6 +16,7 @@ import com.inspiredandroid.braincup.ui.theme.DarkColorScheme
 import com.inspiredandroid.braincup.ui.theme.LightColorScheme
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
+import org.jetbrains.compose.resources.stringResource
 
 /**
  * The six shots both stores ask for, shared by the four device suites.
@@ -69,22 +70,27 @@ internal object StoreShots {
     }
 
     @Composable
-    fun AnomalyPuzzle() = Game(createAnomalyPuzzleUiState(), 50_000L)
+    fun AnomalyPuzzle() = Game(GameType.ANOMALY_PUZZLE, createAnomalyPuzzleUiState(), 50_000L)
 
     @Composable
-    fun SherlockCalculation() = Game(createSherlockCalculationUiState(), 40_000L)
+    fun SherlockCalculation() = Game(GameType.SHERLOCK_CALCULATION, createSherlockCalculationUiState(), 40_000L)
 
     @Composable
-    fun PathFinder() = Game(createPathFinderUiState(), 30_000L)
+    fun PathFinder() = Game(GameType.PATH_FINDER, createPathFinderUiState(), 30_000L)
 
     @Composable
-    fun PatternSequence() = Game(createPatternSequenceUiState(), 20_000L)
+    fun PatternSequence() = Game(GameType.PATTERN_SEQUENCE, createPatternSequenceUiState(), 20_000L)
 
     @Composable
-    private fun Game(gameUiState: com.inspiredandroid.braincup.app.GameUiState, timeRemaining: Long) {
+    private fun Game(
+        gameType: GameType,
+        gameUiState: com.inspiredandroid.braincup.app.GameUiState,
+        timeRemaining: Long,
+    ) {
         GameScreen(
             gameUiState = gameUiState,
             timeRemaining = timeRemaining,
+            title = stringResource(gameType.displayNameRes),
             onAnswer = {},
             onGiveUp = {},
             onBack = {},

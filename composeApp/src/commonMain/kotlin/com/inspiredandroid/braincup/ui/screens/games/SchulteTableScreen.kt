@@ -13,6 +13,7 @@ import androidx.compose.ui.unit.dp
 import braincup.composeapp.generated.resources.*
 import com.inspiredandroid.braincup.app.*
 import com.inspiredandroid.braincup.ui.components.*
+import com.inspiredandroid.braincup.ui.components.LocalIsRoomyHeight
 import com.inspiredandroid.braincup.ui.theme.numberFontFamily
 import kotlinx.collections.immutable.persistentListOf
 import org.jetbrains.compose.resources.stringResource
@@ -23,11 +24,12 @@ internal fun ColumnScope.SchulteTableContent(
     onAnswer: (String) -> Unit,
 ) {
     val n = uiState.gridSize
+    val roomy = LocalIsRoomyHeight.current
     val cellSize = when (n) {
-        4 -> 64.dp
-        5 -> 56.dp
-        6 -> 48.dp
-        else -> 42.dp
+        4 -> if (roomy) 80.dp else 64.dp
+        5 -> if (roomy) 66.dp else 56.dp
+        6 -> if (roomy) 56.dp else 48.dp
+        else -> if (roomy) 48.dp else 42.dp
     }
 
     Text(

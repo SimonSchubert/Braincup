@@ -106,6 +106,12 @@ fun PrismTile(
     }
 }
 
+/**
+ * Face of an empty, sunken tile. The usual pressed shade turns a pale face into a flat mid grey, which
+ * reads as disabled; this stays a shade of the tile it belongs to.
+ */
+internal fun Color.pocket(): Color = darken(0.88f)
+
 @Composable
 fun PrismCard(
     face: Color,

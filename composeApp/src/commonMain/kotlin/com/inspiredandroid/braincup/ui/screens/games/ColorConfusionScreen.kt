@@ -18,6 +18,7 @@ import com.inspiredandroid.braincup.games.ColorConfusionGame
 import com.inspiredandroid.braincup.games.tools.GameColor
 import com.inspiredandroid.braincup.games.tools.composeColor
 import com.inspiredandroid.braincup.ui.components.*
+import com.inspiredandroid.braincup.ui.components.LocalIsRoomyHeight
 import com.inspiredandroid.braincup.ui.localizedName
 import kotlinx.collections.immutable.toImmutableList
 import org.jetbrains.compose.resources.stringResource
@@ -50,7 +51,7 @@ internal fun ColumnScope.ColorConfusionContent(
     Row(
         modifier = Modifier
             .padding(horizontal = 16.dp)
-            .widthIn(max = 84.dp * uiState.swatches.size)
+            .widthIn(max = (if (LocalIsRoomyHeight.current) 96.dp else 84.dp) * uiState.swatches.size)
             .align(Alignment.CenterHorizontally),
     ) {
         uiState.swatches.forEachIndexed { index, swatch ->

@@ -258,7 +258,8 @@ private fun BubbleSumArena(
     // time; read in the draw phase a frame costs one repaint.
     val liveState = (liveFrames ?: emptyFrames).collectAsStateWithLifecycle()
     val textMeasurer = rememberTextMeasurer(cacheSize = PuzzleClueCacheSize)
-    val outlineColor = MaterialTheme.colorScheme.outline
+    val outlineColor = MaterialTheme.colorScheme.outlineVariant
+    val panelColor = MaterialTheme.colorScheme.surfaceVariant
     val mutedFace = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.45f)
     val visibleFace = Primary
     val warningFace = FlashCrowdYellow
@@ -282,6 +283,7 @@ private fun BubbleSumArena(
         val shortEdge = min(size.width, size.height)
         val strokeWidth = 2.dp.toPx()
 
+        drawRect(color = panelColor)
         drawRect(
             color = outlineColor,
             topLeft = Offset(strokeWidth / 2f, strokeWidth / 2f),

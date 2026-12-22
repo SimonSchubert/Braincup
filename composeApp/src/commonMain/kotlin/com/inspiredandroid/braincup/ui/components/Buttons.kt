@@ -3,6 +3,7 @@ package com.inspiredandroid.braincup.ui.components
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
@@ -32,6 +33,33 @@ fun DefaultButton(
         Text(
             value,
             color = Color.White,
+            modifier = Modifier.padding(horizontal = 24.dp, vertical = 12.dp),
+        )
+    }
+}
+
+/**
+ * [DefaultButton] in the quiet face, for the action beside a primary one: resetting, resigning,
+ * undoing. Same size, so the pair still lines up, but only one of the two asks to be tapped.
+ */
+@Composable
+fun SecondaryButton(
+    onClick: () -> Unit,
+    value: String,
+    modifier: Modifier = Modifier,
+    isClickable: Boolean = true,
+) {
+    PrismTile(
+        face = MaterialTheme.colorScheme.surfaceContainer,
+        modifier = modifier
+            .hoverHand(isClickable)
+            .defaultMinSize(minWidth = 48.dp, minHeight = 48.dp),
+        isClickable = isClickable,
+        onClick = onClick,
+    ) {
+        Text(
+            value,
+            color = MaterialTheme.colorScheme.onSurface.copy(alpha = if (isClickable) 1f else 0.38f),
             modifier = Modifier.padding(horizontal = 24.dp, vertical = 12.dp),
         )
     }
@@ -104,16 +132,23 @@ fun PrimaryActionButton(
     )
 }
 
+/** Edge of a single answer or operator key. */
+internal val answerKeySize: Dp
+    @Composable
+    @ReadOnlyComposable
+    get() = if (LocalIsRoomyHeight.current) 64.dp else 56.dp
+
 @Composable
 fun CircleButton(
     onClick: () -> Unit,
     value: String,
     modifier: Modifier = Modifier,
+    size: Dp = answerKeySize,
 ) {
     PrismTile(
         face = Primary,
         modifier = modifier
-            .sizeIn(56.dp, 56.dp)
+            .sizeIn(size, size)
             .hoverHand(),
         onClick = onClick,
     ) {
@@ -123,14 +158,14 @@ fun CircleButton(
                 imageVector = operatorIcon,
                 contentDescription = value,
                 tint = Color.White,
-                modifier = Modifier.size(24.dp),
+                modifier = Modifier.size(size * 0.43f),
             )
         } else {
             Text(
                 value,
                 color = Color.White,
                 fontFamily = numberFontFamily(),
-                fontSize = 22.sp,
+                fontSize = if (size > 56.dp) 28.sp else 22.sp,
             )
         }
     }

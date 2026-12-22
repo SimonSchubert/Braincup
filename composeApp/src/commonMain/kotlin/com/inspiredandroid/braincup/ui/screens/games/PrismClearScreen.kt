@@ -52,6 +52,7 @@ import com.inspiredandroid.braincup.ui.components.DefaultButton
 import com.inspiredandroid.braincup.ui.components.LocalIsCompactHeight
 import com.inspiredandroid.braincup.ui.components.PrismClearTileEmblem
 import com.inspiredandroid.braincup.ui.components.PrismTile
+import com.inspiredandroid.braincup.ui.components.SecondaryButton
 import com.inspiredandroid.braincup.ui.components.hoverHand
 import com.inspiredandroid.braincup.ui.theme.Primary
 import kotlinx.collections.immutable.ImmutableList
@@ -291,16 +292,12 @@ internal fun ColumnScope.PrismClearContent(
             itemVerticalAlignment = Alignment.CenterVertically,
             modifier = Modifier.padding(horizontal = 16.dp),
         ) {
-            DefaultButton(
+            SecondaryButton(
                 // Stay visually enabled for the whole turn once a move exists; only the first
                 // pre-move state is dimmed. Clicks during clear/swap anim still wait on inputLock.
                 onClick = { if (!inputLocked && uiState.canUndo) onAnswer(BoardCommand.UNDO) },
                 value = stringResource(Res.string.prism_clear_undo),
-                face = if (uiState.canUndo) {
-                    Primary
-                } else {
-                    MaterialTheme.colorScheme.surfaceContainerHighest
-                },
+                isClickable = uiState.canUndo,
             )
             DefaultButton(
                 onClick = { if (!inputLocked) onAnswer(BoardCommand.RESTART) },

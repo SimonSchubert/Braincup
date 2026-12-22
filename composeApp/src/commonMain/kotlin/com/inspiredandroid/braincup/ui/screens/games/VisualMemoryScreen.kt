@@ -19,6 +19,8 @@ import com.inspiredandroid.braincup.games.tools.Figure
 import com.inspiredandroid.braincup.games.tools.GameColor
 import com.inspiredandroid.braincup.games.tools.Shape
 import com.inspiredandroid.braincup.ui.components.*
+import com.inspiredandroid.braincup.ui.components.LocalIsRoomyHeight
+import com.inspiredandroid.braincup.ui.components.pocket
 import com.inspiredandroid.braincup.ui.theme.PrimaryContainer
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
@@ -58,7 +60,7 @@ internal fun ColumnScope.VisualMemoryContent(
             modifier = Modifier
                 .align(Alignment.CenterHorizontally)
                 .padding(horizontal = 24.dp)
-                .widthIn(max = 80.dp * 3),
+                .widthIn(max = (if (LocalIsRoomyHeight.current) 96.dp else 80.dp) * 3),
         )
 
         Spacer(Modifier.height(24.dp))
@@ -70,7 +72,7 @@ internal fun ColumnScope.VisualMemoryContent(
             modifier = Modifier
                 .align(Alignment.CenterHorizontally)
                 .padding(horizontal = 24.dp)
-                .widthIn(max = 72.dp * 3),
+                .widthIn(max = (if (LocalIsRoomyHeight.current) 80.dp else 72.dp) * 3),
         )
     }
 }
@@ -171,8 +173,6 @@ private fun VisualMemoryCell(
 
         VisualMemoryUiState.CellType.HIDDEN,
         VisualMemoryUiState.CellType.EMPTY,
-        -> MaterialTheme.colorScheme.surfaceVariant
-
         VisualMemoryUiState.CellType.MEMORIZING,
         VisualMemoryUiState.CellType.REVEALED,
         -> MaterialTheme.colorScheme.surfaceContainer
@@ -209,6 +209,7 @@ private fun VisualMemoryCell(
         cell.type == VisualMemoryUiState.CellType.EMPTY
     PrismTile(
         face = containerColor,
+        side = if (isPocket) containerColor.pocket() else null,
         modifier = modifier,
         isClickable = false,
         isSelected = isPocket,

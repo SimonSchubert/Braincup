@@ -246,6 +246,9 @@ val LightColorScheme = lightColorScheme(
 // surfaceContainerHighest is set explicitly: left to the M3 baseline it resolves to a cool blue-gray
 // (#36343B) that clashes with these warm tones, and it carries disabled controls (the Bulls & Cows
 // keypad, Wordle's pending tiles), so its ink pairing has to be predictable.
+// surfaceContainer is the face of nearly every tile and card in the games, and a prism draws its
+// sides darker than its face: it has to sit far enough above the background that those sides are
+// still visible, or a board of tiles flattens into one dark sheet.
 val DarkColorScheme = darkColorScheme(
     primary = Primary,
     onPrimary = Color.White,
@@ -257,9 +260,9 @@ val DarkColorScheme = darkColorScheme(
     onSurface = Color(0xFFE6E1E5),
     surfaceVariant = Color(0xFF2E2622),
     onSurfaceVariant = Color(0xFFB0A8A2),
-    surfaceContainer = Color(0xFF241D1A),
-    surfaceContainerHigh = Color(0xFF332A25),
-    surfaceContainerHighest = Color(0xFF3D322C),
+    surfaceContainer = Color(0xFF382E29),
+    surfaceContainerHigh = Color(0xFF40352F),
+    surfaceContainerHighest = Color(0xFF483C35),
     error = ErrorRedOnDark,
     onError = OnErrorRedOnDark,
 )
@@ -277,9 +280,9 @@ val OledColorScheme = darkColorScheme(
     onSurface = Color(0xFFE6E1E5),
     surfaceVariant = Color(0xFF161616),
     onSurfaceVariant = Color(0xFFB0B0B0),
-    surfaceContainer = Color(0xFF121212),
-    surfaceContainerHigh = Color(0xFF1E1E1E),
-    surfaceContainerHighest = Color(0xFF2A2A2A),
+    surfaceContainer = Color(0xFF262626),
+    surfaceContainerHigh = Color(0xFF2E2E2E),
+    surfaceContainerHighest = Color(0xFF363636),
     error = ErrorRedOnDark,
     onError = OnErrorRedOnDark,
 )

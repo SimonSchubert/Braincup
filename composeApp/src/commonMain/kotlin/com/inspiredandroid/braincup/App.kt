@@ -395,6 +395,7 @@ fun App(
                                         onAnswer = onAnswer,
                                         onGiveUp = onGiveUp,
                                         onBack = onBackFromGame,
+                                        title = stringResource(state.gameType.displayNameRes),
                                         inSessionMode = controller.isInSessionMode,
                                         isTimerPaused = showQuitDialog,
                                         onWordleFinishedAction = onWordleFinished,

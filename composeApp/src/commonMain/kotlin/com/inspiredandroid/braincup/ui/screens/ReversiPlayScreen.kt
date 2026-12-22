@@ -50,6 +50,7 @@ import com.inspiredandroid.braincup.ui.components.ColorPrismCell
 import com.inspiredandroid.braincup.ui.components.DefaultButton
 import com.inspiredandroid.braincup.ui.components.LocalScaffoldBodyHeight
 import com.inspiredandroid.braincup.ui.components.PrismCard
+import com.inspiredandroid.braincup.ui.components.SecondaryButton
 import com.inspiredandroid.braincup.ui.components.XpGainedChip
 import com.inspiredandroid.braincup.ui.components.hoverHand
 import com.inspiredandroid.braincup.ui.screens.games.DevicePreviews
@@ -223,7 +224,7 @@ fun ReversiPlayScreen(
                 modifier = Modifier.align(Alignment.CenterHorizontally),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                DefaultButton(
+                SecondaryButton(
                     // Vs the CPU the human concedes whoever's clock it is, including mid-search.
                     // Pass-and-play has no such asymmetry, so the side to move is the one giving up.
                     onClick = {
@@ -358,7 +359,13 @@ private fun ScoreRow(black: Int, white: Int) {
 @Composable
 private fun ScoreChip(face: Color, count: Int) {
     Row(verticalAlignment = Alignment.CenterVertically) {
-        ColorPrismCell(face = face, facet = PrismFacet.Dot, modifier = Modifier.size(20.dp))
+        // On a square of the board's own felt: bare, the black disc vanishes into a dark theme.
+        Box(
+            modifier = Modifier.size(32.dp).background(ReversiFelt),
+            contentAlignment = Alignment.Center,
+        ) {
+            ColorPrismCell(face = face, facet = PrismFacet.Dot, modifier = Modifier.size(22.dp))
+        }
         Spacer(Modifier.width(8.dp))
         Text(
             text = count.toString(),

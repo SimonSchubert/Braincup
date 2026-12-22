@@ -14,6 +14,7 @@ import com.inspiredandroid.braincup.app.RuleShiftKeyCell
 import com.inspiredandroid.braincup.app.RuleShiftUiState
 import com.inspiredandroid.braincup.games.RuleShiftGame
 import com.inspiredandroid.braincup.ui.components.*
+import com.inspiredandroid.braincup.ui.components.LocalIsRoomyHeight
 import kotlinx.collections.immutable.toImmutableList
 import org.jetbrains.compose.resources.stringResource
 
@@ -27,13 +28,20 @@ internal fun ColumnScope.RuleShiftContent(
     onAnswer: (String) -> Unit,
 ) {
     val compact = LocalIsCompactHeight.current
+    val roomy = LocalIsRoomyHeight.current
     val keySymbol = if (compact) 13.dp else 17.dp
-    val stimulusSymbol = if (compact) 24.dp else 32.dp
+    val stimulusSymbol = if (compact) {
+        24.dp
+    } else if (roomy) {
+        48.dp
+    } else {
+        32.dp
+    }
 
     Row(
         modifier = Modifier
             .padding(horizontal = 16.dp)
-            .widthIn(max = 84.dp * uiState.keyCards.size)
+            .widthIn(max = (if (roomy) 96.dp else 84.dp) * uiState.keyCards.size)
             .align(Alignment.CenterHorizontally),
     ) {
         uiState.keyCards.forEachIndexed { index, cell ->

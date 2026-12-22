@@ -12,6 +12,7 @@ import braincup.composeapp.generated.resources.*
 import com.inspiredandroid.braincup.app.*
 import com.inspiredandroid.braincup.chess.PieceType
 import com.inspiredandroid.braincup.ui.components.*
+import com.inspiredandroid.braincup.ui.components.SecondaryButton
 import com.inspiredandroid.braincup.ui.theme.PrismFacet
 import com.inspiredandroid.braincup.ui.theme.SuccessGreen
 import kotlinx.collections.immutable.persistentListOf
@@ -35,7 +36,7 @@ internal fun ColumnScope.MiniChessContent(
 
     val statusBox: @Composable () -> Unit = {
         Box(
-            modifier = Modifier.height(20.dp),
+            modifier = Modifier.heightIn(min = 20.dp),
             contentAlignment = Alignment.Center,
         ) {
             when {
@@ -76,59 +77,62 @@ internal fun ColumnScope.MiniChessContent(
     }
 
     val board: @Composable () -> Unit = {
-        PrismCard(
-            face = ChessBoardFrame,
-            facet = PrismFacet.Board,
-        ) {
-            Column {
-                for (row in 4 downTo 0) {
-                    Row {
-                        for (col in 0..4) {
-                            val index = row * 5 + col
-                            val cell = uiState.cells[index]
-                            val isLegalTarget = index in highlights
-                            val isStalemateTarget = index in drawHighlights
-                            val showCheckRing = cell.pieceType == PieceType.KING &&
-                                (
-                                    (cell.isWhite && uiState.whiteInCheck) ||
-                                        (!cell.isWhite && uiState.blackInCheck)
-                                    )
-                            val target = when {
-                                !isLegalTarget -> ChessSquareTarget.None
-                                isStalemateTarget -> ChessSquareTarget.Stalemate
-                                cell.pieceType != null -> ChessSquareTarget.Capture
-                                else -> ChessSquareTarget.LegalEmpty
-                            }
-                            ChessSquare(
-                                size = 56.dp,
-                                isLight = (row + col) % 2 == 0,
-                                isSelected = selectedFrom == index,
-                                isLastMove = index == uiState.lastMoveFromIndex ||
-                                    index == uiState.lastMoveToIndex,
-                                showCheckRing = showCheckRing,
-                                target = target,
-                                enabled = interactive,
-                                onClick = {
-                                    val from = selectedFrom
-                                    if (from != null && uiState.legalMovesByFrom[from]?.contains(index) == true) {
-                                        onAnswer("$from>$index")
-                                        selectedFrom = null
-                                    } else if (uiState.legalMovesByFrom.containsKey(index)) {
-                                        selectedFrom = index
-                                    } else {
-                                        selectedFrom = null
-                                    }
-                                },
-                            ) {
-                                cell.pieceType?.let { type ->
-                                    Box(
-                                        modifier = Modifier.size(52.dp),
-                                        contentAlignment = Alignment.Center,
-                                    ) {
-                                        ChessPieceIcon(
-                                            resource = chessPieceResource(type),
-                                            isWhite = cell.isWhite,
+        FittedBoard { side ->
+            PrismCard(
+                face = ChessBoardFrame,
+                facet = PrismFacet.Board,
+            ) {
+                Column {
+                    for (row in 4 downTo 0) {
+                        Row {
+                            for (col in 0..4) {
+                                val index = row * 5 + col
+                                val cell = uiState.cells[index]
+                                val isLegalTarget = index in highlights
+                                val isStalemateTarget = index in drawHighlights
+                                val showCheckRing = cell.pieceType == PieceType.KING &&
+                                    (
+                                        (cell.isWhite && uiState.whiteInCheck) ||
+                                            (!cell.isWhite && uiState.blackInCheck)
                                         )
+                                val target = when {
+                                    !isLegalTarget -> ChessSquareTarget.None
+                                    isStalemateTarget -> ChessSquareTarget.Stalemate
+                                    cell.pieceType != null -> ChessSquareTarget.Capture
+                                    else -> ChessSquareTarget.LegalEmpty
+                                }
+                                ChessSquare(
+                                    size = side / 5,
+                                    isLight = (row + col) % 2 == 0,
+                                    isSelected = selectedFrom == index,
+                                    isLastMove = index == uiState.lastMoveFromIndex ||
+                                        index == uiState.lastMoveToIndex,
+                                    showCheckRing = showCheckRing,
+                                    target = target,
+                                    enabled = interactive,
+                                    onClick = {
+                                        val from = selectedFrom
+                                        if (from != null && uiState.legalMovesByFrom[from]?.contains(index) == true) {
+                                            onAnswer("$from>$index")
+                                            selectedFrom = null
+                                        } else if (uiState.legalMovesByFrom.containsKey(index)) {
+                                            selectedFrom = index
+                                        } else {
+                                            selectedFrom = null
+                                        }
+                                    },
+                                ) {
+                                    cell.pieceType?.let { type ->
+                                        Box(
+                                            modifier = Modifier.size(side / 5),
+                                            contentAlignment = Alignment.Center,
+                                        ) {
+                                            ChessPieceIcon(
+                                                resource = chessPieceResource(type),
+                                                isWhite = cell.isWhite,
+                                                figureSize = side / 5 * 0.8f,
+                                            )
+                                        }
                                     }
                                 }
                             }
@@ -142,7 +146,7 @@ internal fun ColumnScope.MiniChessContent(
     val outcomeAndActions: @Composable ColumnScope.() -> Unit = {
         if (uiState.outcome == null) {
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                DefaultButton(
+                SecondaryButton(
                     onClick = { onAnswer(BoardCommand.RESET) },
                     value = stringResource(Res.string.mini_chess_reset),
                 )
@@ -175,7 +179,7 @@ internal fun ColumnScope.MiniChessContent(
             }
             Spacer(Modifier.height(12.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                DefaultButton(
+                SecondaryButton(
                     onClick = { onAnswer(BoardCommand.RESET) },
                     value = stringResource(Res.string.mini_chess_reset),
                 )

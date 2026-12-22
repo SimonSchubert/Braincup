@@ -35,7 +35,7 @@ internal fun ColumnScope.MentalCalculationContent(
         }
     } else {
         MathText(
-            text = uiState.calculation,
+            text = "${uiState.calculation} = ?",
             style = MaterialTheme.typography.displaySmall,
             modifier = Modifier.align(Alignment.CenterHorizontally),
         )

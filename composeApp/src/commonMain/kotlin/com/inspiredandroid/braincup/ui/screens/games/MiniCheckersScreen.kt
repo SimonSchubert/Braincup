@@ -14,13 +14,12 @@ import com.inspiredandroid.braincup.checkers.CheckersSide
 import com.inspiredandroid.braincup.games.MiniCheckersGame
 import com.inspiredandroid.braincup.games.minicheckers.MINI_CHECKERS_DRAW_PLIES
 import com.inspiredandroid.braincup.ui.components.*
+import com.inspiredandroid.braincup.ui.components.SecondaryButton
 import com.inspiredandroid.braincup.ui.theme.CheckersMustCaptureRing
 import com.inspiredandroid.braincup.ui.theme.SuccessGreen
 import kotlinx.collections.immutable.toImmutableList
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
-
-private val MiniCheckersBoardSide = 300.dp
 
 /** Warn once fewer than this many moves each remain before the quiet-move draw. */
 private const val DRAW_WARNING_MOVES = 5
@@ -37,7 +36,7 @@ internal fun ColumnScope.MiniCheckersContent(
 
     val statusBox: @Composable () -> Unit = {
         Box(
-            modifier = Modifier.height(20.dp),
+            modifier = Modifier.heightIn(min = 20.dp),
             contentAlignment = Alignment.Center,
         ) {
             val (text, color) = when {
@@ -70,24 +69,26 @@ internal fun ColumnScope.MiniCheckersContent(
     }
 
     val board: @Composable () -> Unit = {
-        CheckersBoardGrid(
-            board = uiState.board,
-            legalMoves = uiState.legalMoves,
-            selectedPath = selectedPath,
-            lastMove = uiState.lastMove,
-            interactive = interactive,
-            boardSide = MiniCheckersBoardSide,
-            onSquareTapped = { index ->
-                when (val tap = resolveCheckersTap(uiState.legalMoves, selectedPath, index)) {
-                    is CheckersTap.Play -> {
-                        selectedPath = emptyList()
-                        onAnswer(MiniCheckersGame.encodeMove(tap.move.path))
-                    }
+        FittedBoard { side ->
+            CheckersBoardGrid(
+                board = uiState.board,
+                legalMoves = uiState.legalMoves,
+                selectedPath = selectedPath,
+                lastMove = uiState.lastMove,
+                interactive = interactive,
+                boardSide = side,
+                onSquareTapped = { index ->
+                    when (val tap = resolveCheckersTap(uiState.legalMoves, selectedPath, index)) {
+                        is CheckersTap.Play -> {
+                            selectedPath = emptyList()
+                            onAnswer(MiniCheckersGame.encodeMove(tap.move.path))
+                        }
 
-                    is CheckersTap.Select -> selectedPath = tap.path
-                }
-            },
-        )
+                        is CheckersTap.Select -> selectedPath = tap.path
+                    }
+                },
+            )
+        }
     }
 
     val outcomeAndActions: @Composable ColumnScope.() -> Unit = {
@@ -113,7 +114,7 @@ internal fun ColumnScope.MiniCheckersContent(
             Spacer(Modifier.height(12.dp))
         }
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            DefaultButton(
+            SecondaryButton(
                 onClick = { onAnswer(BoardCommand.RESET) },
                 value = stringResource(Res.string.mini_chess_reset),
             )

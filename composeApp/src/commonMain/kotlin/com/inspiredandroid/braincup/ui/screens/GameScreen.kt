@@ -126,6 +126,7 @@ fun GameScreen(
     onAnswer: (String) -> Unit,
     onGiveUp: () -> Unit,
     onBack: () -> Unit,
+    title: String? = null,
     inSessionMode: Boolean = false,
     isTimerPaused: Boolean = false,
     onWordleFinishedAction: () -> Unit = {},
@@ -157,6 +158,7 @@ fun GameScreen(
     }
 
     GameScaffold(
+        title = title,
         onBack = onBack,
         progressBar = if (needsProgressBar) {
             {
@@ -305,6 +307,7 @@ fun GameScreen(
     onGiveUp: () -> Unit,
     onBack: () -> Unit,
     elapsedTime: Long = 0L,
+    title: String? = null,
     inSessionMode: Boolean = false,
     isTimerPaused: Boolean = false,
     onWordleFinishedAction: () -> Unit = {},
@@ -321,6 +324,7 @@ fun GameScreen(
         onAnswer = onAnswer,
         onGiveUp = onGiveUp,
         onBack = onBack,
+        title = title,
         inSessionMode = inSessionMode,
         isTimerPaused = isTimerPaused,
         onWordleFinishedAction = onWordleFinishedAction,

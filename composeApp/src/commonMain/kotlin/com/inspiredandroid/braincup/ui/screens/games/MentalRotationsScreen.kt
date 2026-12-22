@@ -5,6 +5,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import braincup.composeapp.generated.resources.*
 import com.inspiredandroid.braincup.app.*
@@ -22,7 +23,8 @@ internal fun ColumnScope.MentalRotationsContent(
     Text(
         text = stringResource(Res.string.game_mental_rotations_question),
         style = MaterialTheme.typography.bodyLarge,
-        modifier = Modifier.align(Alignment.CenterHorizontally),
+        textAlign = TextAlign.Center,
+        modifier = Modifier.align(Alignment.CenterHorizontally).padding(horizontal = 24.dp),
     )
     Spacer(Modifier.height(16.dp))
 

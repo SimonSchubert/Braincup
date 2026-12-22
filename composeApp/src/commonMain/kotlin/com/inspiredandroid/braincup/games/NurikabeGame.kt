@@ -1,6 +1,7 @@
 package com.inspiredandroid.braincup.games
 
 import com.inspiredandroid.braincup.app.NurikabeUiState
+import com.inspiredandroid.braincup.games.tools.NurikabeSolver
 import com.inspiredandroid.braincup.games.tools.OrthogonalNeighborTable
 import kotlinx.collections.immutable.toImmutableMap
 import kotlinx.collections.immutable.toImmutableSet
@@ -19,10 +20,8 @@ import kotlin.random.Random
  * single cell, [setWalls] paints a stroke. The board is solved when the painted cells satisfy every
  * rule above. Solve detection accepts ANY valid sea, which is the correct Nurikabe semantics.
  *
- * Generation prefers a uniquely-solvable board but only within a small bounded solver budget; if it
- * can't cheaply confirm uniqueness it accepts any structurally valid (always solvable) board, the
- * same tradeoff [ShikakuGame] documents. Because solve detection accepts any valid sea, a non-unique
- * board is still a fair puzzle.
+ * Every generated board has exactly one solution, so it can be worked out by logic rather than by
+ * guessing which of several answers was meant; see [withUniqueClues].
  */
 class NurikabeGame(
     level: Int = 1,
@@ -79,39 +78,61 @@ class NurikabeGame(
         cols = difficulty.cols
         walls.clear()
 
-        // Rejection sampling for quality: prefer a uniquely-solvable board with the desired island
-        // count, but only spend the solver on the first few candidates so generation stays fast. If
-        // none of those are unique we accept the next valid board anyway: every candidate is solvable
-        // by construction and solve detection accepts any valid sea, so a non-unique board is still a
-        // fair puzzle (the same tradeoff [ShikakuGame] documents). [fallback] keeps the best valid
-        // board seen so a board whose island count is merely outside the preferred range still beats
-        // the degenerate fallback.
-        var fallback: Solution? = null
+        // Prefer a board with the desired number of islands and not too many 1s, which are solved the
+        // moment they are read. A unique board that misses either still beats an ambiguous one.
+        val solver = NurikabeSolver(rows, cols)
+        var spare: Solution? = null
         var chosen: Solution? = null
-        var uniquenessTries = 0
         var attempts = 0
         while (chosen == null && attempts < MAX_GENERATION_ATTEMPTS) {
             attempts++
-            val solution = buildSolution(difficulty) ?: continue
-            val preferred = solution.islands.size in difficulty.islandCount
-            // Keep the first valid board, then upgrade to one with a preferred island count.
-            if (fallback == null || (preferred && fallback.islands.size !in difficulty.islandCount)) {
-                fallback = solution
-            }
-            if (!preferred) continue
-            if (uniquenessTries >= UNIQUENESS_TRIES) {
-                chosen = solution // stop paying for the solver; this valid board is good enough
-                break
-            }
-            uniquenessTries++
-            applySolution(solution)
-            if (solutionCount(limit = 2) == 1) chosen = solution
+            val candidate = buildSolution(difficulty) ?: continue
+            val preferred = candidate.islands.size in difficulty.islandCount &&
+                candidate.islands.count { it.size == 1 } * 2 <= candidate.islands.size
+            if (!preferred && spare != null) continue
+            val unique = withUniqueClues(candidate, solver) ?: continue
+            if (preferred) chosen = unique else spare = unique
         }
 
-        val solution = chosen ?: fallback ?: relaxedSolution(difficulty) ?: degenerateFallback()
+        val solution = chosen ?: spare ?: degenerateFallback()
         applySolution(solution)
         generatedSea = solution.sea
         generatedIslands = solution.islands
+    }
+
+    /**
+     * Places the clues of [solution] so that it is the only solution, or returns null when no such
+     * placement turned up.
+     *
+     * Which cell of an island carries its number decides most of the ambiguity, so a board with a
+     * second solution is not thrown away: the clues move until they contradict every rival found so
+     * far, and only then is the solver asked again. Most rivals share their weakness, so a handful
+     * of rounds settles a board either way.
+     */
+    private fun withUniqueClues(solution: Solution, solver: NurikabeSolver): Solution? {
+        val target = solution.islands.fold(0L) { cells, island -> island.fold(cells) { acc, cell -> acc or (1L shl cell) } }
+        val rivals = ArrayList<List<Set<Int>>>()
+        var clueMap = solution.clues
+        repeat(MAX_RIVALS) {
+            val solutions = solver.solve(clueMap, limit = 2, budget = SOLUTION_BUDGET) ?: return null
+            val rival = solutions.firstOrNull { it != target } ?: return solution.copy(clues = clueMap)
+            rivals.add(whiteComponents(BooleanArray(rows * cols) { rival and (1L shl it) == 0L }))
+            clueMap = cluesAgainst(solution.islands, rivals) ?: return null
+        }
+        return null
+    }
+
+    /** A random clue placement on [islands] under which none of [rivals] is a solution. */
+    private fun cluesAgainst(islands: List<Set<Int>>, rivals: List<List<Set<Int>>>): Map<Int, Int>? {
+        repeat(CLUE_PLACEMENT_TRIES) {
+            val placement = islands.associate { it.random(random) to it.size }
+            val accepted = rivals.any { rival ->
+                rival.size == placement.size &&
+                    rival.all { island -> island.singleOrNull { it in placement }?.let { placement[it] } == island.size }
+            }
+            if (!accepted) return placement
+        }
+        return null
     }
 
     private fun applySolution(solution: Solution) {
@@ -121,15 +142,14 @@ class NurikabeGame(
 
     /**
      * Grows the sea (wall) outward from a random seed, adding one frontier cell at a time and only
-     * when doing so would not complete a 2x2 sea block, until it reaches the target sea fraction or
-     * can grow no further. Because the sea starts from one cell and only ever absorbs cells adjacent
+     * when doing so would not complete a 2x2 sea block, until it reaches the target sea fraction and
+     * has cut every island down to size, or can grow no further. Because the sea starts from one cell and only ever absorbs cells adjacent
      * to it, the result is automatically connected and pool-free; the white cells left behind form
      * the islands, which are pairwise non-adjacent precisely because the sea separates them. This is
      * far more reliable than growing islands first and hoping the leftover sea happens to be legal.
      *
      * Returns null only for a board with fewer than two islands or one island larger than
-     * [Difficulty.maxIslandSize] (kept small so puzzles stay clean and the uniqueness solver stays
-     * bounded), in which case the caller resamples.
+     * [Difficulty.maxIslandSize] (kept small so puzzles stay clean and the solver stays bounded), in which case the caller resamples.
      */
     private fun buildSolution(difficulty: Difficulty): Solution? {
         val total = rows * cols
@@ -152,7 +172,12 @@ class NurikabeGame(
         for (n in neighbors(seed)) pushFrontier(n)
 
         val targetSea = (total * difficulty.seaFraction).toInt().coerceIn(1, total - 1)
-        while (seaCount < targetSea && frontier.isNotEmpty()) {
+        var islands = emptyList<Set<Int>>()
+        while (frontier.isNotEmpty()) {
+            if (seaCount >= targetSea) {
+                islands = whiteComponents(isSea)
+                if (islands.none { it.size > difficulty.maxIslandSize }) break
+            }
             val pick = random.nextInt(frontier.size)
             val cell = frontier[pick]
             frontier[pick] = frontier[frontier.size - 1]
@@ -168,7 +193,7 @@ class NurikabeGame(
         }
 
         val sea = (0 until total).filter { isSea[it] }.toSet()
-        val islands = whiteComponents(isSea)
+        if (frontier.isEmpty()) islands = whiteComponents(isSea)
         if (islands.size < 2) return null
         if (islands.any { it.size > difficulty.maxIslandSize }) return null
 
@@ -262,29 +287,10 @@ class NurikabeGame(
     }
 
     /**
-     * Last resort before [degenerateFallback]: loosen the clean-island cap one step at a time so the
-     * smallest workable cap wins. Islands stay modest (and the resulting boards have several clues),
-     * which keeps them readable and keeps the candidate enumeration in [solutionCount] bounded. A
-     * board with a slightly oversized island is still a valid, solvable puzzle, far better than the
-     * degenerate floor. Reached only on the rare seed where no board met the difficulty's bound in
-     * [MAX_GENERATION_ATTEMPTS] tries.
-     */
-    private fun relaxedSolution(base: Difficulty): Solution? {
-        val ceiling = (base.maxIslandSize + RELAXED_FALLBACK_SLACK).coerceAtMost(rows * cols)
-        for (cap in (base.maxIslandSize + 1)..ceiling) {
-            val relaxed = base.copy(maxIslandSize = cap)
-            repeat(RELAXED_FALLBACK_ATTEMPTS) {
-                buildSolution(relaxed)?.let { return it }
-            }
-        }
-        return null
-    }
-
-    /**
-     * Guaranteed-valid board used only if sampling never yields any structurally valid board. Every
+     * Guaranteed-valid board used only if sampling never yields a uniquely solvable board. Every
      * cell on the even/even lattice is its own size-1 island; the rest is sea. Every 2x2 block holds
      * exactly one lattice cell, so the sea never forms a pool and stays connected, and no two islands
-     * touch. Trivial but always solvable, and its size-1 clues keep [solutionCount] cheap.
+     * touch. Trivial, but still a unique solution.
      */
     private fun degenerateFallback(): Solution {
         val islands = ArrayList<Set<Int>>()
@@ -361,189 +367,10 @@ class NurikabeGame(
     private fun neighbors(index: Int): IntArray = neighborTable[index, rows, cols]
 
     /**
-     * Counts how many ways the current clues can be solved, stopping once [limit] is reached (callers
-     * pass 2 to merely test uniqueness). Mirrors [ShikakuGame.solutionCount]: each clue is assigned one
-     * of its candidate islands; a complete set of pairwise non-adjacent, non-overlapping choices whose
-     * complement (the sea) is connected with no 2x2 pool is a solution.
+     * Counts how many ways the current clues can be solved, stopping at [limit]. A board too open to
+     * search reports [limit], so it never passes for unique.
      */
-    internal fun solutionCount(limit: Int): Int {
-        val total = rows * cols
-        val clueList = clues.entries.toList()
-        val candidates = ArrayList<List<IntArray>>(clueList.size)
-        // Bound the whole call so a pathological board can never stall generation. Enumerating a
-        // clue's candidate islands is itself unbounded on a board of large clues, so it draws on the
-        // same budget as the search that follows. Running out reports "not unique" (count = limit),
-        // so the generator keeps looking for a board it can verify cheaply rather than accepting an
-        // unverified one.
-        var budget = SOLUTION_BUDGET
-        for (entry in clueList) {
-            val islands = islandCandidates(entry.key, entry.value, cap = budget) ?: return limit
-            if (islands.isEmpty()) return 0
-            budget -= islands.size
-            candidates.add(islands)
-        }
-        // Assign the most constrained clues first to prune the search early.
-        val order = clueList.indices.sortedBy { candidates[it].size }
-        val owner = IntArray(total) { UNASSIGNED }
-        var count = 0
-
-        // Marks the cells of the candidate island being tested so the conflict check can tell one of
-        // its own cells from a neighbouring island's without a set lookup. Bumping the stamp is how
-        // the previous candidate's marks are cleared.
-        val islandStamp = IntArray(total)
-        var stamp = 0
-
-        fun conflicts(island: IntArray): Boolean {
-            stamp++
-            for (cell in island) {
-                if (owner[cell] != UNASSIGNED) return true
-                islandStamp[cell] = stamp
-            }
-            for (cell in island) {
-                for (n in neighbors(cell)) {
-                    if (owner[n] != UNASSIGNED && islandStamp[n] != stamp) return true
-                }
-            }
-            return false
-        }
-
-        // Reused by every leaf: the sea check allocated a fresh Set per solution candidate, which on
-        // a dense board cost more than the search around it.
-        val seaSeen = BooleanArray(total)
-        val seaStack = IntArray(total)
-
-        fun seaIsValid(): Boolean {
-            var seaCount = 0
-            var start = -1
-            for (cell in 0 until total) {
-                if (owner[cell] == UNASSIGNED) {
-                    seaCount++
-                    if (start < 0) start = cell
-                }
-            }
-            if (start < 0) return true // islands cover the board: vacuously connected and pool-free
-
-            for (r in 0 until rows - 1) {
-                for (c in 0 until cols - 1) {
-                    val topLeft = r * cols + c
-                    if (owner[topLeft] == UNASSIGNED &&
-                        owner[topLeft + 1] == UNASSIGNED &&
-                        owner[topLeft + cols] == UNASSIGNED &&
-                        owner[topLeft + cols + 1] == UNASSIGNED
-                    ) {
-                        return false
-                    }
-                }
-            }
-
-            seaSeen.fill(false)
-            var top = 0
-            seaStack[top++] = start
-            seaSeen[start] = true
-            var reached = 0
-            while (top > 0) {
-                val cell = seaStack[--top]
-                reached++
-                for (n in neighbors(cell)) {
-                    if (owner[n] == UNASSIGNED && !seaSeen[n]) {
-                        seaSeen[n] = true
-                        seaStack[top++] = n
-                    }
-                }
-            }
-            return reached == seaCount
-        }
-
-        fun backtrack(depth: Int) {
-            if (count >= limit) return
-            if (depth == order.size) {
-                if (seaIsValid()) count++
-                return
-            }
-            for (island in candidates[order[depth]]) {
-                // Charged per candidate examined rather than per node: a single node scans every
-                // candidate of its clue, so a per-node budget left the real work unbounded.
-                if (budget-- <= 0) {
-                    count = limit // treat an over-budget board as not uniquely verifiable
-                    return
-                }
-                if (conflicts(island)) continue
-                for (cell in island) owner[cell] = order[depth]
-                backtrack(depth + 1)
-                for (cell in island) owner[cell] = UNASSIGNED
-                if (count >= limit) return
-            }
-        }
-        backtrack(0)
-        return count
-    }
-
-    /**
-     * All islands of the given [size] that contain [clueIndex], hold no other clue, and never touch
-     * another clue cell (which would force two islands to be adjacent). Duplicate-free connected-set
-     * enumeration so larger clues stay tractable. Returns null once more than [cap] candidates exist:
-     * a clue that open-ended cannot be verified cheaply, and the caller treats the board as not
-     * uniquely solvable rather than enumerating for hundreds of milliseconds.
-     */
-    private fun islandCandidates(clueIndex: Int, size: Int, cap: Int): List<IntArray>? {
-        val total = rows * cols
-        val forbidden = BooleanArray(total)
-        for ((index, _) in clues) {
-            if (index == clueIndex) continue
-            forbidden[index] = true
-            for (n in neighbors(index)) forbidden[n] = true
-        }
-        if (forbidden[clueIndex]) return emptyList()
-
-        val results = ArrayList<IntArray>()
-        val current = HashSet<Int>()
-        current.add(clueIndex)
-        val excluded = HashSet<Int>()
-        val extension = neighbors(clueIndex).filter { !forbidden[it] }
-        val complete = enumerateConnected(current, extension, excluded, size, forbidden, results, cap)
-        return if (complete) results else null
-    }
-
-    /**
-     * Emits every connected set of [size] cells reachable from [current] using the standard
-     * include/exclude branching over an ordered [extension] frontier, which visits each set once.
-     * Returns false if it gave up after exceeding [cap] results.
-     */
-    private fun enumerateConnected(
-        current: HashSet<Int>,
-        extension: List<Int>,
-        excluded: HashSet<Int>,
-        size: Int,
-        forbidden: BooleanArray,
-        results: MutableList<IntArray>,
-        cap: Int,
-    ): Boolean {
-        if (results.size > cap) return false
-        if (current.size == size) {
-            results.add(current.toIntArray())
-            return true
-        }
-        if (extension.isEmpty()) return true
-
-        val cell = extension[0]
-        val rest = extension.subList(1, extension.size)
-
-        // Branch 1: include cell, extending the frontier with its fresh neighbours.
-        current.add(cell)
-        val grown = ArrayList(rest)
-        for (n in neighbors(cell)) {
-            if (!forbidden[n] && n !in current && n !in excluded && n !in grown) grown.add(n)
-        }
-        val grownComplete = enumerateConnected(current, grown, excluded, size, forbidden, results, cap)
-        current.remove(cell)
-        if (!grownComplete) return false
-
-        // Branch 2: exclude cell for the remainder of this subtree.
-        excluded.add(cell)
-        val restComplete = enumerateConnected(current, rest, excluded, size, forbidden, results, cap)
-        excluded.remove(cell)
-        return restComplete
-    }
+    internal fun solutionCount(limit: Int): Int = NurikabeSolver(rows, cols).solve(clues, limit, SOLUTION_BUDGET)?.size ?: limit
 
     override fun toUiState(): NurikabeUiState {
         val satisfied = HashSet<Int>()
@@ -632,26 +459,16 @@ class NurikabeGame(
     private fun wallComponents(): List<Set<Int>> = componentsOf(walls) { it in walls }
 
     companion object {
-        private const val UNASSIGNED = -1
+        /** Upper bound on boards sampled while searching for a uniquely solvable puzzle. */
+        private const val MAX_GENERATION_ATTEMPTS = 2_000
 
-        /** Upper bound on board samples while searching for a structurally valid puzzle. */
-        private const val MAX_GENERATION_ATTEMPTS = 400
+        /** How many rival solutions to rule out on one board before trying another. */
+        private const val MAX_RIVALS = 12
 
-        /** How many valid candidates to run the uniqueness solver on before accepting any valid one. */
-        private const val UNIQUENESS_TRIES = 8
+        /** Random clue placements to test against the known rivals before giving a board up. */
+        private const val CLUE_PLACEMENT_TRIES = 60
 
-        /** Board samples to try per relaxed island-size cap before loosening it further. */
-        private const val RELAXED_FALLBACK_ATTEMPTS = 200
-
-        /** How far above the difficulty's cap the relaxed fallback may grow islands. */
-        private const val RELAXED_FALLBACK_SLACK = 3
-
-        /**
-         * Upper bound on candidate islands enumerated *and* examined per uniqueness check, so
-         * generation can never stall. Counting candidates rather than search nodes is what makes
-         * this a real bound: one node scans every candidate of its clue, so a board of large clues
-         * used to spend a quarter of a second inside a nominally "bounded" search.
-         */
-        private const val SOLUTION_BUDGET = 20_000
+        /** Candidate islands the solver may examine per check, so generation can never stall. */
+        private const val SOLUTION_BUDGET = 100_000
     }
 }

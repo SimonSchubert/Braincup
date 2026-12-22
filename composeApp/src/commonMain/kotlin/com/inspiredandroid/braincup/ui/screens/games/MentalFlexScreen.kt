@@ -12,6 +12,7 @@ import com.inspiredandroid.braincup.games.tools.Figure
 import com.inspiredandroid.braincup.games.tools.GameColor
 import com.inspiredandroid.braincup.games.tools.Shape
 import com.inspiredandroid.braincup.ui.components.*
+import com.inspiredandroid.braincup.ui.components.LocalIsRoomyHeight
 import kotlinx.collections.immutable.persistentListOf
 
 @Composable
@@ -20,6 +21,7 @@ internal fun ColumnScope.MentalFlexContent(
     onAnswer: (String) -> Unit,
 ) {
     val compact = LocalIsCompactHeight.current
+    val roomy = LocalIsRoomyHeight.current
 
     MentalFlexRuleCue(uiState.cueExemplar, Modifier.align(Alignment.CenterHorizontally))
 
@@ -30,7 +32,15 @@ internal fun ColumnScope.MentalFlexContent(
     ShapeCanvas(
         figure = uiState.target,
         modifier = Modifier
-            .size(if (compact) 56.dp else 76.dp)
+            .size(
+                if (compact) {
+                    56.dp
+                } else if (roomy) {
+                    104.dp
+                } else {
+                    76.dp
+                },
+            )
             .align(Alignment.CenterHorizontally),
     )
 
@@ -39,7 +49,7 @@ internal fun ColumnScope.MentalFlexContent(
     Column(
         modifier = Modifier
             .padding(horizontal = 24.dp)
-            .widthIn(max = 78.dp * uiState.columnsPerRow)
+            .widthIn(max = (if (roomy) 100.dp else 78.dp) * uiState.columnsPerRow)
             .align(Alignment.CenterHorizontally),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {

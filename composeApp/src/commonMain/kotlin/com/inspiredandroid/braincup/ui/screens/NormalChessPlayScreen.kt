@@ -50,6 +50,7 @@ import com.inspiredandroid.braincup.ui.components.ChessWarning
 import com.inspiredandroid.braincup.ui.components.DefaultButton
 import com.inspiredandroid.braincup.ui.components.NormalChessBoardView
 import com.inspiredandroid.braincup.ui.components.PrismTile
+import com.inspiredandroid.braincup.ui.components.SecondaryButton
 import com.inspiredandroid.braincup.ui.components.XpGainedChip
 import com.inspiredandroid.braincup.ui.components.chessPieceResource
 import com.inspiredandroid.braincup.ui.components.hoverHand
@@ -268,7 +269,7 @@ fun NormalChessPlayScreen(
                 modifier = Modifier.align(Alignment.CenterHorizontally),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                DefaultButton(
+                SecondaryButton(
                     onClick = { humanResigned = true },
                     value = stringResource(
                         if (mode == NormalChessMode.VS_CPU) {

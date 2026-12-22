@@ -2,6 +2,9 @@ package com.inspiredandroid.braincup.ui.screens.games
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
@@ -27,6 +30,9 @@ import com.inspiredandroid.braincup.games.tools.ColorPattern
 import com.inspiredandroid.braincup.games.tools.composeColor
 import com.inspiredandroid.braincup.games.tools.visiblePattern
 import com.inspiredandroid.braincup.ui.components.*
+import com.inspiredandroid.braincup.ui.components.LocalIsCompactHeight
+import com.inspiredandroid.braincup.ui.components.LocalScaffoldBodyHeight
+import com.inspiredandroid.braincup.ui.components.pathFinderFace
 import com.inspiredandroid.braincup.ui.theme.Primary
 import com.inspiredandroid.braincup.ui.theme.SuccessGreen
 import com.inspiredandroid.braincup.ui.theme.SuccessGreenSoft
@@ -43,7 +49,7 @@ internal fun PathFinderCell(
     val face = when (cell.state) {
         AnswerFeedbackState.WRONG -> MaterialTheme.colorScheme.errorContainer
         AnswerFeedbackState.CORRECT -> SuccessGreenSoft
-        else -> cell.figure.color.composeColor()
+        else -> pathFinderFace(cell.figure.color)
     }
     val isClickable = cell.state == AnswerFeedbackState.NORMAL
     val cellModifier = if (cell.state == AnswerFeedbackState.DIMMED) modifier.alpha(0.3f) else modifier
@@ -64,6 +70,28 @@ internal fun PathFinderCell(
                 }
             }
             FeedbackCornerMark(cell.state)
+        }
+    }
+}
+
+/** Room kept under a board for the result, the XP line and the buttons. */
+private val BoardActionsHeight = 140.dp
+
+/**
+ * Hands [content] the side of the largest square board that fits: the width of the screen, or in a
+ * short landscape window its height, capped so it stays a board on a desktop.
+ */
+@Composable
+internal fun FittedBoard(content: @Composable (side: Dp) -> Unit) {
+    if (LocalIsCompactHeight.current) {
+        val bodyHeight = LocalScaffoldBodyHeight.current ?: 300.dp
+        content((bodyHeight - 24.dp).coerceIn(160.dp, 360.dp))
+    } else {
+        BoxWithConstraints(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+            contentAlignment = Alignment.Center,
+        ) {
+            content(minOf(maxWidth, (maxHeight - BoardActionsHeight).coerceAtLeast(240.dp), 480.dp))
         }
     }
 }
@@ -341,7 +369,7 @@ internal fun SquareTileBoard(
     compact: Boolean,
     cell: @Composable (index: Int, size: Dp) -> Unit,
 ) {
-    val cellSize = squareTileSize(gridSize, compact)
+    val cellSize = squareTileSize(gridSize, compact, LocalIsRoomyHeight.current)
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         for (row in 0 until gridSize) {
             Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -354,8 +382,11 @@ internal fun SquareTileBoard(
 }
 
 /** Tile size for a square n x n board of [PrismTile]s, shrunk when vertical room is tight. */
-internal fun squareTileSize(gridSize: Int, compact: Boolean): Dp = when {
+internal fun squareTileSize(gridSize: Int, compact: Boolean, roomy: Boolean = false): Dp = when {
     compact -> if (gridSize <= 4) 48.dp else 40.dp
+    roomy && gridSize == 3 -> 96.dp
+    roomy && gridSize == 4 -> 76.dp
+    roomy && gridSize == 5 -> 60.dp
     gridSize == 3 -> 72.dp
     gridSize == 4 -> 60.dp
     else -> 52.dp
@@ -507,6 +538,31 @@ internal fun ColumnScope.LevelPuzzleLayout(
             }
         }
     }
+}
+
+/**
+ * Says whose turn it is in the watch-then-repeat games, where a still board otherwise looks the same
+ * while the sequence is about to play and while it is waiting for the player.
+ *
+ * Always two lines tall, and blank once the run is over, so the board never moves between phases.
+ */
+@Composable
+internal fun ColumnScope.SequencePrompt(isShowing: Boolean, isAnswering: Boolean, repeatPrompt: String) {
+    Text(
+        text = when {
+            isShowing -> stringResource(Res.string.quick_sum_watch)
+            isAnswering -> repeatPrompt
+            else -> ""
+        },
+        style = MaterialTheme.typography.bodyLarge,
+        color = if (isShowing) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+        textAlign = TextAlign.Center,
+        minLines = 2,
+        modifier = Modifier
+            .align(Alignment.CenterHorizontally)
+            .padding(horizontal = 24.dp),
+    )
+    Spacer(Modifier.height(16.dp))
 }
 
 /** The small spaced caption naming the phase a timed round is in. */

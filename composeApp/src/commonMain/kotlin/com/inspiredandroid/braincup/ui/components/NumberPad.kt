@@ -3,9 +3,11 @@ package com.inspiredandroid.braincup.ui.components
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import braincup.composeapp.generated.resources.Res
 import braincup.composeapp.generated.resources.baseline_backspace_24
@@ -154,6 +156,12 @@ fun NumberPadWithInput(
     }
 }
 
+/** Keys are typed on in a hurry, so they take the room a tall screen has to spare. */
+private val numberKeySize: Dp
+    @Composable
+    @ReadOnlyComposable
+    get() = if (LocalIsRoomyHeight.current) 72.dp else 56.dp
+
 @Composable
 private fun RowScope.NumberPadButtonCell(
     value: String,
@@ -166,6 +174,7 @@ private fun RowScope.NumberPadButtonCell(
         CircleButton(
             onClick = { onClick(value) },
             value = value,
+            size = numberKeySize,
         )
     }
 }
@@ -183,7 +192,7 @@ private fun RowScope.BackspaceCell(onClick: () -> Unit) {
         PrismTile(
             face = MaterialTheme.colorScheme.surfaceVariant,
             modifier = Modifier
-                .sizeIn(56.dp, 56.dp)
+                .sizeIn(numberKeySize, numberKeySize)
                 .hoverHand(),
             onClick = onClick,
         ) {

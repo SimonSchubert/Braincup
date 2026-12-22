@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -51,6 +52,10 @@ private fun DemoPoint.move(direction: Direction): DemoPoint = when (direction) {
     Direction.LEFT -> copy(col = col - 1)
     Direction.RIGHT -> copy(col = col + 1)
 }
+
+/** The game's plain squares are grey only in name: they take the theme's own tile face. */
+@Composable
+internal fun pathFinderFace(color: GameColor): Color = if (color == GameColor.GREY_LIGHT) MaterialTheme.colorScheme.surfaceContainer else color.composeColor()
 
 private val DemoStart = DemoPoint(0, 0)
 
@@ -140,7 +145,7 @@ fun PathFinderDemo(modifier: Modifier = Modifier) {
                             destinationLit && point == DemoDestination -> SuccessGreen
                             point == DemoStart -> GameColor.ORANGE.composeColor()
                             point in trail -> TrailOrange
-                            else -> GameColor.GREY_LIGHT.composeColor()
+                            else -> pathFinderFace(GameColor.GREY_LIGHT)
                         }
                         PathFinderDemoTile(
                             face = face,

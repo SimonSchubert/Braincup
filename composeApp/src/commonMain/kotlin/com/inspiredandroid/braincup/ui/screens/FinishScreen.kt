@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -23,12 +24,14 @@ import com.inspiredandroid.braincup.ui.components.ChunkyCheck
 import com.inspiredandroid.braincup.ui.components.ChunkyCross
 import com.inspiredandroid.braincup.ui.components.PrimaryActionButton
 import com.inspiredandroid.braincup.ui.components.PrismTrophy
+import com.inspiredandroid.braincup.ui.components.SecondaryButton
 import com.inspiredandroid.braincup.ui.components.XpAndLevelDisplay
 import com.inspiredandroid.braincup.ui.components.mascot.Mascot
 import com.inspiredandroid.braincup.ui.components.mascot.MascotMood
 import com.inspiredandroid.braincup.ui.components.sectionWidth
 import com.inspiredandroid.braincup.ui.screens.games.DevicePreviews
 import com.inspiredandroid.braincup.ui.screens.games.ScreenPreviewHost
+import com.inspiredandroid.braincup.ui.theme.ContentMaxWidth
 import com.inspiredandroid.braincup.ui.theme.OnPrimaryContainer
 import com.inspiredandroid.braincup.ui.theme.Primary
 import com.inspiredandroid.braincup.ui.theme.SuccessGreen
@@ -208,14 +211,13 @@ fun FinishScreen(
 
         Spacer(Modifier.height(16.dp))
 
-        PrimaryActionButton(
-            onClick = onPlayRandom,
-            value = stringResource(Res.string.button_play_random),
-        )
-
-        if (!isFinalCatalogLevel) {
-            Spacer(Modifier.height(8.dp))
-
+        if (isFinalCatalogLevel) {
+            PrimaryActionButton(
+                onClick = onPlayRandom,
+                value = stringResource(Res.string.button_play_random),
+                modifier = Modifier.fillMaxWidth(),
+            )
+        } else {
             val playAgainLabelRes = if (gameType.usesLevelLabel && !gaveUpLevelGame) {
                 Res.string.button_play_next_level
             } else {
@@ -224,6 +226,16 @@ fun FinishScreen(
             PrimaryActionButton(
                 onClick = onPlayAgain,
                 value = stringResource(playAgainLabelRes),
+                modifier = Modifier.fillMaxWidth(),
+            )
+            Spacer(Modifier.height(8.dp))
+            SecondaryButton(
+                onClick = onPlayRandom,
+                value = stringResource(Res.string.button_play_random),
+                modifier = Modifier
+                    .widthIn(max = ContentMaxWidth)
+                    .padding(horizontal = 24.dp)
+                    .fillMaxWidth(),
             )
         }
     }

@@ -7,11 +7,13 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import braincup.composeapp.generated.resources.*
 import com.inspiredandroid.braincup.app.*
 import com.inspiredandroid.braincup.games.tools.Calculator
 import com.inspiredandroid.braincup.ui.components.*
+import com.inspiredandroid.braincup.ui.components.answerKeySize
 import com.inspiredandroid.braincup.ui.theme.numberFontFamily
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.ImmutableSet
@@ -186,6 +188,7 @@ private fun ExpressionRow(
                 text = stringResource(Res.string.game_tap_numbers),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center,
                 modifier = Modifier.align(Alignment.CenterVertically),
             )
         } else {
@@ -267,28 +270,33 @@ private fun AvailableNumbersRow(
     onNumberClick: (value: Int, index: Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    FlowRow(
-        modifier = modifier,
-        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        numbers.forEachIndexed { index, value ->
-            val isUsed = index in usedIndices
-            PrismTile(
-                face = MaterialTheme.colorScheme.primaryContainer,
-                modifier = Modifier
-                    .size(56.dp)
-                    .hoverHand(!isUsed),
-                isClickable = !isUsed,
-                isSelected = isUsed,
-                onClick = { onNumberClick(value, index) },
-            ) {
-                Text(
-                    text = value.toString(),
-                    style = MaterialTheme.typography.headlineMedium,
-                    fontFamily = numberFontFamily(),
-                    color = MaterialTheme.colorScheme.onPrimaryContainer,
-                )
+    BoxWithConstraints(modifier) {
+        // The numbers are one set to pick from, so they shrink to stay on one line together.
+        // The spare dp absorbs pixel rounding, which would otherwise push the last one to a new row.
+        val fitted = (maxWidth - 8.dp * (numbers.size - 1)) / numbers.size.coerceAtLeast(1) - 1.dp
+        val keySize = fitted.coerceIn(48.dp, answerKeySize)
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            numbers.forEachIndexed { index, value ->
+                val isUsed = index in usedIndices
+                PrismTile(
+                    face = MaterialTheme.colorScheme.primaryContainer,
+                    modifier = Modifier
+                        .size(keySize)
+                        .hoverHand(!isUsed),
+                    isClickable = !isUsed,
+                    isSelected = isUsed,
+                    onClick = { onNumberClick(value, index) },
+                ) {
+                    Text(
+                        text = value.toString(),
+                        style = MaterialTheme.typography.headlineMedium,
+                        fontFamily = numberFontFamily(),
+                        color = MaterialTheme.colorScheme.onPrimaryContainer,
+                    )
+                }
             }
         }
     }

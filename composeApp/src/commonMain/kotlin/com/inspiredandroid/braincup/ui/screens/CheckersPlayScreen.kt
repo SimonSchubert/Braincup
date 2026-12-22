@@ -44,6 +44,7 @@ import com.inspiredandroid.braincup.ui.components.CheckersBoardGrid
 import com.inspiredandroid.braincup.ui.components.CheckersTap
 import com.inspiredandroid.braincup.ui.components.DefaultButton
 import com.inspiredandroid.braincup.ui.components.LocalScaffoldBodyHeight
+import com.inspiredandroid.braincup.ui.components.SecondaryButton
 import com.inspiredandroid.braincup.ui.components.XpGainedChip
 import com.inspiredandroid.braincup.ui.components.resolveCheckersTap
 import com.inspiredandroid.braincup.ui.screens.games.DevicePreviews
@@ -193,7 +194,7 @@ fun CheckersPlayScreen(
                 modifier = Modifier.align(Alignment.CenterHorizontally),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                DefaultButton(
+                SecondaryButton(
                     // Vs the CPU the human concedes whoever's turn it is, including mid-search.
                     // Pass-and-play has no such asymmetry, so the side to move is the one giving up.
                     onClick = {
