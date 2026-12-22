@@ -140,7 +140,10 @@ fun NormalChessPlayScreen(
         }
     }
 
-    val result = board.result()
+    // The board is immutable and replaced on every move, so it keys everything derived from it.
+    // Each of these runs a legal-move search, and the screen recomposes on selection, AI and dialog
+    // changes that leave the board alone.
+    val result = remember(board) { board.result() }
 
     // Award XP once per VS_CPU checkmate win. Resigning doesn't count — board.result()
     // stays ONGOING when humanResigned flips, so the gate is implicit.
@@ -158,28 +161,32 @@ fun NormalChessPlayScreen(
             mode == NormalChessMode.VS_HUMAN ||
                 (mode == NormalChessMode.VS_CPU && board.sideToMove == PieceColor.WHITE)
             )
-    val legalMoves = if (humanCanInteract) board.legalMoves() else emptyList()
-    val legalByFrom: Map<Square, List<Move>> = legalMoves.groupBy { it.from }
-    val highlightedTargets: ImmutableSet<Square> =
+    val legalByFrom: Map<Square, List<Move>> = remember(board, humanCanInteract) {
+        if (humanCanInteract) board.legalMoves().groupBy { it.from } else emptyMap()
+    }
+    val highlightedTargets: ImmutableSet<Square> = remember(legalByFrom, selected) {
         selected?.let { legalByFrom[it]?.map { m -> m.to }?.toImmutableSet() } ?: persistentSetOf()
+    }
     // Moves from the selected piece that would draw the game (stalemate the opponent or trigger an
     // automatic draw). We warn the player so they don't accidentally stalemate a winning position.
-    val stalematingTargets: ImmutableSet<Square> = selected?.let { sel ->
-        legalByFrom[sel].orEmpty()
-            .filter { move ->
-                when (board.apply(move).result()) {
-                    GameResult.DRAW_STALEMATE,
-                    GameResult.DRAW_FIFTY_MOVE,
-                    GameResult.DRAW_INSUFFICIENT_MATERIAL,
-                    GameResult.DRAW_REPETITION,
-                    -> true
+    val stalematingTargets: ImmutableSet<Square> = remember(board, legalByFrom, selected) {
+        selected?.let { sel ->
+            legalByFrom[sel].orEmpty()
+                .filter { move ->
+                    when (board.apply(move).result()) {
+                        GameResult.DRAW_STALEMATE,
+                        GameResult.DRAW_FIFTY_MOVE,
+                        GameResult.DRAW_INSUFFICIENT_MATERIAL,
+                        GameResult.DRAW_REPETITION,
+                        -> true
 
-                    else -> false
+                        else -> false
+                    }
                 }
-            }
-            .map { it.to }
-            .toImmutableSet()
-    } ?: persistentSetOf()
+                .map { it.to }
+                .toImmutableSet()
+        } ?: persistentSetOf()
+    }
     val selectedHasDrawMove = stalematingTargets.isNotEmpty()
 
     fun onSquareTapped(square: Square) {

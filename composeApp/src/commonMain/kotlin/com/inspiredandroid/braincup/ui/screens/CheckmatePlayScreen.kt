@@ -56,7 +56,9 @@ import com.inspiredandroid.braincup.ui.theme.Primary
 import com.inspiredandroid.braincup.ui.theme.SuccessGreen
 import kotlinx.collections.immutable.persistentSetOf
 import kotlinx.collections.immutable.toImmutableSet
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -105,7 +107,8 @@ fun CheckmatePlayContent(
     LaunchedEffect(attempt) {
         if (attempt.awaitingReply) {
             delay(REPLY_DELAY_MILLIS)
-            attempt = puzzle.answer(attempt)
+            // A reply missing from the table falls back to a chess search, too slow for the UI thread.
+            attempt = withContext(Dispatchers.Default) { puzzle.answer(attempt) }
         }
     }
 
