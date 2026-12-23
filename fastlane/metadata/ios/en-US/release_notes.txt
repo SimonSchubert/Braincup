@@ -1,5 +1,5 @@
-The mascot comes alive: it hops when you return, worries about your streak and dozes at night
-The mascot cheers right answers, slumps at wrong ones and celebrates a new best
-Redesigned game tiles on the home screen
-Simon Says pads now press down like the real toy
-Fix a ghost tile in the Sliding Puzzle tutorial
+Clearer game screens with larger number pads and boards
+Every Nurikabe board now has exactly one solution
+Smoother navigation, and Sudoku opens without a delay
+Better contrast in the dark themes
+Updated dependencies

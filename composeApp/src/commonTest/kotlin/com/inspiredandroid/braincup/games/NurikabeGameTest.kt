@@ -100,6 +100,7 @@ class NurikabeGameTest {
                 assertTrue(game.generatedIslands.size >= 2, "single-island board seed=$seed level=$level")
                 assertTrue(game.generatedSea.isNotEmpty(), "empty sea seed=$seed level=$level")
                 assertTrue(game.clues.values.none { it == total }, "whole-board clue seed=$seed level=$level")
+                assertTrue(game.clues.values.any { it > 1 }, "last-resort lattice board seed=$seed level=$level")
             }
         }
     }
@@ -159,14 +160,34 @@ class NurikabeGameTest {
     }
 
     @Test
-    fun generatedBoardsAreSolvable() {
-        // Generation does not guarantee a unique solution (see NurikabeGame KDoc), but every board
-        // must have at least one, which the generator's own solution provides.
-        for (seed in 0L until 20L) {
+    fun generatedBoardsHaveExactlyOneSolution() {
+        for (seed in 0L until 40L) {
             for (level in listOf(1, 4, 7, 10)) {
                 val game = NurikabeGame(level = level, random = Random(seed)).apply { nextRound() }
-                assertTrue(game.solutionCount(limit = 1) >= 1, "unsolvable board seed=$seed level=$level")
+                assertEquals(1, game.solutionCount(limit = 2), "ambiguous board seed=$seed level=$level")
             }
+        }
+    }
+
+    @Test
+    fun solverAgreesWithBruteForce() {
+        // Every way of painting a 3x4 board, judged by the rules the player is held to.
+        val random = Random(5L)
+        repeat(60) {
+            val game = NurikabeGame().apply {
+                rows = 3
+                cols = 4
+                clues.clear()
+                (0 until 12).shuffled(random).take(random.nextInt(1, 4)).forEach { clues[it] = random.nextInt(1, 5) }
+            }
+            val open = (0 until 12).filter { it !in game.clues }
+            var solutions = 0
+            for (bits in 0 until (1 shl open.size)) {
+                game.walls.clear()
+                open.forEachIndexed { i, cell -> if (bits and (1 shl i) != 0) game.walls.add(cell) }
+                if (game.isSolved()) solutions++
+            }
+            assertEquals(solutions, game.solutionCount(limit = Int.MAX_VALUE), "clues=${game.clues}")
         }
     }
 

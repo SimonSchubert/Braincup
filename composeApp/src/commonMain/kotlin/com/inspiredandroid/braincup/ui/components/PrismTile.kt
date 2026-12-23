@@ -19,10 +19,14 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.clipPath
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.constrainHeight
+import androidx.compose.ui.unit.constrainWidth
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.offset
 import com.inspiredandroid.braincup.ui.theme.PrismFacet
 import com.inspiredandroid.braincup.ui.theme.PrismPress
 import com.inspiredandroid.braincup.ui.theme.PrismShade
@@ -52,7 +56,9 @@ fun PrismTile(
     val isPressed by interactionSource.collectIsPressedAsState()
 
     val sunken = isPressed || isSelected
-    val shift by animateDpAsState(
+    // Read only while laying out and drawing, never here: the 120 ms press would otherwise recompose
+    // the tile, and re-lay out whatever preview it holds, on every frame.
+    val shift = animateDpAsState(
         targetValue = if (sunken) PrismPress.TileShift else 0.dp,
         animationSpec = tween(durationMillis = 120),
     )
@@ -84,17 +90,12 @@ fun PrismTile(
                 face = faceColor,
                 side = resolvedSide,
                 bottom = resolvedBottom,
-                shift = shift,
+                shift = { shift.value },
                 facet = PrismFacet.Tile,
                 modifier = Modifier.matchParentSize(),
             )
             Box(
-                modifier = Modifier.padding(
-                    start = shift,
-                    top = shift,
-                    end = PrismFacet.Tile - shift,
-                    bottom = PrismFacet.Tile - shift,
-                ),
+                modifier = Modifier.pressShiftPadding { shift.value },
                 contentAlignment = Alignment.Center,
             ) {
                 CompositionLocalProvider(LocalLayoutDirection provides parentDirection) {
@@ -104,6 +105,12 @@ fun PrismTile(
         }
     }
 }
+
+/**
+ * Face of an empty, sunken tile. The usual pressed shade turns a pale face into a flat mid grey, which
+ * reads as disabled; this stays a shade of the tile it belongs to.
+ */
+internal fun Color.pocket(): Color = darken(0.88f)
 
 @Composable
 fun PrismCard(
@@ -126,7 +133,7 @@ fun PrismCard(
                 face = face,
                 side = resolvedSide,
                 bottom = resolvedBottom,
-                shift = 0.dp,
+                shift = NoShift,
                 facet = facet,
                 modifier = Modifier.matchParentSize(),
             )
@@ -219,16 +226,17 @@ private fun PrismShape(
     face: Color,
     side: Color,
     bottom: Color,
-    shift: Dp,
+    shift: () -> Dp,
     facet: Dp,
     modifier: Modifier = Modifier,
 ) {
     Spacer(
+        // Reading shift in the cache block rebuilds the paths when it animates, without recomposing.
         modifier = modifier.drawWithCache {
             val w = size.width
             val h = size.height
             val f = facet.toPx()
-            val s = shift.toPx()
+            val s = shift().toPx()
             val d = f - s
 
             val silhouettePath = Path().apply {
@@ -264,4 +272,22 @@ private fun PrismShape(
             }
         },
     )
+}
+
+private val NoShift: () -> Dp = { 0.dp }
+
+/**
+ * `padding(start = shift, top = shift, end = Tile - shift, bottom = Tile - shift)`, rounded the same
+ * way, but with [shift] read during layout. The content keeps its size, so it is only placed again.
+ */
+private fun Modifier.pressShiftPadding(shift: () -> Dp): Modifier = layout { measurable, constraints ->
+    val current = shift()
+    val start = current.roundToPx()
+    val end = (PrismFacet.Tile - current).roundToPx()
+    val horizontal = start + end
+    val vertical = start + end
+    val placeable = measurable.measure(constraints.offset(-horizontal, -vertical))
+    val width = constraints.constrainWidth(placeable.width + horizontal)
+    val height = constraints.constrainHeight(placeable.height + vertical)
+    layout(width, height) { placeable.place(start, start) }
 }

@@ -1,6 +1,5 @@
 package com.inspiredandroid.braincup.ui.screens.games
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.*
@@ -14,12 +13,13 @@ import androidx.compose.ui.unit.dp
 import braincup.composeapp.generated.resources.*
 import com.inspiredandroid.braincup.app.*
 import com.inspiredandroid.braincup.ui.components.*
+import com.inspiredandroid.braincup.ui.components.FlagCard
+import com.inspiredandroid.braincup.ui.components.FlagCardFrame
+import com.inspiredandroid.braincup.ui.components.LocalIsRoomyHeight
 import com.inspiredandroid.braincup.ui.screens.countryNameRes
-import com.inspiredandroid.braincup.ui.screens.flagResource
 import com.inspiredandroid.braincup.ui.theme.Primary
 import com.inspiredandroid.braincup.ui.theme.SuccessGreen
 import kotlinx.collections.immutable.persistentListOf
-import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -28,16 +28,16 @@ internal fun ColumnScope.FlagsContent(
     onAnswer: (String) -> Unit,
 ) {
     val compact = LocalIsCompactHeight.current
-    val flagSize = if (compact) 120.dp else 180.dp
+    val flagSize = when {
+        compact -> 120.dp
+        LocalIsRoomyHeight.current -> 250.dp
+        else -> 180.dp
+    }
 
     if (compact) {
         CompactGameRow {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Image(
-                    painter = painterResource(flagResource(uiState.countrySlug)),
-                    contentDescription = null,
-                    modifier = Modifier.size(flagSize),
-                )
+                FlagCard(uiState.countrySlug, width = flagSize)
                 Spacer(Modifier.height(8.dp))
                 FlagsScoreRow(uiState.currentScore, uiState.bestScore)
             }
@@ -60,7 +60,7 @@ internal fun ColumnScope.FlagsContent(
                 (8.dp * (numAnswers - 1).coerceAtLeast(0))
             val headerApprox = 72.dp
             val minBreathingRoom = 16.dp
-            val dynamicFlagSize = (maxHeight - buttonsApprox - headerApprox - minBreathingRoom)
+            val dynamicFlagSize = (maxHeight - buttonsApprox - headerApprox - minBreathingRoom - FlagCardFrame)
                 .coerceIn(80.dp, flagSize)
 
             Column(
@@ -75,11 +75,7 @@ internal fun ColumnScope.FlagsContent(
                     modifier = Modifier.padding(bottom = 4.dp),
                 )
                 Spacer(Modifier.weight(1f))
-                Image(
-                    painter = painterResource(flagResource(uiState.countrySlug)),
-                    contentDescription = null,
-                    modifier = Modifier.size(dynamicFlagSize),
-                )
+                FlagCard(uiState.countrySlug, width = dynamicFlagSize)
                 Spacer(Modifier.weight(1f))
                 FlagAnswerButtons(
                     uiState = uiState,

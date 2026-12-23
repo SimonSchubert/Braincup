@@ -192,6 +192,7 @@ private fun solvableInExactly(riddle: MatchstickRiddle, k: Int): Boolean {
 private fun <T> combinations(items: List<T>, k: Int): Sequence<List<T>> = sequence {
     when {
         k == 0 -> yield(emptyList())
+
         k <= items.size -> for (i in items.indices) {
             for (tail in combinations(items.subList(i + 1, items.size), k - 1)) {
                 yield(listOf(items[i]) + tail)

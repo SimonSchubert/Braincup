@@ -170,13 +170,18 @@ class SoloChessGame(
         val out = ArrayList<Int>()
         when (type) {
             PieceType.KNIGHT -> for (o in KNIGHT_OFFSETS) addStep(fr + o[0], fc + o[1], n, occupied, out)
+
             PieceType.KING -> for (o in KING_OFFSETS) addStep(fr + o[0], fc + o[1], n, occupied, out)
+
             PieceType.ROOK -> addRays(fr, fc, n, occupied, ROOK_DIRECTIONS, out)
+
             PieceType.BISHOP -> addRays(fr, fc, n, occupied, BISHOP_DIRECTIONS, out)
+
             PieceType.QUEEN -> {
                 addRays(fr, fc, n, occupied, ROOK_DIRECTIONS, out)
                 addRays(fr, fc, n, occupied, BISHOP_DIRECTIONS, out)
             }
+
             PieceType.PAWN -> Unit // pawns are not used
         }
         return out
@@ -223,13 +228,18 @@ class SoloChessGame(
         val out = HashSet<Int>()
         when (type) {
             PieceType.KNIGHT -> for (o in KNIGHT_OFFSETS) addCapture(fr + o[0], fc + o[1], out)
+
             PieceType.KING -> for (o in KING_OFFSETS) addCapture(fr + o[0], fc + o[1], out)
+
             PieceType.ROOK -> captureRays(fr, fc, ROOK_DIRECTIONS, out)
+
             PieceType.BISHOP -> captureRays(fr, fc, BISHOP_DIRECTIONS, out)
+
             PieceType.QUEEN -> {
                 captureRays(fr, fc, ROOK_DIRECTIONS, out)
                 captureRays(fr, fc, BISHOP_DIRECTIONS, out)
             }
+
             PieceType.PAWN -> Unit
         }
         return out

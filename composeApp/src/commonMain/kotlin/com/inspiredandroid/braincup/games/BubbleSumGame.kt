@@ -108,6 +108,7 @@ class BubbleSumGame :
             sumMin = 8,
             sumMax = 40,
         )
+
         r <= 3 -> DifficultyConfig(
             bubbleCount = 4,
             minValue = 1,
@@ -119,6 +120,7 @@ class BubbleSumGame :
             sumMin = 8,
             sumMax = 40,
         )
+
         r <= 5 -> DifficultyConfig(
             bubbleCount = 4,
             minValue = 1,
@@ -130,6 +132,7 @@ class BubbleSumGame :
             sumMin = 10,
             sumMax = 50,
         )
+
         r <= 7 -> DifficultyConfig(
             bubbleCount = 5,
             minValue = 2,
@@ -141,6 +144,7 @@ class BubbleSumGame :
             sumMin = 15,
             sumMax = 80,
         )
+
         r <= 9 -> DifficultyConfig(
             bubbleCount = 6,
             minValue = 3,
@@ -152,6 +156,7 @@ class BubbleSumGame :
             sumMin = 20,
             sumMax = 100,
         )
+
         else -> DifficultyConfig(
             bubbleCount = 7,
             minValue = 5,
@@ -221,6 +226,7 @@ class BubbleSumGame :
             // at any moment (never all numbers disappearing together).
             val offset = when {
                 config.blinkMode == BlinkMode.ALWAYS_ON || cycle <= 0L -> 0L
+
                 else -> {
                     val count = config.bubbleCount.coerceAtLeast(1)
                     (i * cycle / count) % cycle

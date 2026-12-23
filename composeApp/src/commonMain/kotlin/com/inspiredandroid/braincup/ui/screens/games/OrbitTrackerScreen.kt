@@ -48,7 +48,8 @@ internal fun ColumnScope.OrbitTrackerContent(
 
     val errorColor = MaterialTheme.colorScheme.error
     val onSurfaceVariantColor = MaterialTheme.colorScheme.onSurfaceVariant
-    val outlineColor = MaterialTheme.colorScheme.outline
+    val outlineColor = MaterialTheme.colorScheme.outlineVariant
+    val panelColor = MaterialTheme.colorScheme.surfaceVariant
     val primaryColor = Primary
 
     val compact = LocalIsCompactHeight.current
@@ -80,6 +81,7 @@ internal fun ColumnScope.OrbitTrackerContent(
             errorColor = errorColor,
             onSurfaceVariantColor = onSurfaceVariantColor,
             outlineColor = outlineColor,
+            panelColor = panelColor,
             primaryColor = primaryColor,
             onAnswer = onAnswer,
         )
@@ -96,6 +98,7 @@ private fun OrbitTrackerArena(
     errorColor: androidx.compose.ui.graphics.Color,
     onSurfaceVariantColor: androidx.compose.ui.graphics.Color,
     outlineColor: androidx.compose.ui.graphics.Color,
+    panelColor: androidx.compose.ui.graphics.Color,
     primaryColor: androidx.compose.ui.graphics.Color,
     onAnswer: (String) -> Unit,
 ) {
@@ -151,6 +154,7 @@ private fun OrbitTrackerArena(
                 }
             },
     ) {
+        drawRect(color = panelColor)
         drawRect(
             color = outlineColor,
             style = Stroke(width = 2.dp.toPx()),
@@ -196,7 +200,9 @@ private fun OrbitTrackerArena(
                 OrbitTrackerGame.BallFeedback.CORRECT_SELECTED,
                 OrbitTrackerGame.BallFeedback.MISSED,
                 -> FeedbackMarkKind.CORRECT
+
                 OrbitTrackerGame.BallFeedback.WRONG_SELECTED -> FeedbackMarkKind.WRONG
+
                 else -> null
             }
             if (mark != null) {

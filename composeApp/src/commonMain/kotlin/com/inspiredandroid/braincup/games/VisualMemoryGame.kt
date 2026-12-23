@@ -265,30 +265,36 @@ class VisualMemoryGame :
                     type = VisualMemoryUiState.CellType.EMPTY,
                     figure = null,
                 )
+
                 phase == Phase.MEMORIZING -> VisualMemoryUiState.CellState(
                     type = VisualMemoryUiState.CellType.MEMORIZING,
                     figure = figure,
                 )
+
                 phase == Phase.GAME_OVER && position == getCurrentTargetPosition() ->
                     VisualMemoryUiState.CellState(
                         type = VisualMemoryUiState.CellType.WRONG,
                         figure = figure,
                     )
+
                 phase == Phase.GAME_OVER && hasPlaced ->
                     VisualMemoryUiState.CellState(
                         type = VisualMemoryUiState.CellType.REVEALED,
                         figure = figure,
                     )
+
                 phase == Phase.ANSWERING && position == getCurrentTargetPosition() ->
                     VisualMemoryUiState.CellState(
                         type = VisualMemoryUiState.CellType.CURRENT_TARGET,
                         figure = null,
                     )
+
                 phase == Phase.ANSWERING && position in revealedPositions ->
                     VisualMemoryUiState.CellState(
                         type = VisualMemoryUiState.CellType.REVEALED,
                         figure = figure,
                     )
+
                 else -> VisualMemoryUiState.CellState(
                     type = VisualMemoryUiState.CellType.HIDDEN,
                     figure = null,

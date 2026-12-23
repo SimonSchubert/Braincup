@@ -76,10 +76,12 @@ internal fun ColumnScope.KnotContent(
                                     // the endpoint up to that cell.
                                     dragCells = when {
                                         cell in endpointColorByCell -> listOf(cell)
+
                                         existing != null -> {
                                             val idx = existing.indexOf(cell)
                                             if (idx >= 0) existing.subList(0, idx + 1).toList() else listOf(cell)
                                         }
+
                                         else -> listOf(cell)
                                     }
                                 } else {

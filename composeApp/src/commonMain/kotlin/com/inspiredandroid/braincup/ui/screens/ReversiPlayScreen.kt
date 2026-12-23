@@ -50,6 +50,7 @@ import com.inspiredandroid.braincup.ui.components.ColorPrismCell
 import com.inspiredandroid.braincup.ui.components.DefaultButton
 import com.inspiredandroid.braincup.ui.components.LocalScaffoldBodyHeight
 import com.inspiredandroid.braincup.ui.components.PrismCard
+import com.inspiredandroid.braincup.ui.components.SecondaryButton
 import com.inspiredandroid.braincup.ui.components.XpGainedChip
 import com.inspiredandroid.braincup.ui.components.hoverHand
 import com.inspiredandroid.braincup.ui.screens.games.DevicePreviews
@@ -223,7 +224,7 @@ fun ReversiPlayScreen(
                 modifier = Modifier.align(Alignment.CenterHorizontally),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                DefaultButton(
+                SecondaryButton(
                     // Vs the CPU the human concedes whoever's clock it is, including mid-search.
                     // Pass-and-play has no such asymmetry, so the side to move is the one giving up.
                     onClick = {
@@ -280,6 +281,7 @@ private fun StatusHeader(
             }
             color = if (vsCpu) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface
         }
+
         winner == Disc.BLACK -> {
             text = if (vsCpu) {
                 stringResource(Res.string.reversi_won, black, white)
@@ -288,6 +290,7 @@ private fun StatusHeader(
             }
             color = if (vsCpu) SuccessGreen else MaterialTheme.colorScheme.onSurface
         }
+
         winner == Disc.WHITE -> {
             text = if (vsCpu) {
                 stringResource(Res.string.reversi_lost, white, black)
@@ -296,14 +299,17 @@ private fun StatusHeader(
             }
             color = if (vsCpu) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface
         }
+
         result == ReversiResult.DRAW -> {
             text = stringResource(Res.string.reversi_draw, black)
             color = MaterialTheme.colorScheme.onSurface
         }
+
         aiThinking -> {
             text = stringResource(Res.string.reversi_thinking)
             color = MaterialTheme.colorScheme.onSurfaceVariant
         }
+
         // A pass leaves the turn indicator apparently unchanged, so it has to say so outright.
         passedSide != null -> {
             text = when {
@@ -314,6 +320,7 @@ private fun StatusHeader(
             }
             color = MaterialTheme.colorScheme.onSurfaceVariant
         }
+
         else -> {
             text = when {
                 !vsCpu && board.sideToMove == Disc.BLACK -> stringResource(Res.string.reversi_turn_black)
@@ -352,7 +359,13 @@ private fun ScoreRow(black: Int, white: Int) {
 @Composable
 private fun ScoreChip(face: Color, count: Int) {
     Row(verticalAlignment = Alignment.CenterVertically) {
-        ColorPrismCell(face = face, facet = PrismFacet.Dot, modifier = Modifier.size(20.dp))
+        // On a square of the board's own felt: bare, the black disc vanishes into a dark theme.
+        Box(
+            modifier = Modifier.size(32.dp).background(ReversiFelt),
+            contentAlignment = Alignment.Center,
+        ) {
+            ColorPrismCell(face = face, facet = PrismFacet.Dot, modifier = Modifier.size(22.dp))
+        }
         Spacer(Modifier.width(8.dp))
         Text(
             text = count.toString(),
@@ -436,6 +449,7 @@ private fun BoardCell(
                 facet = PrismFacet.Dot,
                 modifier = Modifier.size(size * 0.78f),
             )
+
             isLegal -> Box(
                 Modifier
                     .size(size * 0.26f)

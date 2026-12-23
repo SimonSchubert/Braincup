@@ -52,6 +52,7 @@ import com.inspiredandroid.braincup.ui.components.DefaultButton
 import com.inspiredandroid.braincup.ui.components.LocalIsCompactHeight
 import com.inspiredandroid.braincup.ui.components.PrismClearTileEmblem
 import com.inspiredandroid.braincup.ui.components.PrismTile
+import com.inspiredandroid.braincup.ui.components.SecondaryButton
 import com.inspiredandroid.braincup.ui.components.hoverHand
 import com.inspiredandroid.braincup.ui.theme.Primary
 import kotlinx.collections.immutable.ImmutableList
@@ -291,16 +292,12 @@ internal fun ColumnScope.PrismClearContent(
             itemVerticalAlignment = Alignment.CenterVertically,
             modifier = Modifier.padding(horizontal = 16.dp),
         ) {
-            DefaultButton(
+            SecondaryButton(
                 // Stay visually enabled for the whole turn once a move exists; only the first
                 // pre-move state is dimmed. Clicks during clear/swap anim still wait on inputLock.
                 onClick = { if (!inputLocked && uiState.canUndo) onAnswer(BoardCommand.UNDO) },
                 value = stringResource(Res.string.prism_clear_undo),
-                face = if (uiState.canUndo) {
-                    Primary
-                } else {
-                    MaterialTheme.colorScheme.surfaceContainerHighest
-                },
+                isClickable = uiState.canUndo,
             )
             DefaultButton(
                 onClick = { if (!inputLocked) onAnswer(BoardCommand.RESTART) },
@@ -573,13 +570,21 @@ private fun cellSizeFor(rows: Int, cols: Int, compact: Boolean): Dp {
     val longest = maxOf(rows, cols)
     return when {
         compact && longest <= 4 -> 52.dp
+
         compact && longest <= 5 -> 44.dp
+
         compact && longest <= 6 -> 38.dp
+
         compact -> 32.dp
+
         longest <= 4 -> 64.dp
+
         longest <= 5 -> 56.dp
+
         longest <= 6 -> 48.dp
+
         longest <= 7 -> 40.dp
+
         // The body of a tall screen does not scroll, so an eight-row board at 40.dp would push
         // undo and restart off the bottom. 34.dp keeps it just inside the height a seven-row
         // board already takes.

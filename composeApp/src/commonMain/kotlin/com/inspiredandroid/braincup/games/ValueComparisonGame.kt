@@ -38,11 +38,13 @@ class ValueComparisonGame : Game() {
                         val n2 = Random.nextInt(2, 12)
                         "$n1+$n2"
                     }
+
                     Type.FRACTION -> {
                         val n1 = Random.nextInt(2, 12)
                         val n2 = Random.nextInt(2, 12)
                         "$n1/$n2"
                     }
+
                     Type.MULTIPLICATION -> {
                         val n1 = Random.nextInt(2, 12)
                         val n2 = Random.nextInt(2, 12)

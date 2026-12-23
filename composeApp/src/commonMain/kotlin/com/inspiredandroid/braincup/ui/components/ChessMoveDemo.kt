@@ -26,8 +26,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.IntOffset
@@ -288,11 +288,6 @@ fun ChessMoveDemo(modifier: Modifier = Modifier) {
         }
     }
 
-    val pieceOffset = Offset(
-        legFrom.value.x + (legTo.value.x - legFrom.value.x) * progress.value,
-        legFrom.value.y + (legTo.value.y - legFrom.value.y) * progress.value,
-    )
-
     DemoScaffold(
         title = Res.string.mini_chess_moves_title,
         modifier = modifier,
@@ -331,7 +326,9 @@ fun ChessMoveDemo(modifier: Modifier = Modifier) {
                         }
                     }
                 }
-                Box(Modifier.fillMaxSize().alpha(dotsAlpha.value)) {
+                // Animated values are read in the layer and placement lambdas, so the glide and
+                // the fades do not recompose the board every frame.
+                Box(Modifier.fillMaxSize().fadeLayer { dotsAlpha.value }) {
                     moveDots.forEach { cell -> MoveDot(cell, cellPx) }
                 }
                 if (type == PieceType.PAWN && enemyVisible) {
@@ -340,8 +337,14 @@ fun ChessMoveDemo(modifier: Modifier = Modifier) {
                 Box(
                     modifier = Modifier
                         .size(DemoCellSize)
-                        .offset { IntOffset(pieceOffset.x.roundToInt(), pieceOffset.y.roundToInt()) }
-                        .alpha(pieceAlpha.value),
+                        .offset {
+                            val t = progress.value
+                            IntOffset(
+                                (legFrom.value.x + (legTo.value.x - legFrom.value.x) * t).roundToInt(),
+                                (legFrom.value.y + (legTo.value.y - legFrom.value.y) * t).roundToInt(),
+                            )
+                        }
+                        .fadeLayer { pieceAlpha.value },
                     contentAlignment = Alignment.Center,
                 ) {
                     ChessPieceIcon(resource = chessPieceResource(displayType), isWhite = true)
@@ -385,4 +388,11 @@ private fun BoxScope.EnemyPawn(cell: DemoCell, cellPx: Float) {
             ChessPieceIcon(resource = chessPieceResource(PieceType.PAWN), isWhite = false)
         }
     }
+}
+
+/** [alpha] with the value read in the layer block: the same layer and clip, without recomposing. */
+private fun Modifier.fadeLayer(alpha: () -> Float): Modifier = graphicsLayer {
+    val value = alpha()
+    this.alpha = value
+    clip = value != 1f
 }

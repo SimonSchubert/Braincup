@@ -151,8 +151,7 @@ fun VisualMemoryDemo(modifier: Modifier = Modifier) {
 private fun DemoMemoryCell(figure: Figure?, phase: CellPhase, size: Dp) {
     val targetColor = when (phase) {
         CellPhase.TARGET -> MaterialTheme.colorScheme.primaryContainer
-        CellPhase.EMPTY, CellPhase.HIDDEN -> MaterialTheme.colorScheme.surfaceVariant
-        CellPhase.MEMORIZING, CellPhase.REVEALED -> MaterialTheme.colorScheme.surfaceContainer
+        else -> MaterialTheme.colorScheme.surfaceContainer
     }
     val face by animateColorAsState(targetColor, tween(TransitionMillis), label = "memoryCell")
     val showShape = figure != null && (phase == CellPhase.MEMORIZING || phase == CellPhase.REVEALED)
@@ -164,6 +163,7 @@ private fun DemoMemoryCell(figure: Figure?, phase: CellPhase, size: Dp) {
     val isPocket = phase == CellPhase.HIDDEN || phase == CellPhase.EMPTY
     PrismTile(
         face = face,
+        side = if (isPocket) face.pocket() else null,
         modifier = Modifier.size(size),
         isClickable = false,
         isSelected = isPocket,

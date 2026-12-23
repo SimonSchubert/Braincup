@@ -57,11 +57,13 @@ class TowerOfHanoiGame(
                 rejectFromPeg = null
                 if (pegs[peg].isNotEmpty()) selectedPeg = peg
             }
+
             current == peg -> {
                 selectedPeg = null
                 rejectedPeg = null
                 rejectFromPeg = null
             }
+
             canMove(current, peg) -> {
                 val disk = pegs[current].removeAt(pegs[current].lastIndex)
                 pegs[peg].add(disk)
@@ -71,6 +73,7 @@ class TowerOfHanoiGame(
                 rejectFromPeg = null
                 return isSolved()
             }
+
             else -> {
                 // Illegal drop (larger on smaller): clear selection and signal the rejected
                 // target (and source) so the UI can flash/shake without leaving a held disk.

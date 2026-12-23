@@ -52,9 +52,13 @@ data class FigureRoles(
         // only in a nought the figure was told to keep, and calling either one the working turned
         // the first square's own number blue.
         value in given && value in working -> null
+
         value in answer -> FigureRole.ANSWER
+
         value in working -> FigureRole.WORKING
+
         value in given -> FigureRole.GIVEN
+
         else -> null
     }
 }

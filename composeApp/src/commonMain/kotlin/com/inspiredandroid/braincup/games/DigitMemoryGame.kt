@@ -86,12 +86,14 @@ class DigitMemoryGame :
                 val b = Random.nextInt(2, max)
                 "$a + $b" to (a + b)
             }
+
             Operator.MINUS -> {
                 val max = 9 + round * 2
                 val a = Random.nextInt(5, max + 5)
                 val b = Random.nextInt(2, a) // b < a -> non-negative result
                 "$a - $b" to (a - b)
             }
+
             Operator.MULTIPLY, Operator.DIVIDE -> {
                 val a = Random.nextInt(2, 6 + round / 2)
                 val b = Random.nextInt(2, 6)

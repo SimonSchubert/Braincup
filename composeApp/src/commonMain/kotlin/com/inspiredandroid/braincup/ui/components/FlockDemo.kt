@@ -122,7 +122,9 @@ fun FlockDemo(modifier: Modifier = Modifier) {
         ) {
             when (feedback) {
                 AnswerFeedbackState.CORRECT -> ChunkyCheck(SuccessGreen, Modifier.size(28.dp))
+
                 AnswerFeedbackState.WRONG -> ChunkyCross(ErrorRed, Modifier.size(28.dp))
+
                 else -> {
                     val direction = swipe
                     if (direction != null) {

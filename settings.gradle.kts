@@ -32,3 +32,4 @@ dependencyResolutionManagement {
 include(":androidApp")
 include(":composeApp")
 include(":screenshotTests")
+include(":baselineprofile")

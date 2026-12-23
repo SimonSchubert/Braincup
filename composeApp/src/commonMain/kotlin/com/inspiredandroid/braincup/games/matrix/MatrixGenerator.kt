@@ -102,17 +102,23 @@ class MatrixGenerator(private val random: Random) {
     private fun pickGoverned(tier: Int): List<Governed>? {
         val attributes = when (tier) {
             0 -> listOf(MatrixAttribute.TYPE, MatrixAttribute.COLOR).shuffled(random).take(1)
+
             1 -> ENTITY_ATTRIBUTES.shuffled(random).take(1)
+
             2 -> ENTITY_ATTRIBUTES.shuffled(random).take(2)
+
             3 -> {
                 val anchor = listOf(MatrixAttribute.SIZE, MatrixAttribute.ROTATION).random(random)
                 listOf(anchor) + ENTITY_ATTRIBUTES.filter { it != anchor }.shuffled(random).take(1)
             }
+
             4 -> listOf(MatrixAttribute.NUMBER) +
                 listOf(MatrixAttribute.TYPE, MatrixAttribute.COLOR, MatrixAttribute.ROTATION)
                     .shuffled(random).take(2)
+
             5 -> (ENTITY_ATTRIBUTES + MatrixAttribute.NUMBER + MatrixAttribute.POSITION)
                 .shuffled(random).take(3)
+
             else -> (ENTITY_ATTRIBUTES + MatrixAttribute.NUMBER + MatrixAttribute.POSITION)
                 .shuffled(random).take(4)
         }
@@ -131,8 +137,10 @@ class MatrixGenerator(private val random: Random) {
             // would only be guessable on them.
             MatrixAttribute.TYPE, MatrixAttribute.COLOR, MatrixAttribute.POSITION ->
                 listOf(MatrixRule.CONSTANT, MatrixRule.DISTRIBUTE_THREE)
+
             MatrixAttribute.ROTATION, MatrixAttribute.SIZE ->
                 listOf(MatrixRule.CONSTANT, MatrixRule.PROGRESSION, MatrixRule.DISTRIBUTE_THREE)
+
             MatrixAttribute.NUMBER ->
                 listOf(MatrixRule.PROGRESSION, MatrixRule.ARITHMETIC, MatrixRule.DISTRIBUTE_THREE)
         }
@@ -149,6 +157,7 @@ class MatrixGenerator(private val random: Random) {
                 val values = domain.shuffled(random).take(3)
                 if (values.size < 3) null else values.map { value -> List(3) { value } }
             }
+
             MatrixRule.DISTRIBUTE_THREE -> {
                 val values = domain.shuffled(random).take(3)
                 if (values.size < 3) {
@@ -157,7 +166,9 @@ class MatrixGenerator(private val random: Random) {
                     List(3) { row -> List(3) { column -> values[(row + column) % 3] } }
                 }
             }
+
             MatrixRule.PROGRESSION -> progressionGrid(governed.attribute, domain)
+
             MatrixRule.ARITHMETIC -> arithmeticGrid()
         }
     }
@@ -198,12 +209,17 @@ class MatrixGenerator(private val random: Random) {
 
     private fun domainOf(attribute: MatrixAttribute, plan: Plan): List<Int> = when (attribute) {
         MatrixAttribute.TYPE -> plan.shapes.indices.toList()
+
         MatrixAttribute.COLOR -> plan.colors.indices.toList()
+
         MatrixAttribute.ROTATION -> (0 until 4).toList()
+
         // A governed position forces the 2x2 sub-grid, halving every slot, so the steps a rule
         // picks from have to be spaced further apart to survive at that scale.
         MatrixAttribute.SIZE -> if (plan.positionGoverned) SPREAD_SIZE_STEPS else (0 until SIZE_STEPS).toList()
+
         MatrixAttribute.NUMBER -> (1..MAX_ENTITIES).toList()
+
         MatrixAttribute.POSITION -> masksWith(plan.fixedNumber)
     }
 

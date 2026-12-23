@@ -108,16 +108,20 @@ class SimonSaysGame(private val random: Random = Random.Default) :
             val type = when {
                 phase == Phase.SHOWING && currentShowIndex >= 0 && sequence[currentShowIndex] == color ->
                     SequenceCellType.ACTIVE
+
                 phase == Phase.GAME_OVER && wrongPad == color ->
                     SequenceCellType.WRONG
+
                 phase == Phase.GAME_OVER && sequence[currentTapIndex] == color ->
                     SequenceCellType.MISSED
+
                 // Repeat-safe: highlight only the single most recently correctly-tapped pad, not
                 // "any pad tapped so far" -- colors repeat within a round (e.g. GREEN, RED, GREEN),
                 // so a Set-membership check (Ghost Grid's approach) would wrongly keep GREEN "done"
                 // after step 1 even though it's needed again at step 3.
                 phase == Phase.ANSWERING && currentTapIndex > 0 && sequence[currentTapIndex - 1] == color ->
                     SequenceCellType.TAPPED
+
                 else -> SequenceCellType.INACTIVE
             }
             SimonSaysUiState.PadState(color, type)

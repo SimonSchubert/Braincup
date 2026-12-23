@@ -148,6 +148,8 @@ fun DrawScope.drawPrismCircle(
 
     val segments = (radius * 1.5f).toInt().coerceIn(8, 32)
     val step = (2f * PI.toFloat()) / segments
+    // Every facet quad goes into one path and one draw call. This runs per ball per frame in the
+    // moving games, where a draw call per facet added up to a few hundred a frame.
     val path = Path()
     var c1 = cos(0f)
     var s1 = sin(0f)
@@ -160,17 +162,16 @@ fun DrawScope.drawPrismCircle(
             val y1 = center.y + s1 * radius
             val x2 = center.x + c2 * radius
             val y2 = center.y + s2 * radius
-            path.reset()
             path.moveTo(x1, y1)
             path.lineTo(x2, y2)
             path.lineTo(x2 + depth, y2 + depth)
             path.lineTo(x1 + depth, y1 + depth)
             path.close()
-            drawPath(path, resolvedSide)
         }
         c1 = c2
         s1 = s2
     }
+    drawPath(path, resolvedSide)
 
     drawCircle(face, radius, center)
 }

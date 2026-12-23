@@ -1,0 +1,7 @@
+Clearer game screens with larger number pads and boards
+Every Nurikabe board now has exactly one solution
+Faster startup and smoother navigation
+Fix blank screen when returning to a game after Android closed the app
+Fix battery drain from music while the app is in the background
+Better contrast in the dark themes
+Updated dependencies

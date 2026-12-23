@@ -26,7 +26,7 @@ import com.inspiredandroid.braincup.ui.theme.PrismFacet
 import com.inspiredandroid.braincup.ui.theme.SuccessGreenSoft
 import kotlinx.collections.immutable.ImmutableList
 
-/**
+/*
  * Rendering for a 3x3 matrix item and its option set, shared by the Pattern Sequence mini-game and
  * the IQ test. Both draw the same artwork from the same [MatrixPanel]s, so the parts take plain
  * panel data rather than either mode's UI state.

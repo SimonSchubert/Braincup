@@ -2,6 +2,7 @@ package com.inspiredandroid.braincup
 
 import android.app.Activity
 import android.os.Build
+import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.runtime.Composable
@@ -29,7 +30,7 @@ fun AndroidApp(
     App(
         systemColorSchemeProvider = { dark ->
             when {
-                dynamicColor && dark -> dynamicDarkColorScheme(context)
+                dynamicColor && dark -> dynamicDarkColorScheme(context).withRaisedTiles()
                 dynamicColor -> dynamicLightColorScheme(context)
                 dark -> DarkColorScheme
                 else -> LightColorScheme
@@ -52,3 +53,13 @@ fun AndroidApp(
         externalRoutes = externalRoutes,
     )
 }
+
+/**
+ * Material's dark `surfaceContainer` is meant for flat sheets and sits just above the background.
+ * Here it is the face of the game tiles, whose sides are drawn darker still, so each container
+ * moves up one step - the same lift [DarkColorScheme] builds in.
+ */
+private fun ColorScheme.withRaisedTiles(): ColorScheme = copy(
+    surfaceContainer = surfaceContainerHigh,
+    surfaceContainerHigh = surfaceContainerHighest,
+)

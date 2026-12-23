@@ -173,17 +173,23 @@ private fun OperatorSlot(
 
     val backgroundColor = when {
         isWrongPending -> MaterialTheme.colorScheme.errorContainer
+
         isRevealedCorrect -> SuccessGreen.copy(alpha = 0.2f)
+
         selectedSlotIndex == index && !isFeedback ->
             MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.3f)
+
         else -> MaterialTheme.colorScheme.surfaceVariant
     }
 
     val borderStroke = when {
         isWrongPending -> BorderStroke(2.5.dp, MaterialTheme.colorScheme.error)
+
         isRevealedCorrect -> BorderStroke(2.5.dp, SuccessGreen)
+
         selectedSlotIndex == index && !isFeedback ->
             BorderStroke(2.5.dp, MaterialTheme.colorScheme.primary)
+
         else -> BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
     }
 

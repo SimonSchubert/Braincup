@@ -30,6 +30,13 @@ import kotlin.math.roundToInt
 internal val LocalIsCompactHeight = staticCompositionLocalOf { false }
 
 /**
+ * True for a game on a screen tall enough that boards and keys sized for a small phone would leave
+ * most of it empty. Only [GameScaffold] provides it, so the tutorials and Learn, which share the
+ * same keys and cells but scroll them under other content, keep their usual size.
+ */
+internal val LocalIsRoomyHeight = staticCompositionLocalOf { false }
+
+/**
  * Default maximum edge for a square board cell. Boards cap their width at this times the grid
  * size, so a cell never grows past it while still shrinking to fit narrow screens.
  */
@@ -37,7 +44,11 @@ internal val LocalIsCompactHeight = staticCompositionLocalOf { false }
 internal val gridCellMaxSize: Dp
     @Composable
     @ReadOnlyComposable
-    get() = if (LocalIsCompactHeight.current) 56.dp else 72.dp
+    get() = when {
+        LocalIsCompactHeight.current -> 56.dp
+        LocalIsRoomyHeight.current -> 88.dp
+        else -> 72.dp
+    }
 
 /**
  * Height of the scaffold body (viewport minus the top bar), provided on the compact paths only.
@@ -47,6 +58,9 @@ internal val gridCellMaxSize: Dp
 internal val LocalScaffoldBodyHeight = staticCompositionLocalOf<Dp?> { null }
 
 private val CompactHeightThreshold = 480.dp
+
+/** Window height, at the default font scale, from which [LocalIsRoomyHeight] applies. */
+private val RoomyHeightThreshold = 780.dp
 
 /**
  * Share of the bar an action may take before it starts eating the title. [TopAppBar] measures its
@@ -63,6 +77,9 @@ private val MinSharedBarTitleSize = 12.sp
  * True once the user's text is large enough that two labels stop fitting beside each other. The
  * layouts that read this stack instead of splitting a row they can no longer share.
  */
+// Lint resolves the public Density API to its restricted FontScalingLinear implementation on
+// desktop and reports RestrictedApi; the call itself is public API.
+@Suppress("RestrictedApi")
 @Composable
 @ReadOnlyComposable
 internal fun isLargeFontScale(): Boolean = LocalDensity.current.fontScale >= 1.3f
@@ -221,6 +238,7 @@ fun AppScaffold(
 @Composable
 fun GameScaffold(
     modifier: Modifier = Modifier,
+    title: String? = null,
     onBack: (() -> Unit)? = null,
     progressBar: (@Composable () -> Unit)? = null,
     fillContent: Boolean = false,
@@ -234,7 +252,14 @@ fun GameScaffold(
 
     BoxWithConstraints(modifier.fillMaxSize()) {
         val compact = maxHeight < CompactHeightThreshold
-        CompositionLocalProvider(LocalIsCompactHeight provides compact) {
+
+        // Large text takes the spare height for itself, so the bar rises with the font scale.
+        @Suppress("RestrictedApi")
+        val roomy = maxHeight >= RoomyHeightThreshold * LocalDensity.current.fontScale.coerceAtLeast(1f)
+        CompositionLocalProvider(
+            LocalIsCompactHeight provides compact,
+            LocalIsRoomyHeight provides roomy,
+        ) {
             Scaffold(
                 topBar = {
                     TopAppBar(
@@ -247,6 +272,16 @@ fun GameScaffold(
                                 ) {
                                     bar()
                                 }
+                            } else if (title != null) {
+                                Text(
+                                    title,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    autoSize = TextAutoSize.StepBased(
+                                        minFontSize = MinSharedBarTitleSize,
+                                        maxFontSize = MaterialTheme.typography.titleLarge.fontSize,
+                                    ),
+                                )
                             }
                         },
                         navigationIcon = {
@@ -262,6 +297,7 @@ fun GameScaffold(
                         colors = TopAppBarDefaults.topAppBarColors(
                             containerColor = Color.Transparent,
                             scrolledContainerColor = Color.Transparent,
+                            titleContentColor = MaterialTheme.colorScheme.primary,
                             navigationIconContentColor = MaterialTheme.colorScheme.primary,
                         ),
                     )

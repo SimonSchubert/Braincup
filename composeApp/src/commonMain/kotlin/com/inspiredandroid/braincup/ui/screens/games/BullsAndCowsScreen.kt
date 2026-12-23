@@ -18,6 +18,7 @@ import androidx.compose.ui.unit.dp
 import braincup.composeapp.generated.resources.*
 import com.inspiredandroid.braincup.app.*
 import com.inspiredandroid.braincup.ui.components.*
+import com.inspiredandroid.braincup.ui.components.LocalIsRoomyHeight
 import com.inspiredandroid.braincup.ui.theme.PrismSlot
 import com.inspiredandroid.braincup.ui.theme.SuccessGreen
 import com.inspiredandroid.braincup.ui.theme.WordleAbsent
@@ -194,7 +195,9 @@ internal fun ColumnScope.BullsAndCowsContent(
             )
             GiveUpButton(
                 onGiveUp = onGiveUp,
-                modifier = Modifier.align(Alignment.CenterHorizontally),
+                modifier = Modifier
+                    .align(Alignment.CenterHorizontally)
+                    .padding(bottom = 12.dp),
             )
         }
     }
@@ -323,8 +326,20 @@ private fun BullsAndCowsKeyboard(
     }
 
     val gap = if (compact) 4.dp else 8.dp
-    val keyHeight = if (compact) 34.dp else 46.dp
-    val enterHeight = if (compact) 36.dp else 48.dp
+    val keyHeight = if (compact) {
+        34.dp
+    } else if (LocalIsRoomyHeight.current) {
+        56.dp
+    } else {
+        46.dp
+    }
+    val enterHeight = if (compact) {
+        36.dp
+    } else if (LocalIsRoomyHeight.current) {
+        56.dp
+    } else {
+        48.dp
+    }
 
     Column(
         modifier = modifier

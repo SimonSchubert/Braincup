@@ -96,7 +96,7 @@ fun PlayerLevelCard(
         Spacer(Modifier.height(10.dp))
 
         XpProgressBar(
-            progress = animatedProgress.value,
+            progress = { animatedProgress.value },
             modifier = Modifier
                 .fillMaxWidth()
                 .height(10.dp),
@@ -114,11 +114,11 @@ fun PlayerLevelCard(
 
 @Composable
 fun XpProgressBar(
-    progress: Float,
+    progress: () -> Float,
     modifier: Modifier = Modifier,
 ) {
     PrismProgressBar(
-        progress = { progress },
+        progress = progress,
         trackColor = OnPrimaryContainerSubtle,
         fillColor = Primary,
         modifier = modifier,

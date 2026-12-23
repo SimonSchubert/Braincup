@@ -9,6 +9,8 @@ android {
         libs.versions.android.compileSdk
             .get()
             .toInt()
+    // Compose 1.13 AARs require compile SDK 37.1. 37.2 is the current stable platform.
+    compileSdkMinor = 2
 
     defaultConfig {
         applicationId = "com.inspiredandroid.braincup"
@@ -88,6 +90,14 @@ android {
                     signingConfigs.getByName("debug")
                 }
         }
+        // Release code and resources, debug-signed and unobfuscated, for :baselineprofile to start
+        // and measure. The profile it records uses source names; R8 renames them for release.
+        create("benchmark") {
+            initWith(getByName("release"))
+            signingConfig = signingConfigs.getByName("debug")
+            matchingFallbacks += "release"
+            proguardFiles("benchmark-rules.pro")
+        }
     }
     lint {
         abortOnError = true
@@ -106,6 +116,8 @@ dependencies {
     implementation(libs.androidx.core.splashscreen)
     implementation(libs.compose.runtime)
     implementation(libs.kotlinx.coroutines.core)
+    // Installs src/main/baseline-prof.txt on installs that do not come from Play (F-Droid, GitHub).
+    implementation(libs.androidx.profileinstaller)
     "playStoreImplementation"(libs.play.review)
     "playStoreImplementation"(libs.play.games)
     lintChecks(libs.compose.lint.checks)

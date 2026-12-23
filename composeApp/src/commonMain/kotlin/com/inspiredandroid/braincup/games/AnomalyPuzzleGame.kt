@@ -126,22 +126,28 @@ class AnomalyPuzzleGame : Game() {
                 randomColorAndShapeRound(initialFigure, maxFigures)
                 initialFigure
             }
+
             Puzzle.SAME_COLOR -> {
                 sameColorRound(initialFigure, maxFigures, basicShapes)
                 initialFigure
             }
+
             Puzzle.SAME_SHAPE -> {
                 sameShapeRound(initialFigure, maxFigures, basicColors)
                 initialFigure
             }
+
             Puzzle.SAME_SHAPE_MAX_COLOR -> sameShapeMaxColorRound(initialFigure, maxFigures)
+
             Puzzle.TRIANGLE_ROTATION ->
                 sameShapeRotationRound(
                     Shape.TRIANGLE,
                     initialFigure,
                     maxFigures,
                 )
+
             Puzzle.RECTANGLE_VARIATION -> rectangleVariationRound(initialFigure, maxFigures)
+
             Puzzle.L_ROTATION ->
                 sameShapeRotationRound(
                     Shape.L,

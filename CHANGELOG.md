@@ -1,3 +1,35 @@
+## v3.9.1 - 2026-12-23
+
+### Fixes
+- Fix a blank screen when reopening the app after Android closed it in the background during a
+  game, the daily challenge or the IQ test.
+- Every Nurikabe board now has exactly one solution.
+- Android: stop the music thread from using a full CPU core while the app is in the background.
+- Mini Sudoku fits narrow screens, and prompts no longer clip at large font sizes.
+
+### Improvements
+- Polish the game screens: the game's name is in the top bar, number pads and boards are larger on
+  tall phones, and the main action stands out.
+- Flags sit on a framed card, and Ghost Grid and Simon Says say when to watch and when to repeat.
+- Better contrast for tiles and Reversi discs in the dark themes.
+- Faster startup and smoother navigation, including a Baseline Profile on Android.
+- Sudoku opens without a delay, and Simon Says tones play without a stutter on Android.
+- Upgrade dependencies.
+
+## v3.9.0 - 2026-11-15
+
+### Features
+- New game: Checkmate, 60 mate-in-two and mate-in-three puzzles from the Lichess puzzle database,
+  with a solve streak and a Mate Master achievement.
+- The untimed games and the IQ test now play the calm game music instead of the menu track.
+- Link the Impressum and privacy policy from settings.
+
+### Fixes
+- Fix a chess crash when New game is pressed while the AI is thinking.
+
+### Improvements
+- Upgrade dependencies.
+
 ## v3.8.1 - 2026-10-08
 
 ### Features

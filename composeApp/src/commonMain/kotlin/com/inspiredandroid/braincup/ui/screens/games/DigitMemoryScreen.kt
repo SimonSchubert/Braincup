@@ -47,7 +47,9 @@ internal fun ColumnScope.DigitMemoryContent(
                 )
             }
         }
+
         DigitMemoryGame.Phase.SOLVING -> DigitMemorySolvingContent(uiState, onAnswer)
+
         DigitMemoryGame.Phase.RECALL -> {
             val result = uiState.recallResult
             val revealColor = when (result) {

@@ -39,22 +39,18 @@ import com.inspiredandroid.braincup.chess.PieceColor
 import com.inspiredandroid.braincup.chess.PieceType
 import com.inspiredandroid.braincup.chess.Square
 import com.inspiredandroid.braincup.normalchess.GameResult
-import com.inspiredandroid.braincup.normalchess.NORMAL_CHESS_SIZE
 import com.inspiredandroid.braincup.normalchess.NormalChessAi
 import com.inspiredandroid.braincup.normalchess.NormalChessBoard
 import com.inspiredandroid.braincup.normalchess.NormalChessDifficulty
 import com.inspiredandroid.braincup.normalchess.NormalChessMode
 import com.inspiredandroid.braincup.normalchess.aiMoveIfStillValid
 import com.inspiredandroid.braincup.ui.components.AppScaffold
-import com.inspiredandroid.braincup.ui.components.ChessBoardFrame
 import com.inspiredandroid.braincup.ui.components.ChessPieceIcon
-import com.inspiredandroid.braincup.ui.components.ChessSquare
-import com.inspiredandroid.braincup.ui.components.ChessSquareTarget
 import com.inspiredandroid.braincup.ui.components.ChessWarning
 import com.inspiredandroid.braincup.ui.components.DefaultButton
-import com.inspiredandroid.braincup.ui.components.LocalScaffoldBodyHeight
-import com.inspiredandroid.braincup.ui.components.PrismCard
+import com.inspiredandroid.braincup.ui.components.NormalChessBoardView
 import com.inspiredandroid.braincup.ui.components.PrismTile
+import com.inspiredandroid.braincup.ui.components.SecondaryButton
 import com.inspiredandroid.braincup.ui.components.XpGainedChip
 import com.inspiredandroid.braincup.ui.components.chessPieceResource
 import com.inspiredandroid.braincup.ui.components.hoverHand
@@ -145,7 +141,10 @@ fun NormalChessPlayScreen(
         }
     }
 
-    val result = board.result()
+    // The board is immutable and replaced on every move, so it keys everything derived from it.
+    // Each of these runs a legal-move search, and the screen recomposes on selection, AI and dialog
+    // changes that leave the board alone.
+    val result = remember(board) { board.result() }
 
     // Award XP once per VS_CPU checkmate win. Resigning doesn't count — board.result()
     // stays ONGOING when humanResigned flips, so the gate is implicit.
@@ -163,27 +162,32 @@ fun NormalChessPlayScreen(
             mode == NormalChessMode.VS_HUMAN ||
                 (mode == NormalChessMode.VS_CPU && board.sideToMove == PieceColor.WHITE)
             )
-    val legalMoves = if (humanCanInteract) board.legalMoves() else emptyList()
-    val legalByFrom: Map<Square, List<Move>> = legalMoves.groupBy { it.from }
-    val highlightedTargets: ImmutableSet<Square> =
+    val legalByFrom: Map<Square, List<Move>> = remember(board, humanCanInteract) {
+        if (humanCanInteract) board.legalMoves().groupBy { it.from } else emptyMap()
+    }
+    val highlightedTargets: ImmutableSet<Square> = remember(legalByFrom, selected) {
         selected?.let { legalByFrom[it]?.map { m -> m.to }?.toImmutableSet() } ?: persistentSetOf()
+    }
     // Moves from the selected piece that would draw the game (stalemate the opponent or trigger an
     // automatic draw). We warn the player so they don't accidentally stalemate a winning position.
-    val stalematingTargets: ImmutableSet<Square> = selected?.let { sel ->
-        legalByFrom[sel].orEmpty()
-            .filter { move ->
-                when (board.apply(move).result()) {
-                    GameResult.DRAW_STALEMATE,
-                    GameResult.DRAW_FIFTY_MOVE,
-                    GameResult.DRAW_INSUFFICIENT_MATERIAL,
-                    GameResult.DRAW_REPETITION,
-                    -> true
-                    else -> false
+    val stalematingTargets: ImmutableSet<Square> = remember(board, legalByFrom, selected) {
+        selected?.let { sel ->
+            legalByFrom[sel].orEmpty()
+                .filter { move ->
+                    when (board.apply(move).result()) {
+                        GameResult.DRAW_STALEMATE,
+                        GameResult.DRAW_FIFTY_MOVE,
+                        GameResult.DRAW_INSUFFICIENT_MATERIAL,
+                        GameResult.DRAW_REPETITION,
+                        -> true
+
+                        else -> false
+                    }
                 }
-            }
-            .map { it.to }
-            .toImmutableSet()
-    } ?: persistentSetOf()
+                .map { it.to }
+                .toImmutableSet()
+        } ?: persistentSetOf()
+    }
     val selectedHasDrawMove = stalematingTargets.isNotEmpty()
 
     fun onSquareTapped(square: Square) {
@@ -239,7 +243,7 @@ fun NormalChessPlayScreen(
 
         Spacer(Modifier.height(12.dp))
 
-        BoardView(
+        NormalChessBoardView(
             board = board,
             selected = selected,
             highlightedTargets = highlightedTargets,
@@ -265,7 +269,7 @@ fun NormalChessPlayScreen(
                 modifier = Modifier.align(Alignment.CenterHorizontally),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                DefaultButton(
+                SecondaryButton(
                     onClick = { humanResigned = true },
                     value = stringResource(
                         if (mode == NormalChessMode.VS_CPU) {
@@ -329,6 +333,7 @@ private fun TurnHeader(
             text = stringResource(Res.string.normal_chess_checkmate_black)
             color = MaterialTheme.colorScheme.error
         }
+
         humanResigned -> {
             text = stringResource(
                 if (board.sideToMove == PieceColor.WHITE) {
@@ -339,42 +344,52 @@ private fun TurnHeader(
             )
             color = MaterialTheme.colorScheme.error
         }
+
         result == GameResult.WHITE_WINS -> {
             text = stringResource(Res.string.normal_chess_checkmate_white)
             color = SuccessGreen
         }
+
         result == GameResult.BLACK_WINS -> {
             text = stringResource(Res.string.normal_chess_checkmate_black)
             color = SuccessGreen
         }
+
         result == GameResult.DRAW_STALEMATE -> {
             text = stringResource(Res.string.normal_chess_stalemate)
             color = MaterialTheme.colorScheme.onSurface
         }
+
         result == GameResult.DRAW_FIFTY_MOVE -> {
             text = stringResource(Res.string.normal_chess_draw_50)
             color = MaterialTheme.colorScheme.onSurface
         }
+
         result == GameResult.DRAW_INSUFFICIENT_MATERIAL -> {
             text = stringResource(Res.string.normal_chess_draw_material)
             color = MaterialTheme.colorScheme.onSurface
         }
+
         result == GameResult.DRAW_REPETITION -> {
             text = stringResource(Res.string.normal_chess_draw_repetition)
             color = MaterialTheme.colorScheme.onSurface
         }
+
         aiThinking -> {
             text = stringResource(Res.string.normal_chess_thinking)
             color = MaterialTheme.colorScheme.onSurfaceVariant
         }
+
         selectedHasDrawMove -> {
             text = stringResource(Res.string.normal_chess_draw_warning)
             color = ChessWarning
         }
+
         board.sideToMove == PieceColor.WHITE -> {
             text = stringResource(Res.string.normal_chess_turn_white)
             color = MaterialTheme.colorScheme.onSurface
         }
+
         else -> {
             text = stringResource(Res.string.normal_chess_turn_black)
             color = MaterialTheme.colorScheme.onSurface
@@ -391,93 +406,6 @@ private fun TurnHeader(
             color = color,
             textAlign = TextAlign.Center,
         )
-    }
-}
-
-@Composable
-private fun BoardView(
-    board: NormalChessBoard,
-    selected: Square?,
-    highlightedTargets: ImmutableSet<Square>,
-    stalematingTargets: ImmutableSet<Square>,
-    lastMoveFrom: Square?,
-    lastMoveTo: Square?,
-    interactive: Boolean,
-    onSquareTapped: (Square) -> Unit,
-) {
-    val whiteInCheck = board.isInCheck(PieceColor.WHITE)
-    val blackInCheck = board.isInCheck(PieceColor.BLACK)
-    // Scrollable scaffolds measure children with unbounded height; the real viewport height
-    // comes from LocalScaffoldBodyHeight (provideCompactHeight on AppScaffold).
-    val scaffoldBodyHeight = LocalScaffoldBodyHeight.current
-    BoxWithConstraints(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 16.dp),
-    ) {
-        // Header + spacers + action buttons take roughly this much vertical chrome.
-        val verticalChrome = 140.dp
-        val heightBudget = ((scaffoldBodyHeight ?: maxHeight) - verticalChrome)
-            .coerceAtLeast(160.dp)
-        // Grow with the smaller of width / remaining height; cap huge desktops.
-        val boardSide = minOf(maxWidth, heightBudget, 480.dp)
-        val cellSize = boardSide / NORMAL_CHESS_SIZE
-        val pieceSize = cellSize * 0.9f
-
-        PrismCard(
-            face = ChessBoardFrame,
-            facet = com.inspiredandroid.braincup.ui.theme.PrismFacet.Board,
-            modifier = Modifier.align(Alignment.Center),
-        ) {
-            Column {
-                for (row in NORMAL_CHESS_SIZE - 1 downTo 0) {
-                    Row {
-                        for (col in 0 until NORMAL_CHESS_SIZE) {
-                            val square = Square(col, row)
-                            val piece = board.pieceAt(square)
-                            // a1 (file 0, row 0) is dark in standard chess; queen on d1 is light.
-                            val isLight = (row + col) % 2 == 1
-                            val isTarget = square in highlightedTargets
-                            val isStalemateTarget = square in stalematingTargets
-                            val showCheckRing = piece?.type == PieceType.KING &&
-                                (
-                                    (piece.color == PieceColor.WHITE && whiteInCheck) ||
-                                        (piece.color == PieceColor.BLACK && blackInCheck)
-                                    )
-                            val target = when {
-                                isStalemateTarget -> ChessSquareTarget.Stalemate
-                                isTarget && piece != null -> ChessSquareTarget.Capture
-                                isTarget -> ChessSquareTarget.LegalEmpty
-                                else -> ChessSquareTarget.None
-                            }
-                            ChessSquare(
-                                size = cellSize,
-                                isLight = isLight,
-                                isSelected = selected == square,
-                                isLastMove = square == lastMoveFrom || square == lastMoveTo,
-                                showCheckRing = showCheckRing,
-                                target = target,
-                                enabled = interactive,
-                                onClick = { onSquareTapped(square) },
-                            ) {
-                                piece?.let {
-                                    Box(
-                                        modifier = Modifier.size(pieceSize),
-                                        contentAlignment = Alignment.Center,
-                                    ) {
-                                        ChessPieceIcon(
-                                            resource = chessPieceResource(it.type),
-                                            isWhite = it.color == PieceColor.WHITE,
-                                            figureSize = pieceSize,
-                                        )
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
     }
 }
 

@@ -44,6 +44,7 @@ import com.inspiredandroid.braincup.ui.components.CheckersBoardGrid
 import com.inspiredandroid.braincup.ui.components.CheckersTap
 import com.inspiredandroid.braincup.ui.components.DefaultButton
 import com.inspiredandroid.braincup.ui.components.LocalScaffoldBodyHeight
+import com.inspiredandroid.braincup.ui.components.SecondaryButton
 import com.inspiredandroid.braincup.ui.components.XpGainedChip
 import com.inspiredandroid.braincup.ui.components.resolveCheckersTap
 import com.inspiredandroid.braincup.ui.screens.games.DevicePreviews
@@ -118,7 +119,9 @@ fun CheckersPlayScreen(
         }
     }
 
-    val result = board.result()
+    // The board is immutable and replaced on every move, so it keys what is derived from it: both
+    // run a legal-move search, and a remembered list lets the board skip when nothing changed.
+    val result = remember(board) { board.result() }
 
     // Only a win over the CPU earns XP. Resigning leaves the result ONGOING, so it never counts.
     LaunchedEffect(result, mode) {
@@ -131,7 +134,7 @@ fun CheckersPlayScreen(
         resignedBy == null &&
         result == CheckersResult.ONGOING &&
         (mode == CheckersMode.VS_HUMAN || board.sideToMove == HUMAN)
-    val legalMoves = if (humanCanInteract) board.legalMoves() else emptyList()
+    val legalMoves = remember(board, humanCanInteract) { if (humanCanInteract) board.legalMoves() else emptyList() }
     val mustCapture = legalMoves.firstOrNull()?.isCapture == true
 
     fun onSquareTapped(index: Int) {
@@ -191,7 +194,7 @@ fun CheckersPlayScreen(
                 modifier = Modifier.align(Alignment.CenterHorizontally),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                DefaultButton(
+                SecondaryButton(
                     // Vs the CPU the human concedes whoever's turn it is, including mid-search.
                     // Pass-and-play has no such asymmetry, so the side to move is the one giving up.
                     onClick = {
@@ -240,26 +243,32 @@ private fun StatusHeader(
             }
             color = if (vsCpu) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface
         }
+
         result == CheckersResult.BLACK_WINS -> {
             text = stringResource(if (vsCpu) Res.string.checkers_won else Res.string.checkers_black_wins)
             color = if (vsCpu) SuccessGreen else MaterialTheme.colorScheme.onSurface
         }
+
         result == CheckersResult.WHITE_WINS -> {
             text = stringResource(if (vsCpu) Res.string.checkers_lost else Res.string.checkers_white_wins)
             color = if (vsCpu) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface
         }
+
         result == CheckersResult.DRAW -> {
             text = stringResource(Res.string.checkers_draw)
             color = MaterialTheme.colorScheme.onSurface
         }
+
         aiThinking || (vsCpu && board.sideToMove == CPU) -> {
             text = stringResource(Res.string.checkers_thinking)
             color = MaterialTheme.colorScheme.onSurfaceVariant
         }
+
         midJump -> {
             text = stringResource(Res.string.checkers_keep_jumping)
             color = CheckersMustCaptureRing
         }
+
         // A piece that will not move is baffling unless the forced capture is spelled out.
         mustCapture -> {
             text = when {
@@ -269,6 +278,7 @@ private fun StatusHeader(
             }
             color = CheckersMustCaptureRing
         }
+
         else -> {
             text = when {
                 vsCpu -> stringResource(Res.string.checkers_turn_you)

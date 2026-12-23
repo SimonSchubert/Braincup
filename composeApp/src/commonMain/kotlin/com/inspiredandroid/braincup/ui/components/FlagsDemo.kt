@@ -1,6 +1,5 @@
 package com.inspiredandroid.braincup.ui.components
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -29,11 +28,9 @@ import braincup.composeapp.generated.resources.Res
 import braincup.composeapp.generated.resources.flags_demo_title
 import braincup.composeapp.generated.resources.game_flags_desc
 import com.inspiredandroid.braincup.ui.screens.countryNameRes
-import com.inspiredandroid.braincup.ui.screens.flagResource
 import com.inspiredandroid.braincup.ui.theme.Primary
 import com.inspiredandroid.braincup.ui.theme.SuccessGreen
 import kotlinx.coroutines.delay
-import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
 private data class DemoFlagRound(
@@ -81,11 +78,7 @@ fun FlagsDemo(modifier: Modifier = Modifier) {
         modifier = modifier,
         description = Res.string.game_flags_desc,
     ) {
-        Image(
-            painter = painterResource(flagResource(round.correct)),
-            contentDescription = null,
-            modifier = Modifier.size(flagSize),
-        )
+        FlagCard(round.correct, width = flagSize)
         Spacer(Modifier.height(16.dp))
 
         Column(

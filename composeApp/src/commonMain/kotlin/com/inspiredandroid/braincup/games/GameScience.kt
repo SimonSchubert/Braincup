@@ -72,60 +72,72 @@ val GameType.science: GameScience?
             summaryRes = Res.string.science_flash_crowd_summary,
             citation = "Halberda, Mazzocco & Feigenson, 2008",
         )
+
         GameType.COLOR_CONFUSION -> GameScience(
             paradigmRes = Res.string.science_color_confusion_paradigm,
             summaryRes = Res.string.science_color_confusion_summary,
             citation = "Stroop, 1935; MacLeod, 1991",
         )
+
         GameType.FLOCK -> GameScience(
             paradigmRes = Res.string.science_flock_paradigm,
             summaryRes = Res.string.science_flock_summary,
             citation = "Eriksen & Eriksen, 1974",
         )
+
         GameType.GHOST_GRID -> GameScience(
             paradigmRes = Res.string.science_ghost_grid_paradigm,
             summaryRes = Res.string.science_ghost_grid_summary,
             citation = "Corsi, 1972",
         )
+
         GameType.ORBIT_TRACKER -> GameScience(
             paradigmRes = Res.string.science_orbit_tracker_paradigm,
             summaryRes = Res.string.science_orbit_tracker_summary,
             citation = "Pylyshyn & Storm, 1988",
         )
+
         GameType.N_BACK -> GameScience(
             paradigmRes = Res.string.science_n_back_paradigm,
             summaryRes = Res.string.science_n_back_summary,
             citation = "Kirchner, 1958; Jaeggi et al., 2008",
         )
+
         GameType.MENTAL_ROTATIONS -> GameScience(
             paradigmRes = Res.string.science_mental_rotations_paradigm,
             summaryRes = Res.string.science_mental_rotations_summary,
             citation = "Shepard & Metzler, 1971",
         )
+
         GameType.DIGIT_MEMORY -> GameScience(
             paradigmRes = Res.string.science_digit_memory_paradigm,
             summaryRes = Res.string.science_digit_memory_summary,
             citation = "Brown, 1958; Peterson & Peterson, 1959",
         )
+
         GameType.PATTERN_SEQUENCE -> GameScience(
             paradigmRes = Res.string.science_pattern_sequence_paradigm,
             summaryRes = Res.string.science_pattern_sequence_summary,
             citation = "Raven, 1938",
         )
+
         GameType.MENTAL_FLEX -> GameScience(
             paradigmRes = Res.string.science_mental_flex_paradigm,
             summaryRes = Res.string.science_mental_flex_summary,
             citation = "Rogers & Monsell, 1995",
         )
+
         GameType.RULE_SHIFT -> GameScience(
             paradigmRes = Res.string.science_rule_shift_paradigm,
             summaryRes = Res.string.science_rule_shift_summary,
             citation = "Grant & Berg, 1948",
         )
+
         GameType.TOWER_OF_HANOI -> GameScience(
             paradigmRes = Res.string.science_tower_of_hanoi_paradigm,
             summaryRes = Res.string.science_tower_of_hanoi_summary,
             citation = "Simon, 1975",
         )
+
         else -> null
     }

@@ -6,10 +6,13 @@ import android.media.AudioFormat
 import android.media.AudioTrack
 import android.media.MediaDataSource
 import android.media.MediaPlayer
+import android.os.Handler
+import android.os.HandlerThread
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
+import java.util.IdentityHashMap
 
 @Composable
 actual fun rememberAudioPlayer(): AudioPlayer {
@@ -24,16 +27,19 @@ actual fun rememberAudioPlayer(): AudioPlayer {
 class AndroidAudioPlayer(private val context: Context) : AudioPlayer {
     private var mediaPlayer: MediaPlayer? = null
     private var pcmLoop: PcmLoop? = null
+    private var oneShots: PcmOneShots? = null
 
     override fun play(data: ByteArray, loop: Boolean) {
         stop()
+        val wav = parsePcm16Wav(data)
         // MediaPlayer.isLooping leaves an audible gap at the wrap, which knocks the music off beat.
-        if (loop) {
-            val wav = parsePcm16Wav(data)
-            if (wav != null) {
-                pcmLoop = PcmLoop(wav)
-                return
-            }
+        if (loop && wav != null) {
+            pcmLoop = PcmLoop(wav)
+            return
+        }
+        if (!loop && wav != null) {
+            (oneShots ?: PcmOneShots().also { oneShots = it }).play(data, wav)
+            return
         }
         try {
             val source = ByteArrayMediaDataSource(data)
@@ -62,6 +68,7 @@ class AndroidAudioPlayer(private val context: Context) : AudioPlayer {
     override fun stop() {
         pcmLoop?.stop()
         pcmLoop = null
+        oneShots?.stop()
         try {
             mediaPlayer?.stop()
         } catch (_: Exception) {
@@ -86,7 +93,88 @@ class AndroidAudioPlayer(private val context: Context) : AudioPlayer {
         }
     }
 
-    override fun release() = stop()
+    override fun release() {
+        stop()
+        oneShots?.release()
+        oneShots = null
+    }
+}
+
+/**
+ * Short PCM sounds, each kept in a static AudioTrack that is rewound to play it again. A one-shot
+ * used to build and synchronously prepare a MediaPlayer on the UI thread, tens of milliseconds per
+ * Simon pad tone, right as the pad lit up. Tracks are built and driven on a thread of their own,
+ * one per distinct sound, the first time it plays.
+ */
+private class PcmOneShots {
+    private val thread = HandlerThread("braincup-sfx").apply { start() }
+    private val handler = Handler(thread.looper)
+
+    // Keyed by array identity: callers hand in the same loaded bytes for the same sound.
+    private val tracks = IdentityHashMap<ByteArray, AudioTrack>()
+    private var playing: AudioTrack? = null
+
+    fun play(key: ByteArray, wav: Pcm16Wav) {
+        handler.post {
+            val track = tracks[key] ?: buildStaticTrack(wav)?.also { tracks[key] = it } ?: return@post
+            try {
+                track.stop()
+                track.reloadStaticData()
+                track.play()
+                playing = track
+            } catch (_: Exception) {
+            }
+        }
+    }
+
+    fun stop() {
+        handler.post {
+            try {
+                playing?.stop()
+            } catch (_: Exception) {
+            }
+            playing = null
+        }
+    }
+
+    fun release() {
+        handler.post {
+            tracks.values.forEach { it.release() }
+            tracks.clear()
+            playing = null
+        }
+        thread.quitSafely()
+    }
+
+    private fun buildStaticTrack(wav: Pcm16Wav): AudioTrack? = try {
+        val channelMask =
+            if (wav.channelCount == 2) AudioFormat.CHANNEL_OUT_STEREO else AudioFormat.CHANNEL_OUT_MONO
+        AudioTrack.Builder()
+            .setAudioAttributes(
+                AudioAttributes.Builder()
+                    .setUsage(AudioAttributes.USAGE_GAME)
+                    .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                    .build(),
+            )
+            .setAudioFormat(
+                AudioFormat.Builder()
+                    .setSampleRate(wav.sampleRate)
+                    .setChannelMask(channelMask)
+                    .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
+                    .build(),
+            )
+            .setTransferMode(AudioTrack.MODE_STATIC)
+            .setBufferSizeInBytes(wav.dataLength)
+            .build()
+            .also { track ->
+                if (track.write(wav.bytes, wav.dataOffset, wav.dataLength) < 0) {
+                    track.release()
+                    return null
+                }
+            }
+    } catch (_: Exception) {
+        null
+    }
 }
 
 private class ByteArrayMediaDataSource(private val data: ByteArray) : MediaDataSource() {
@@ -152,8 +240,14 @@ private fun parsePcm16Wav(bytes: ByteArray): Pcm16Wav? {
  * Streams the samples on its own thread and wraps by writing the start right after the end, so
  * the loop is sample-accurate. stop() and pause() interrupt a blocked write, which lets the thread
  * notice it was stopped and release the track itself.
+ *
+ * While paused the thread waits for resume() or stop(). A blocking write to a paused track returns
+ * at once without writing, so looping on it kept a CPU core busy for as long as the app was in the
+ * background.
  */
 private class PcmLoop(private val wav: Pcm16Wav) {
+    private val lock = Object()
+
     @Volatile
     private var stopped = false
 
@@ -200,6 +294,12 @@ private class PcmLoop(private val wav: Pcm16Wav) {
             val end = wav.dataOffset + wav.dataLength
             var position = wav.dataOffset
             while (!stopped) {
+                if (paused) {
+                    synchronized(lock) {
+                        while (paused && !stopped) lock.wait()
+                    }
+                    continue
+                }
                 val written =
                     audioTrack.write(wav.bytes, position, end - position, AudioTrack.WRITE_BLOCKING)
                 if (written < 0) break
@@ -224,6 +324,7 @@ private class PcmLoop(private val wav: Pcm16Wav) {
             track?.flush()
         } catch (_: Exception) {
         }
+        synchronized(lock) { lock.notifyAll() }
     }
 
     fun pause() {
@@ -240,5 +341,6 @@ private class PcmLoop(private val wav: Pcm16Wav) {
             track?.play()
         } catch (_: Exception) {
         }
+        synchronized(lock) { lock.notifyAll() }
     }
 }

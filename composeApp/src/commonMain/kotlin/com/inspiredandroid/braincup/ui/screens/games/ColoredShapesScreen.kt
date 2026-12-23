@@ -16,6 +16,8 @@ import com.inspiredandroid.braincup.games.tools.GameColor
 import com.inspiredandroid.braincup.games.tools.Shape
 import com.inspiredandroid.braincup.games.tools.composeColor
 import com.inspiredandroid.braincup.ui.components.*
+import com.inspiredandroid.braincup.ui.components.LocalIsRoomyHeight
+import com.inspiredandroid.braincup.ui.components.answerKeySize
 import com.inspiredandroid.braincup.ui.localizedName
 import com.inspiredandroid.braincup.ui.theme.SuccessGreen
 import com.inspiredandroid.braincup.ui.theme.numberFontFamily
@@ -27,6 +29,7 @@ internal fun ColumnScope.ColoredShapesContent(
     onAnswer: (String) -> Unit,
 ) {
     val compact = LocalIsCompactHeight.current
+    val keySize = answerKeySize
 
     val shape: @Composable (Modifier) -> Unit = { mod ->
         ShapeCanvas(
@@ -54,9 +57,10 @@ internal fun ColumnScope.ColoredShapesContent(
                 onClick = { onAnswer(button.value) },
                 value = button.value,
             )
+
             AnswerFeedbackState.WRONG -> PrismTile(
                 face = MaterialTheme.colorScheme.errorContainer,
-                modifier = Modifier.size(56.dp),
+                modifier = Modifier.size(keySize),
                 isClickable = false,
                 onClick = {},
             ) {
@@ -69,9 +73,10 @@ internal fun ColumnScope.ColoredShapesContent(
                     FeedbackCornerMark(button.state, size = 16.dp, alignment = Alignment.TopEnd)
                 }
             }
+
             AnswerFeedbackState.CORRECT -> PrismTile(
                 face = SuccessGreen,
-                modifier = Modifier.size(56.dp),
+                modifier = Modifier.size(keySize),
                 isClickable = false,
                 onClick = {},
             ) {
@@ -84,8 +89,9 @@ internal fun ColumnScope.ColoredShapesContent(
                     FeedbackCornerMark(button.state, size = 16.dp, alignment = Alignment.TopEnd)
                 }
             }
+
             AnswerFeedbackState.DIMMED -> Box(
-                modifier = Modifier.size(56.dp).alpha(0.3f),
+                modifier = Modifier.size(keySize).alpha(0.3f),
                 contentAlignment = Alignment.Center,
             ) {
                 CircleButton(onClick = {}, value = button.value)
@@ -113,7 +119,7 @@ internal fun ColumnScope.ColoredShapesContent(
             }
         }
     } else {
-        shape(Modifier.size(200.dp).align(Alignment.CenterHorizontally))
+        shape(Modifier.size(if (LocalIsRoomyHeight.current) 240.dp else 200.dp).align(Alignment.CenterHorizontally))
         Spacer(Modifier.height(16.dp))
 
         Column(

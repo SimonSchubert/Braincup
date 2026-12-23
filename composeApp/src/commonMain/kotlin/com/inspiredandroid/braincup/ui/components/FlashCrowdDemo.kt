@@ -180,6 +180,7 @@ fun FlashCrowdDemo(modifier: Modifier = Modifier) {
                     idleColor = idleColor,
                     rowMax = rowMax,
                 )
+
                 FlashDemoPhase.ANSWER -> QuestionContent(
                     yellowSelected = yellowSelected,
                     rowMax = rowMax,

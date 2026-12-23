@@ -11,10 +11,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import braincup.composeapp.generated.resources.*
 import com.inspiredandroid.braincup.app.*
 import com.inspiredandroid.braincup.ui.components.*
+import com.inspiredandroid.braincup.ui.components.LocalIsRoomyHeight
 import com.inspiredandroid.braincup.ui.theme.SuccessGreen
 import com.inspiredandroid.braincup.ui.theme.numberFontFamily
 import kotlinx.collections.immutable.ImmutableList
@@ -31,6 +33,25 @@ private val SudokuCellSeparator = 2.dp
 private val SudokuCellSize = 48.dp
 
 private val SudokuDigitPadButtonSize = 56.dp
+
+private val SudokuDigitPadGap = 6.dp
+
+/** Largest cell that keeps [gridSize] of them, with every separator, inside [available]. */
+private fun sudokuCellSize(gridSize: Int, available: Dp, roomy: Boolean): Dp {
+    val separators = SudokuOuterFrame * 2 + SudokuBlockSeparator * (gridSize - 1)
+    val largest = when {
+        !roomy -> SudokuCellSize
+        gridSize <= 4 -> 76.dp
+        else -> 56.dp
+    }
+    return ((available - separators) / gridSize).coerceAtMost(largest)
+}
+
+/** Six keys at full size are wider than a narrow phone, so the row shrinks to fit there. */
+private fun sudokuKeySize(gridSize: Int, available: Dp, roomy: Boolean): Dp {
+    val largest = if (roomy && gridSize <= 4) 72.dp else SudokuDigitPadButtonSize
+    return ((available - SudokuDigitPadGap * (gridSize - 1)) / gridSize).coerceAtMost(largest)
+}
 
 @Composable
 internal fun ColumnScope.MiniSudokuContent(
@@ -85,22 +106,29 @@ internal fun ColumnScope.MiniSudokuContent(
         )
         Spacer(Modifier.height(16.dp))
 
-        SudokuGrid(
-            uiState = uiState,
-            inputs = inputs,
-            selectedIndex = selectedIndex,
-            showingSolution = showingSolution,
-            onCellClick = { selectedIndex = it },
-            modifier = Modifier.align(Alignment.CenterHorizontally),
-        )
+        val roomy = LocalIsRoomyHeight.current
+        BoxWithConstraints(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
+            val available = maxWidth
+            Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+                SudokuGrid(
+                    uiState = uiState,
+                    inputs = inputs,
+                    selectedIndex = selectedIndex,
+                    showingSolution = showingSolution,
+                    onCellClick = { selectedIndex = it },
+                    cellSize = sudokuCellSize(uiState.gridSize, available, roomy),
+                )
 
-        Spacer(Modifier.height(24.dp))
+                Spacer(Modifier.height(24.dp))
 
-        SudokuDigitPad(
-            gridSize = uiState.gridSize,
-            enabled = !showingSolution,
-            onDigit = onDigit,
-        )
+                SudokuDigitPad(
+                    gridSize = uiState.gridSize,
+                    keySize = sudokuKeySize(uiState.gridSize, available, roomy),
+                    enabled = !showingSolution,
+                    onDigit = onDigit,
+                )
+            }
+        }
     }
 }
 
@@ -156,6 +184,7 @@ private fun SudokuGrid(
     showingSolution: Boolean,
     onCellClick: (Int) -> Unit,
     modifier: Modifier = Modifier,
+    cellSize: Dp = SudokuCellSize,
 ) {
     val n = uiState.gridSize
     val gridLineColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.35f)
@@ -177,6 +206,7 @@ private fun SudokuGrid(
                             isClue = isClue,
                             isSelected = index == selectedIndex && !showingSolution,
                             isSolution = isSolution,
+                            cellSize = cellSize,
                             onClick = { onCellClick(index) },
                             modifier = Modifier.padding(
                                 end = gapAfter(col, n, uiState.blockCols),
@@ -190,7 +220,7 @@ private fun SudokuGrid(
     }
 }
 
-private fun gapAfter(index: Int, total: Int, blockSize: Int): androidx.compose.ui.unit.Dp = when {
+private fun gapAfter(index: Int, total: Int, blockSize: Int): Dp = when {
     index == total - 1 -> 0.dp
     (index + 1) % blockSize == 0 -> SudokuBlockSeparator
     else -> SudokuCellSeparator
@@ -202,13 +232,19 @@ private fun SudokuCell(
     isClue: Boolean,
     isSelected: Boolean,
     isSolution: Boolean,
+    cellSize: Dp,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val isInteractive = !isClue && !isSolution
     val containerColor = when {
         isSolution -> SuccessGreen.copy(alpha = 0.22f)
+
         isSelected -> MaterialTheme.colorScheme.primaryContainer
+
+        // Given digits sit on a tinted face, the way the full Sudoku tells them from typed ones.
+        isClue -> MaterialTheme.colorScheme.surfaceVariant
+
         else -> MaterialTheme.colorScheme.surface
     }
     PrismTile(
@@ -216,13 +252,13 @@ private fun SudokuCell(
         isClickable = isInteractive,
         isSelected = isSelected,
         modifier = modifier
-            .size(SudokuCellSize)
+            .size(cellSize)
             .hoverHand(isInteractive),
         onClick = onClick,
     ) {
         Text(
             text = value,
-            style = MaterialTheme.typography.titleMedium,
+            style = if (cellSize > 60.dp) MaterialTheme.typography.headlineMedium else MaterialTheme.typography.titleLarge,
             fontFamily = numberFontFamily(),
             fontWeight = FontWeight.Bold,
             color = if (isSolution) SuccessGreen else MaterialTheme.colorScheme.onSurface,
@@ -234,19 +270,20 @@ private fun SudokuCell(
 @Composable
 private fun ColumnScope.SudokuDigitPad(
     gridSize: Int,
+    keySize: Dp,
     enabled: Boolean,
     onDigit: (Int) -> Unit,
 ) {
     Row(
         modifier = Modifier.align(Alignment.CenterHorizontally),
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        horizontalArrangement = Arrangement.spacedBy(SudokuDigitPadGap),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         for (digit in 1..gridSize) {
             PrismTile(
                 face = MaterialTheme.colorScheme.primaryContainer,
                 modifier = Modifier
-                    .size(SudokuDigitPadButtonSize)
+                    .size(keySize)
                     .hoverHand(enabled)
                     .alpha(if (enabled) 1f else 0.6f),
                 isClickable = enabled,

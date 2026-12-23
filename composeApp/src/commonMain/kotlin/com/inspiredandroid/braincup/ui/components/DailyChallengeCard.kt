@@ -40,16 +40,19 @@ fun DailyChallengeCard(
                 Text(
                     text = when {
                         completedToday -> stringResource(Res.string.daily_challenge_subtitle_done)
+
                         progressIndex > 0 -> stringResource(
                             Res.string.daily_challenge_subtitle_progress,
                             progressIndex,
                             totalGames,
                         )
+
                         sessionStreak > 0 -> pluralStringResource(
                             Res.plurals.daily_challenge_subtitle_start,
                             totalGames,
                             totalGames,
                         )
+
                         else -> pluralStringResource(
                             Res.plurals.daily_challenge_subtitle_start_no_streak,
                             totalGames,

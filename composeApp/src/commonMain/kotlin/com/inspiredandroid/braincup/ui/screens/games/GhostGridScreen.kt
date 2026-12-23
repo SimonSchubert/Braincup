@@ -8,12 +8,16 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import braincup.composeapp.generated.resources.*
+import braincup.composeapp.generated.resources.Res
+import braincup.composeapp.generated.resources.ghost_grid_demo_repeat
 import com.inspiredandroid.braincup.app.*
 import com.inspiredandroid.braincup.games.GhostGridGame
 import com.inspiredandroid.braincup.ui.components.*
+import com.inspiredandroid.braincup.ui.components.LocalIsCompactHeight
 import com.inspiredandroid.braincup.ui.theme.Primary
 import com.inspiredandroid.braincup.ui.theme.SuccessGreenSoft
 import kotlinx.collections.immutable.persistentListOf
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 internal fun ColumnScope.GhostGridContent(
@@ -21,6 +25,13 @@ internal fun ColumnScope.GhostGridContent(
     onAnswer: (String) -> Unit,
 ) {
     val cellMax = gridCellMaxSize
+    if (!LocalIsCompactHeight.current) {
+        SequencePrompt(
+            isShowing = uiState.phase == GhostGridGame.Phase.SHOWING,
+            isAnswering = uiState.phase == GhostGridGame.Phase.ANSWERING,
+            repeatPrompt = stringResource(Res.string.ghost_grid_demo_repeat),
+        )
+    }
     Column(
         modifier = Modifier
             .padding(horizontal = 24.dp)
@@ -63,7 +74,7 @@ private fun GhostGridCell(
         SequenceCellType.TAPPED -> Primary
         SequenceCellType.WRONG -> MaterialTheme.colorScheme.errorContainer
         SequenceCellType.MISSED -> SuccessGreenSoft
-        SequenceCellType.INACTIVE -> MaterialTheme.colorScheme.surfaceVariant
+        SequenceCellType.INACTIVE -> MaterialTheme.colorScheme.surfaceContainer
     }
     PrismTile(
         face = face,

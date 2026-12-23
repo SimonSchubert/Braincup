@@ -10,11 +10,17 @@ on:
   workflow_run:
     workflows: ["Build and Release"]
     types: [completed]
+  # Republishes a release whose automatic publish failed, from the assets already on it.
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Release to publish, without the v (e.g. 3.9.0)'
+        required: true
 
 jobs:
   validate:
     name: Validate PKGBUILD
-    if: github.event_name != 'workflow_run'
+    if: github.event_name == 'push' || github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     container: archlinux:base-devel
     steps:
@@ -28,7 +34,7 @@ jobs:
           chown -R builder:builder .
 
       - name: Install namcap
-        run: pacman -Sy --noconfirm namcap
+        run: pacman -Syu --noconfirm namcap
 
       - name: Lint PKGBUILD
         working-directory: aur
@@ -42,7 +48,7 @@ jobs:
 
   publish:
     name: Publish to AUR
-    if: github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success'
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     container: archlinux:base-devel
     steps:
@@ -55,11 +61,13 @@ jobs:
           echo "builder ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers
 
       - name: Install dependencies
-        run: pacman -Sy --noconfirm openssh git
+        run: pacman -Syu --noconfirm openssh git
 
       - name: Get version from release
         id: version
-        run: echo "version=$(echo '${{ github.event.workflow_run.head_branch }}' | sed 's/^v//')" >> $GITHUB_OUTPUT
+        env:
+          REF: ${{ inputs.version || github.event.workflow_run.head_branch }}
+        run: echo "version=${REF#v}" >> "$GITHUB_OUTPUT"
 
       - name: Update PKGBUILD version and checksums
         run: |

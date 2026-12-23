@@ -40,6 +40,7 @@ class MentalFlexGameTest {
                     // Matching on both dimensions would make the round answerable without the cue.
                     assertFalse(correct.color == game.target.color)
                 }
+
                 MentalFlexGame.Rule.COLOR -> {
                     assertEquals(game.target.color, correct.color)
                     assertFalse(correct.shape == game.target.shape)
@@ -169,6 +170,7 @@ class MentalFlexGameTest {
                     assertEquals(a.shape, b.shape)
                     assertFalse(a.color == b.color)
                 }
+
                 MentalFlexGame.Rule.COLOR -> {
                     assertEquals(a.color, b.color)
                     assertFalse(a.shape == b.shape)

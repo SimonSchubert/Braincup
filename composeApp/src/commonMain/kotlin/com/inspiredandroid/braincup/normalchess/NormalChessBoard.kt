@@ -260,13 +260,18 @@ class NormalChessBoard private constructor(
                 val from = Square(c, r)
                 when (piece.type) {
                     PieceType.PAWN -> generatePawnMoves(piece.color, from, moves)
+
                     PieceType.KNIGHT -> generateStepMoves(piece.color, from, KNIGHT_DELTAS, moves)
+
                     PieceType.BISHOP -> generateSlidingMoves(piece.color, from, BISHOP_DELTAS, moves)
+
                     PieceType.ROOK -> generateSlidingMoves(piece.color, from, ROOK_DELTAS, moves)
+
                     PieceType.QUEEN -> {
                         generateSlidingMoves(piece.color, from, ROOK_DELTAS, moves)
                         generateSlidingMoves(piece.color, from, BISHOP_DELTAS, moves)
                     }
+
                     PieceType.KING -> {
                         generateStepMoves(piece.color, from, KING_DELTAS, moves)
                         generateCastleMoves(piece.color, from, moves)

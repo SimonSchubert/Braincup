@@ -5,10 +5,12 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import braincup.composeapp.generated.resources.*
 import com.inspiredandroid.braincup.app.*
 import com.inspiredandroid.braincup.ui.components.*
+import com.inspiredandroid.braincup.ui.components.LocalIsCompactHeight
 import kotlinx.collections.immutable.persistentListOf
 import org.jetbrains.compose.resources.stringResource
 
@@ -20,7 +22,8 @@ internal fun ColumnScope.ValueComparisonContent(
     Text(
         text = stringResource(Res.string.game_highest_value),
         style = MaterialTheme.typography.bodyLarge,
-        modifier = Modifier.align(Alignment.CenterHorizontally),
+        textAlign = TextAlign.Center,
+        modifier = Modifier.align(Alignment.CenterHorizontally).padding(horizontal = 24.dp),
     )
     Spacer(Modifier.height(16.dp))
 
@@ -32,28 +35,31 @@ internal fun ColumnScope.ValueComparisonContent(
             isClickable = colors.isInteractive,
             onClick = { onAnswer((index + 1).toString()) },
             modifier = Modifier
-                .padding(4.dp)
-                .defaultMinSize(minWidth = 48.dp, minHeight = 48.dp)
+                .padding(horizontal = 24.dp, vertical = 4.dp)
+                .widthIn(max = 320.dp)
+                .fillMaxWidth()
+                .defaultMinSize(minHeight = if (LocalIsCompactHeight.current) 48.dp else 64.dp)
                 .answerTileState(button.state),
         ) {
-            Box {
+            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                 if (button.value.contains("/")) {
                     val parts = button.value.split("/")
                     FractionText(
                         numerator = parts[0],
                         denominator = parts[1],
-                        style = MaterialTheme.typography.bodyLarge,
+                        style = MaterialTheme.typography.titleLarge,
                         color = contentColor,
                         modifier = Modifier.padding(horizontal = 24.dp, vertical = 12.dp),
                     )
                 } else {
                     MathText(
                         button.value,
+                        style = MaterialTheme.typography.titleLarge,
                         color = contentColor,
                         modifier = Modifier.padding(horizontal = 24.dp, vertical = 12.dp),
                     )
                 }
-                FeedbackCornerMark(button.state, size = 18.dp)
+                FeedbackCornerMark(button.state, size = 18.dp, alignment = Alignment.CenterEnd)
             }
         }
     }

@@ -10,6 +10,7 @@ import androidx.compose.ui.unit.dp
 import braincup.composeapp.generated.resources.*
 import com.inspiredandroid.braincup.app.*
 import com.inspiredandroid.braincup.ui.components.*
+import com.inspiredandroid.braincup.ui.components.ScaleToFit
 import com.inspiredandroid.braincup.ui.theme.numberFontFamily
 
 @Composable
@@ -18,6 +19,7 @@ internal fun ColumnScope.FractionCalculationContent(
     onAnswer: (String) -> Unit,
     onGiveUp: () -> Unit,
 ) {
+    val compact = LocalIsCompactHeight.current
     val onInputChange: (String) -> Unit = { input ->
         if (input == uiState.answerString || input.length >= 4) {
             onAnswer(input)
@@ -54,10 +56,18 @@ internal fun ColumnScope.FractionCalculationContent(
                     )
                 }
             }
+            // The compact layout writes its own "=" under the fractions once something is typed.
+            if (!compact) {
+                Text(
+                    "= ?",
+                    style = MaterialTheme.typography.displaySmall,
+                    fontFamily = numberFontFamily(),
+                )
+            }
         }
     }
 
-    if (LocalIsCompactHeight.current) {
+    if (compact) {
         var input by remember(uiState.calculation) { mutableStateOf("") }
         CompactGameRow {
             Column(
@@ -91,7 +101,7 @@ internal fun ColumnScope.FractionCalculationContent(
                 .align(Alignment.CenterHorizontally)
                 .padding(horizontal = 16.dp),
         ) {
-            expression()
+            ScaleToFit { expression() }
         }
         Spacer(Modifier.height(16.dp))
         NumberPadWithInput(onInputChange = onInputChange)

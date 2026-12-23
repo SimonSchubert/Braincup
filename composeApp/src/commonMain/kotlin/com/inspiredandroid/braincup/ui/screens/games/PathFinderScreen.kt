@@ -14,6 +14,7 @@ import com.inspiredandroid.braincup.games.tools.Figure
 import com.inspiredandroid.braincup.games.tools.GameColor
 import com.inspiredandroid.braincup.games.tools.Shape
 import com.inspiredandroid.braincup.ui.components.*
+import com.inspiredandroid.braincup.ui.components.LocalIsRoomyHeight
 import kotlinx.collections.immutable.persistentListOf
 import org.jetbrains.compose.resources.stringResource
 
@@ -88,7 +89,7 @@ internal fun ColumnScope.PathFinderContent(
         grid(
             Modifier
                 .padding(horizontal = 24.dp)
-                .widthIn(max = 64.dp * 4),
+                .widthIn(max = (if (LocalIsRoomyHeight.current) 84.dp else 64.dp) * 4),
         )
     }
 }

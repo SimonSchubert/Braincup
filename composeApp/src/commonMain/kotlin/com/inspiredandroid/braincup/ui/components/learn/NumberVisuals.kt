@@ -660,18 +660,17 @@ internal fun VisualScope.drawInequality(visual: LearnVisual.Inequality) {
     }
 }
 
-/** Base-ten rods and unit cubes: the tens stack up, then the loose ones arrive. */
-/**
- * Base-ten blocks: rods of ten, loose ones, and a second number beside the first when the step is
- * about two of them.
- *
- * Everything is sized from the room actually available rather than from a fixed cell, because nine
- * rods beside nine ones has to fit the same panel three beside seven does, and a rod that overruns
- * the figure teaches nothing. The bottom strip is kept clear for the labels, so nothing is ever
- * captioned across the blocks.
- */
 private const val PlaceValueNameFactor = 0.12f
 
+/**
+ * Base-ten rods and unit cubes: the tens stack up, then the loose ones arrive.
+ *
+ * Rods of ten, loose ones, and a second number beside the first when the step is about two of
+ * them. Everything is sized from the room actually available rather than from a fixed cell, because
+ * nine rods beside nine ones has to fit the same panel three beside seven does, and a rod that
+ * overruns the figure teaches nothing. The bottom strip is kept clear for the labels, so nothing is
+ * ever captioned across the blocks.
+ */
 internal fun VisualScope.drawPlaceValue(visual: LearnVisual.PlaceValue) {
     val second = visual.plus ?: visual.compare
     val numbers = listOfNotNull(visual.tens to visual.ones, second)
@@ -758,7 +757,9 @@ internal fun VisualScope.drawPlaceValue(visual: LearnVisual.PlaceValue) {
     // always there; a comparison sign is the answer, so it waits for the figure to be allowed it.
     val sign = when {
         visual.plus != null -> "+"
+
         !visual.reveal -> return
+
         else -> {
             val first = visual.tens * 10 + visual.ones
             val other = second.first * 10 + second.second
@@ -871,12 +872,15 @@ internal fun VisualScope.drawDecimalGrid(visual: LearnVisual.DecimalGrid) {
             labelBelow(
                 text = when {
                     ofAmount != null -> "= " + formatDecimal(value * ofAmount)
+
                     // The step that says a percentage and a decimal are one number has to show
                     // both of them, or it is only ever showing one of the two.
                     visual.percent -> formatDecimal(value * 100) + "% = " + formatDecimal(value)
+
                     // The step about a nought on the end has to caption the square with the nought
                     // on the end, or the picture contradicts the line of notation under it.
                     gridIndex == 1 && comparePlaces != null -> formatPlaces(value, comparePlaces)
+
                     else -> formatDecimal(value)
                 },
                 at = Offset(left + gridSize / 2f, top + gridSize),
@@ -884,7 +888,7 @@ internal fun VisualScope.drawDecimalGrid(visual: LearnVisual.DecimalGrid) {
                 // the bottom bar of a fraction sum does: the third square of a sum, and the "= 16"
                 // a percentage comes to. In the accent these read as another given, while the
                 // "0.4 + 0.35 = 0.75" card above had already printed the same number green.
-                color = if (gridIndex == 2 && visual.plus != null || ofAmount != null) {
+                color = if ((gridIndex == 2 && visual.plus != null) || ofAmount != null) {
                     AnswerInk
                 } else {
                     color
@@ -1619,7 +1623,6 @@ internal fun VisualScope.drawTally(visual: LearnVisual.Tally) {
     )
 }
 
-/** Trim a double to the shortest sensible label: 2.0 -> "2", 0.25 -> "0.25". */
 /**
  * The value written to a fixed number of places, trailing noughts and all. [formatDecimal] drops
  * them, which is right everywhere except the one step whose point is that 0.4 and 0.40 are the
@@ -1634,6 +1637,7 @@ internal fun formatPlaces(value: Double, places: Int): String {
     return sign + (scaled / scale) + "." + (scaled % scale).toString().padStart(places, '0')
 }
 
+/** Trim a double to the shortest sensible label: 2.0 -> "2", 0.25 -> "0.25". */
 internal fun formatDecimal(value: Double): String {
     // Whole values answer first, because a term can be far larger than a ratio: 52000 scaled by
     // the hundred the rounding below works in is still an Int, but it does not have to be.

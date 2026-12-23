@@ -15,6 +15,9 @@ import androidx.compose.ui.unit.TextUnit
  * Sudoku grid in half and pushed Wordle letters over their neighbours. Converting the dp back to
  * sp keeps the glyph inside the box it belongs to.
  */
+// Lint resolves the public Density API to its restricted FontScalingLinear implementation on
+// desktop and reports RestrictedApi; the call itself is public API.
+@Suppress("RestrictedApi")
 @Composable
 internal fun boxedTextSize(box: Dp, fraction: Float): TextUnit = with(LocalDensity.current) { (box * fraction).toSp() }
 

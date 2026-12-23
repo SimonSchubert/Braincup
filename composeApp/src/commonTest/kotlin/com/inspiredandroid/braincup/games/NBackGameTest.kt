@@ -189,10 +189,12 @@ class NBackGameTest {
                     targetsSeen++
                     targetsSeen > 1
                 }
+
                 alarms < 2 -> {
                     alarms++
                     true
                 }
+
                 else -> false
             }
         }
@@ -377,10 +379,12 @@ class NBackGameTest {
         alarmed.playBlock { _, isTarget ->
             when {
                 isTarget -> true
+
                 alarms < 1 -> {
                     alarms++
                     true
                 }
+
                 else -> false
             }
         }

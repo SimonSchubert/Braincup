@@ -110,15 +110,19 @@ class PrismClearGame(
                 selectedIndex = null
                 PrismClearResult.Updated
             }
+
             sel == null -> {
                 selectedIndex = index
                 PrismClearResult.Updated
             }
+
             sel == index -> {
                 selectedIndex = null
                 PrismClearResult.Updated
             }
+
             isOrthogonallyAdjacent(sel, index) && cells[sel] != null -> trySwap(sel, index)
+
             else -> {
                 selectedIndex = index
                 PrismClearResult.Updated

@@ -181,14 +181,17 @@ class PatternSequenceGameTest {
 
     private fun rowsFollow(rule: MatrixRule, attribute: MatrixAttribute, rows: List<List<Int>>): Boolean = when (rule) {
         MatrixRule.CONSTANT -> rows.all { it.distinct().size == 1 }
+
         MatrixRule.DISTRIBUTE_THREE -> {
             val set = rows.first().toSet()
             set.size == 3 && rows.all { it.toSet() == set }
         }
+
         MatrixRule.PROGRESSION -> {
             val steps = rows.map { row -> stepOf(attribute, row) }
             steps.all { it != null && it == steps.first() && it != 0 }
         }
+
         MatrixRule.ARITHMETIC -> rows.all { it[0] + it[1] == it[2] } || rows.all { it[0] - it[1] == it[2] }
     }
 

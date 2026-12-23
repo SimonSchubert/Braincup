@@ -81,7 +81,9 @@ private fun DrawScope.drawTrioShape(shape: TrioShape, fill: TrioFill, color: Col
     )
     when (fill) {
         TrioFill.SOLID -> drawPath(path, color)
+
         TrioFill.OUTLINE -> drawPath(path, color, style = stroke)
+
         TrioFill.STRIPED -> {
             clipPath(path) {
                 val gap = min(size.width, size.height) * 0.22f
@@ -109,7 +111,9 @@ private fun trioShapePath(shape: TrioShape, size: Size, pad: Float): Path {
     val bottom = size.height - pad
     return when (shape) {
         TrioShape.CIRCLE -> Path().apply { addOval(Rect(left, top, right, bottom)) }
+
         TrioShape.SQUARE -> Path().apply { addRect(Rect(left, top, right, bottom)) }
+
         TrioShape.TRIANGLE -> Path().apply {
             moveTo((left + right) / 2f, top)
             lineTo(right, bottom)
@@ -142,8 +146,11 @@ fun TrioCardTile(
     }
     val targetFace = when (card.feedback) {
         TrioGame.CardFeedback.CORRECT -> SuccessGreenSoft
+
         TrioGame.CardFeedback.WRONG -> MaterialTheme.colorScheme.errorContainer
+
         TrioGame.CardFeedback.SELECTED -> selectedFace
+
         TrioGame.CardFeedback.DIMMED,
         TrioGame.CardFeedback.NONE,
         -> unselectedFace
