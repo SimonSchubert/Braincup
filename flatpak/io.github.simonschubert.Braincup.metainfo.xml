@@ -59,6 +59,18 @@
   </supports>
 
   <releases>
+    <release version="3.9.1" date="2026-12-23">
+      <url type="details">https://github.com/SimonSchubert/Braincup/releases/tag/v3.9.1</url>
+      <description>
+        <ul>
+          <li>Clearer game screens with larger number pads and boards</li>
+          <li>Every Nurikabe board now has exactly one solution</li>
+          <li>Smoother navigation, and Sudoku opens without a delay</li>
+          <li>Better contrast in the dark themes</li>
+          <li>Updated dependencies</li>
+        </ul>
+      </description>
+    </release>
     <release version="3.9.0" date="2026-11-15">
       <url type="details">https://github.com/SimonSchubert/Braincup/releases/tag/v3.9.0</url>
       <description>
@@ -164,18 +176,6 @@
           <li>Award a store achievement for every Learn certificate</li>
           <li>Update the desktop and web icons to the new mascot</li>
           <li>Fix N-Back gold cup being unreachable</li>
-        </ul>
-      </description>
-    </release>
-    <release version="3.1.0" date="2026-08-19">
-      <url type="details">https://github.com/SimonSchubert/Braincup/releases/tag/v3.1.0</url>
-      <description>
-        <ul>
-          <li>Add IQ test</li>
-          <li>Add Persian language support</li>
-          <li>Improve Prism style UI</li>
-          <li>Improve Missing Operator and Sherlock Calculation games</li>
-          <li>Improve color sets</li>
         </ul>
       </description>
     </release>

@@ -1,5 +1,5 @@
-Neues Spiel: Schachmatt, 60 Mattaufgaben in zwei und drei Zügen
-Ruhige Spielmusik in den Spielen ohne Zeitlimit und im IQ-Test
-Impressum und Datenschutzerklärung in den Einstellungen verlinkt
-Absturz im Schach behoben, wenn während des KI-Zugs ein neues Spiel gestartet wird
+Übersichtlichere Spielbildschirme mit größeren Zahlenfeldern und Spielbrettern
+Jedes Nurikabe-Rätsel hat jetzt genau eine Lösung
+Flüssigere Navigation, und Sudoku öffnet sich ohne Verzögerung
+Besserer Kontrast in den dunklen Designs
 Aktualisierte Abhängigkeiten

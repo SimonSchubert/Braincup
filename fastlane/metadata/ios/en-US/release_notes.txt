@@ -1,5 +1,5 @@
-New game: Checkmate, 60 mate-in-two and mate-in-three puzzles
-Calm game music in the untimed games and the IQ test
-Impressum and privacy policy linked from settings
-Fix chess crash when starting a new game while the AI is thinking
+Clearer game screens with larger number pads and boards
+Every Nurikabe board now has exactly one solution
+Smoother navigation, and Sudoku opens without a delay
+Better contrast in the dark themes
 Updated dependencies
