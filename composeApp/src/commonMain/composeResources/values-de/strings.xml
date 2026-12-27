@@ -7,7 +7,7 @@
     <string name="button_back">Zurück</string>
     <string name="button_play_again">Nochmal spielen</string>
     <string name="button_play_next_level">Nächstes Level spielen</string>
-    <string name="finish_max_level_reached">Maximales Level erreicht. Warte auf neue Inhalte.</string>
+    <string name="finish_max_level_reached">Höchstes Level erreicht. Warte auf neue Inhalte.</string>
     <string name="finish_congruency_effect_title">Kongruenzkosten</string>
     <string name="finish_congruency_effect_value">%1$s ms</string>
     <string name="finish_congruency_effect_explainer">Wie viel länger du gebraucht hast, wenn Wort und Tinte nicht übereinstimmten</string>
@@ -26,8 +26,8 @@
     <string name="quit_game_message">Dein Fortschritt in diesem Spiel wird nicht gespeichert.</string>
     <string name="game_goal_label">Ziel</string>
     <string name="game_follow_directions">Folge den Anweisungen:</string>
-    <string name="game_highest_value">Welches hat den höchsten Wert?</string>
-    <string name="game_sudoku_instruction">Fülle das Gitter so, dass jede Zeile, jede Spalte und jeder Block jede Ziffer genau einmal enthält.</string>
+    <string name="game_highest_value">Welcher Ausdruck hat den höchsten Wert?</string>
+    <string name="game_sudoku_instruction">Fülle das Gitter so, dass jede Zeile, jede Spalte und jeder Block jede Ziffer genau einmal enthält</string>
     <string name="game_tap_numbers">Tippe Zahlen an, um einen Ausdruck zu bauen</string>
     <string name="format_seconds">%1$ss</string>
 
@@ -40,7 +40,7 @@
 
     <string name="feedback_solution">Lösung: %1$s</string>
 
-    <string name="scoreboard_title">%1$s Bestenliste</string>
+    <string name="scoreboard_title">Bestenliste: %1$s</string>
     <string name="scoreboard_highscore">Highscore</string>
     <string name="scoreboard_best_level">Bestes Level</string>
     <string name="scoreboard_no_scores">Noch keine Punkte</string>
@@ -64,10 +64,10 @@
     <string name="game_rail_yard">Rangierbahnhof</string>
     <string name="game_orbit_tracker">Orbit-Tracker</string>
     <string name="game_bubble_sum">Blasensumme</string>
-    <string name="game_bubble_sum_desc">Addiere die Zahlen auf den schwebenden Blasen. Später blinken Zahlen weg - merk sie dir.</string>
+    <string name="game_bubble_sum_desc">Addiere die Zahlen auf den schwebenden Blasen. Später verschwinden die Zahlen zwischendurch - merk sie dir.</string>
     <string name="bubble_sum_instruction">Was ist die Summe?</string>
     <string name="bubble_sum_demo_title">Addiere die schwebenden Zahlen</string>
-    <string name="bubble_sum_demo_blink">Merk dir die Werte, wenn sie verschwinden.</string>
+    <string name="bubble_sum_demo_blink">Merk dir die Werte, bevor sie verschwinden.</string>
     <string name="bubble_sum_demo_correct">Das ist die Summe.</string>
     <string name="achievement_gold_bubble_sum">Blasenbuchhalter</string>
     <string name="achievement_gold_bubble_sum_desc">Gewinne die Goldmedaille in Blasensumme</string>
@@ -109,7 +109,7 @@
     <string name="game_chain_calculation_desc">Folge den Rechnungen.</string>
     <string name="game_fraction_calculation_desc">Löse die Brüche.</string>
     <string name="game_value_comparison_desc">Wähle den Ausdruck mit dem höchsten Wert.</string>
-    <string name="game_path_finder_desc">Start auf dem markierten Feld und folge den Pfeilen zum Ziel.</string>
+    <string name="game_path_finder_desc">Starte auf dem markierten Feld und folge den Pfeilen zum Ziel.</string>
     <string name="game_mini_sudoku_desc">Fülle das kleine Gitter so, dass jede Zeile, jede Spalte und jeder Block jede Zahl genau einmal enthält.</string>
     <string name="game_visual_memory_desc">Merk dir die Formen im Gitter. Wenn die Zeit um ist, tippe auf die versteckte Form.</string>
     <string name="game_pattern_sequence_desc">Finde die Regel in jeder Zeile und wähle das Teil, das sie vervollständigt.</string>
@@ -118,11 +118,11 @@
     <string name="game_flock_desc">Ein Vogelschwarm fliegt vorbei. Wisch in die Richtung, in die der mittlere Vogel fliegt, und achte nicht auf die Vögel um ihn herum.</string>
     <string name="game_rail_yard_desc">Bunte Züge rollen aus dem Tunnel. Stell die Weichen, damit jeder in den Bahnhof seiner Farbe einfährt.</string>
     <string name="game_orbit_tracker_desc">Merk dir die markierten Kugeln und verfolge sie, während sie sich bewegen. Wenn sie stehen, tippe die ursprünglichen Ziele an.</string>
-    <string name="game_flash_crowd_desc">Punkte blinken kurz auf jeder Seite auf. Tippe auf die Seite mit mehr Punkten. Zähle nicht — vertraue deinem Instinkt!</string>
+    <string name="game_flash_crowd_desc">Punkte blinken kurz auf jeder Seite auf. Tippe auf die Seite mit mehr Punkten. Zähl nicht - vertrau deinem Instinkt!</string>
     <string name="game_schulte_table_desc">Tippe die Zahlen so schnell du kannst der Reihe nach an, von 1 aufwärts.</string>
-    <string name="game_schulte_instruction">Tippe die Zahlen der Reihe nach: 1, 2, 3...</string>
-    <string name="game_mini_chess_desc">Beende das Schachszenario als Weiß. Setze die CPU schachmatt, bevor sie dich mattsetzt.</string>
-    <string name="game_mini_checkers_desc">Jedes Brett versteckt eine Kombination für dich als Schwarz: Züge, auf die die CPU jedes Mal nur eine Antwort hat. Finde sie und gewinne.</string>
+    <string name="game_schulte_instruction">Tippe die Zahlen der Reihe nach an: 1, 2, 3...</string>
+    <string name="game_mini_chess_desc">Spiele das Schachszenario als Weiß zu Ende. Setze die CPU schachmatt, bevor sie dich mattsetzt.</string>
+    <string name="game_mini_checkers_desc">Auf jedem Brett steckt eine Kombination für dich als Schwarz: Züge, auf die die CPU jedes Mal nur eine Antwort hat. Finde sie und gewinne.</string>
     <string name="game_lights_out_desc">Schalte alle Lichter aus. Jedes Tippen schaltet das Feld und seine vier Nachbarn um.</string>
     <string name="game_sliding_puzzle_desc">Schiebe die Kacheln in die Lücke, bis sie in der richtigen Reihenfolge liegen.</string>
     <string name="game_tower_of_hanoi_desc">Verschiebe den ganzen Stapel auf den rechten Stab. Nur eine Scheibe auf einmal und nie eine größere auf eine kleinere.</string>
@@ -134,11 +134,11 @@
     <string name="game_cat_queens_howto">Tippe auf eine Zelle, um eine Katze zu platzieren oder zu entfernen.</string>
     <string name="game_knot_desc">Verbinde jedes Paar farbiger Punkte mit einem Pfad. Pfade dürfen sich nicht kreuzen und müssen gemeinsam jede Zelle abdecken.</string>
     <string name="game_knot_howto">Ziehe von einem Punkt, um seinen Pfad zu zeichnen. Tippe auf einen Pfad, um ihn zu löschen.</string>
-    <string name="game_solo_chess_desc">Schlage die Figuren eine nach der anderen, bis nur noch der König übrig ist. Jeder Zug muss schlagen, und keine Figur darf mehr als zweimal schlagen.</string>
+    <string name="game_solo_chess_desc">Schlage die Figuren eine nach der anderen, bis nur noch der König übrig ist. Bei jedem Zug musst du schlagen, und keine Figur darf mehr als zweimal schlagen.</string>
     <string name="game_solo_chess_howto">Tippe auf eine Figur, dann auf eine, die sie schlagen kann. Der König kann nicht geschlagen werden und muss als letzte Figur übrig bleiben.</string>
     <string name="solo_chess_pieces_left">Verbleibend: %1$d</string>
     <string name="solo_chess_restart">Neustart</string>
-    <string name="solo_chess_stuck">Keine Schläge mehr. Tippe auf Neustart, um das Level nochmal zu versuchen.</string>
+    <string name="solo_chess_stuck">Du kannst nichts mehr schlagen. Tippe auf Neustart, um das Level nochmal zu versuchen.</string>
     <string name="cat_queens_error_row">Nur eine Katze pro Zeile</string>
     <string name="cat_queens_error_column">Nur eine Katze pro Spalte</string>
     <string name="cat_queens_error_zone">Nur eine Katze pro Farbzone</string>
@@ -222,7 +222,7 @@
     <string name="session_done">Zurück zum Menü</string>
     <string name="session_complete_title">Durchgang abgeschlossen</string>
     <string name="session_total_score">Gesamt: %1$d</string>
-    <string name="session_streak_increased">Tage-Serie: %1$d</string>
+    <string name="session_streak_increased">Tage in Folge: %1$d</string>
     <plurals name="session_streak_current">
         <item quantity="one">Aktuelle Serie: %1$d Tag</item>
         <item quantity="other">Aktuelle Serie: %1$d Tage</item>
@@ -247,10 +247,10 @@
     <string name="achievement_gold_tower_of_hanoi">Turmmeister</string>
     <string name="achievement_gold_shikaku">Rechteck-Meister</string>
     <string name="achievement_gold_nurikabe">Mauermeister</string>
-    <string name="achievement_gold_cat_queens">Katzenhüterin</string>
+    <string name="achievement_gold_cat_queens">Katzenbändiger</string>
     <string name="achievement_gold_knot">Knotenknacker</string>
     <string name="achievement_gold_solo_chess">Letzte Figur</string>
-    <string name="achievement_gold_path_finder">Pfadfinder</string>
+    <string name="achievement_gold_path_finder">Wegbereiter</string>
     <string name="achievement_gold_anomaly_puzzle">Ausnahmespürer</string>
     <string name="achievement_gold_colored_shapes">Formenwandler</string>
     <string name="achievement_gold_sherlock_calculation">Elementar, mein Lieber</string>
@@ -320,16 +320,16 @@
     <string name="game_flags">Flaggen</string>
     <string name="game_flags_desc">Erkenne das Land an der Flagge. Jede Runde gibt es mehr Auswahl, und eine falsche Antwort beendet den Durchgang.</string>
     <string name="game_flags_score">Punkte: %1$d</string>
-    <string name="game_flags_best">Beste: %1$d</string>
+    <string name="game_flags_best">Rekord: %1$d</string>
     <string name="game_digit_memory">Zifferngedächtnis</string>
-    <string name="game_digit_memory_desc">Merke dir eine Ziffernfolge, löse ein kurzes Rechenproblem und erinnere dich dann an die Ziffern.</string>
+    <string name="game_digit_memory_desc">Merk dir eine Ziffernfolge, löse eine kurze Rechenaufgabe und gib die Ziffern dann wieder.</string>
     <string name="digit_memory_memorize">Einprägen</string>
     <string name="digit_memory_solve">Lösen</string>
     <string name="digit_memory_recall">Erinnern</string>
     <string name="achievement_gold_digit_memory">Code-Fänger</string>
     <string name="achievement_gold_digit_memory_desc">Gewinne die Goldmedaille in Zifferngedächtnis</string>
     <string name="game_spot_the_new">Finde das Neue</string>
-    <string name="game_spot_the_new_desc">Tippe auf das Tier, das du noch nie gesehen hast. Ein Fehler beendet das Spiel.</string>
+    <string name="game_spot_the_new_desc">Tippe auf das Tier, das du noch nicht gesehen hast. Ein Fehler beendet das Spiel.</string>
     <string name="achievement_gold_spot_the_new">Frischer Blick</string>
     <string name="achievement_gold_spot_the_new_desc">Gewinne die Goldmedaille in Finde das Neue</string>
     <string name="instructions_best_score">Beste Punktzahl: %1$s</string>
@@ -342,13 +342,13 @@
     <string name="science_orbit_tracker_paradigm">Multiple Object Tracking</string>
     <string name="science_orbit_tracker_summary">Ein Standardmaß für anhaltend geteilte Aufmerksamkeit: wie viele bewegte Ziele du zwischen gleichen Ablenkern im Blick behältst.</string>
     <string name="science_mental_rotations_paradigm">Mentale Rotation</string>
-    <string name="science_mental_rotations_summary">Ein Standardmaß für räumliches Vorstellungsvermögen: ob zwei Figuren derselbe Körper nur gedreht sind oder Spiegelbilder, die keine Drehung zur Deckung bringen.</string>
+    <string name="science_mental_rotations_summary">Ein Standardmaß für räumliches Vorstellungsvermögen: zu entscheiden, ob zwei Figuren derselbe Körper in gedrehter Lage sind oder Spiegelbilder, die keine Drehung zur Deckung bringt.</string>
     <string name="science_color_confusion_paradigm">Stroop-Aufgabe</string>
     <string name="science_color_confusion_summary">Ein Standardmaß für Inhibition: die Farbe zu benennen, in der ein Wort gedruckt ist, während das Lesen des Wortes eine schnellere, konkurrierende Antwort liefert.</string>
     <string name="science_flock_paradigm">Flanker-Aufgabe</string>
     <string name="science_flock_summary">Ein Standardmaß für selektive Aufmerksamkeit: auf das mittlere Element einer Reihe reagieren, während die Elemente daneben in dieselbe oder die entgegengesetzte Richtung zeigen und ignoriert werden müssen, wenn sie abweichen.</string>
     <string name="science_digit_memory_paradigm">Brown-Peterson-Paradigma</string>
-    <string name="science_digit_memory_summary">Ein Standardmaß für das Arbeitsgedächtnis: eine Folge halten, während eine andere Aufgabe denselben mentalen Platz belegt.</string>
+    <string name="science_digit_memory_summary">Ein Standardmaß für das Arbeitsgedächtnis: eine Folge im Kopf behalten, während eine andere Aufgabe denselben mentalen Platz belegt.</string>
     <string name="science_pattern_sequence_paradigm">Matrizenaufgaben</string>
     <string name="science_pattern_sequence_summary">Das Aufgabenformat hinter Ravens Progressiven Matrizen, dem am weitesten verbreiteten Test für abstraktes Schlussfolgern.</string>
     <string name="science_mental_flex_paradigm">Aufgabenwechsel-Paradigma</string>
@@ -358,8 +358,8 @@
     <string name="science_rule_shift_paradigm">Wisconsin Card Sorting Test</string>
     <string name="science_rule_shift_summary">Ein Standardmaß für Begriffsbildung: die Sortierregel allein aus Richtig-oder-falsch-Rückmeldung zu finden und dann zu bemerken, wenn sie sich stillschweigend ändert.</string>
     <string name="science_tower_of_hanoi_paradigm">Turm von Hanoi</string>
-    <string name="science_tower_of_hanoi_summary">Ein Standardmaß für Planung: das Puzzle braucht Züge, die den Fortschritt erst einmal rückgängig machen, bevor das Ziel erreichbar ist.</string>
-    <string name="brain_cup_button">Braincup Bestenliste</string>
+    <string name="science_tower_of_hanoi_summary">Ein Standardmaß für Planung: Das Rätsel braucht Züge, die den Fortschritt erst einmal rückgängig machen, bevor das Ziel erreichbar ist.</string>
+    <string name="brain_cup_button">Braincup-Bestenliste</string>
     <string name="sponsors_title">Sponsoren</string>
     <string name="sponsors_subtitle">Unterstütze kostenlose Bildung für alle</string>
     <string name="sponsors_become">Sponsor werden</string>
@@ -382,7 +382,7 @@
     <string name="country_bahrain">Bahrain</string>
     <string name="country_bangladesh">Bangladesch</string>
     <string name="country_barbados">Barbados</string>
-    <string name="country_belarus">Weißrussland</string>
+    <string name="country_belarus">Belarus</string>
     <string name="country_belgium">Belgien</string>
     <string name="country_belize">Belize</string>
     <string name="country_benin">Benin</string>
@@ -419,7 +419,7 @@
     <string name="country_cuba">Kuba</string>
     <string name="country_curacao">Curaçao</string>
     <string name="country_cyprus">Zypern</string>
-    <string name="country_czech_republic">Tschechische Republik</string>
+    <string name="country_czech_republic">Tschechien</string>
     <string name="country_democratic_republic_of_the_congo">Demokratische Republik Kongo</string>
     <string name="country_denmark">Dänemark</string>
     <string name="country_djibouti">Dschibuti</string>
@@ -641,7 +641,7 @@
     <string name="accounts_name_label">Name</string>
     <string name="accounts_play_desc">In Play Games gespeichert</string>
     <string name="accounts_game_center_desc">In Game Center gespeichert</string>
-    <string name="accounts_local_desc">Auf diesem Gerät gespeichert. Weg, wenn du die App löschst.</string>
+    <string name="accounts_local_desc">Auf diesem Gerät gespeichert. Geht verloren, wenn du die App löschst.</string>
     <string name="normal_sudoku_difficulty_beginner">Anfänger</string>
     <string name="normal_sudoku_difficulty_easy">Einfach</string>
     <string name="normal_sudoku_difficulty_medium">Mittel</string>
@@ -662,7 +662,7 @@
     <string name="normal_chess_button">Normales Schach</string>
     <string name="normal_chess_title">Schach</string>
     <string name="normal_chess_mode_cpu">Gegen CPU spielen</string>
-    <string name="normal_chess_mode_human">Gegen Mensch spielen</string>
+    <string name="normal_chess_mode_human">Zu zweit spielen</string>
     <string name="normal_chess_mode_human_subtitle">Abwechselnd auf einem Gerät</string>
     <string name="normal_chess_difficulty">Schwierigkeit</string>
     <string name="normal_chess_difficulty_easy">Einfach</string>
@@ -674,8 +674,8 @@
     <string name="normal_chess_checkmate_black">Schachmatt. Schwarz gewinnt.</string>
     <string name="normal_chess_stalemate">Patt. Unentschieden.</string>
     <string name="normal_chess_draw_50">Unentschieden nach Fünfzig-Züge-Regel.</string>
-    <string name="normal_chess_draw_material">Unentschieden wegen unzureichendem Material.</string>
-    <string name="normal_chess_draw_repetition">Remis durch Stellungswiederholung.</string>
+    <string name="normal_chess_draw_material">Unentschieden wegen unzureichenden Materials.</string>
+    <string name="normal_chess_draw_repetition">Unentschieden durch Stellungswiederholung.</string>
     <string name="normal_chess_resign">Aufgeben</string>
     <string name="normal_chess_quit">Beenden</string>
     <string name="normal_chess_new_game">Neues Spiel</string>
@@ -732,14 +732,14 @@
     <string name="peg_solitaire_undo">Rückgängig</string>
     <string name="peg_solitaire_restart">Neustart</string>
     <string name="achievement_peg_solitaire_perfect">Stift-Meister</string>
-    <string name="achievement_peg_solitaire_perfect_desc">Beende englisches Solitär mit einem Stift in der Mitte</string>
+    <string name="achievement_peg_solitaire_perfect_desc">Löse das englische Solitär mit dem letzten Stift in der Mitte</string>
     <string name="achievement_checkmate_master">Matt-Meister</string>
     <string name="achievement_checkmate_master_desc">Löse alle 60 Mattaufgaben</string>
 
     <string name="reversi_button">Reversi</string>
     <string name="reversi_title">Reversi</string>
     <string name="reversi_mode_cpu">Gegen CPU spielen</string>
-    <string name="reversi_mode_human">Gegen Mensch spielen</string>
+    <string name="reversi_mode_human">Zu zweit spielen</string>
     <string name="reversi_mode_human_subtitle">Abwechselnd auf einem Gerät</string>
     <string name="reversi_howto">Schließe eine Reihe gegnerischer Steine zwischen zwei von deinen ein, um sie umzudrehen. Wer am Ende die meisten Steine hat, gewinnt.</string>
     <string name="reversi_difficulty">Schwierigkeit</string>
@@ -770,7 +770,7 @@
     <string name="checkers_button">Dame</string>
     <string name="checkers_title">Dame</string>
     <string name="checkers_mode_cpu">Gegen CPU spielen</string>
-    <string name="checkers_mode_human">Gegen Mensch spielen</string>
+    <string name="checkers_mode_human">Zu zweit spielen</string>
     <string name="checkers_mode_human_subtitle">Abwechselnd auf einem Gerät</string>
     <string name="checkers_howto">Zieh schräg nach vorn und überspring gegnerische Steine, um sie zu schlagen. Es gilt Schlagzwang. Auf der letzten Reihe wird dein Stein zur Dame und darf auch rückwärts ziehen.</string>
     <string name="checkers_difficulty">Schwierigkeit</string>
@@ -860,7 +860,7 @@
     <string name="flash_crowd_demo_title">Erkenne die größere Menge</string>
     <string name="flash_crowd_demo_glance">Auf jeder Seite blinken Punkte auf.</string>
     <string name="flash_crowd_demo_answer">Gelb hatte mehr.</string>
-    <string name="anomaly_demo_title">Finde das Besondere</string>
+    <string name="anomaly_demo_title">Finde den Ausreißer</string>
     <string name="anomaly_demo_color">Die haben dieselbe Form. Tippe auf die mit einer anderen Farbe.</string>
     <string name="anomaly_demo_shape">Die haben dieselbe Farbe. Tippe auf die mit einer anderen Form.</string>
     <string name="anomaly_demo_correct">Richtig. Das ist die Anomalie.</string>
@@ -896,7 +896,7 @@
     <string name="color_confusion_demo_caption_recover">Die Tinte ist immer die Antwort.</string>
     <string name="flock_demo_title">Folge dem mittleren Vogel</string>
     <string name="flock_demo_caption_middle">Nur der mittlere Vogel zählt.</string>
-    <string name="flock_demo_caption_agree">Manchmal fliegt der ganze Schwarm gleich.</string>
+    <string name="flock_demo_caption_agree">Manchmal fliegt der ganze Schwarm in dieselbe Richtung.</string>
     <string name="flock_demo_caption_trap">Dem Schwarm zu folgen ist die Falle.</string>
     <string name="flock_demo_caption_recover">Der mittlere Vogel ist immer die Antwort.</string>
     <string name="rail_yard_demo_title">Bring jeden Zug nach Hause</string>
@@ -909,9 +909,9 @@
     <string name="spot_the_new_demo_seen">Dieses hast du schon gesehen. Es hat eine Runde ausgesetzt, gilt aber weiterhin als gesehen.</string>
     <string name="spot_the_new_demo_correct">Richtig. Es kommt zu den bereits gesehenen hinzu.</string>
     <string name="game_prism_clear">Prisma räumen</string>
-    <string name="game_prism_clear_desc">Tausche passende Kacheln, um Reihen aus drei oder mehr zu räumen. Leere das ganze Spielfeld, um zu gewinnen.</string>
+    <string name="game_prism_clear_desc">Tausche passende Kacheln, um Reihen aus drei oder mehr abzuräumen. Leere das ganze Spielfeld, um zu gewinnen.</string>
     <string name="prism_clear_restart">Neustart</string>
-    <string name="prism_clear_stuck">Keine Züge mehr. Mache einen Zug rückgängig oder starte das Level neu.</string>
+    <string name="prism_clear_stuck">Keine Züge mehr. Mach einen Zug rückgängig oder starte das Level neu.</string>
     <string name="achievement_gold_prism_clear">Kristallklare Sicht</string>
     <string name="achievement_gold_prism_clear_desc">Gewinne die Goldmedaille in Prisma räumen</string>
     <string name="prism_clear_undo">Rückgängig</string>
@@ -923,7 +923,7 @@
     <string name="achievement_gold_missing_operators_desc">Gewinne die Goldmedaille in Fehlende Operatoren</string>
 
     <string name="game_bulls_and_cows">Bulls &amp; Cows</string>
-    <string name="game_bulls_and_cows_desc">Errate die geheime 4-stellige Zahl mit eindeutigen Ziffern. Bulls = richtige Ziffer an der richtigen Stelle. Cows = richtige Ziffer an der falschen Stelle.</string>
+    <string name="game_bulls_and_cows_desc">Errate die geheime 4-stellige Zahl aus lauter verschiedenen Ziffern. Bulls = richtige Ziffer an der richtigen Stelle. Cows = richtige Ziffer an der falschen Stelle.</string>
     <string name="bulls_and_cows_bulls">Bulls: %1$d</string>
     <string name="bulls_and_cows_cows">Cows: %1$d</string>
     <string name="bulls_and_cows_secret_was">Die Geheimzahl war %1$s</string>
@@ -932,13 +932,13 @@
     <string name="bulls_and_cows_demo_cow">Cow</string>
     <string name="bulls_and_cows_demo_miss">Daneben</string>
     <string name="bulls_and_cows_demo_step2">Bull = richtige Stelle.\nCow = richtige Ziffer, falsche Stelle.</string>
-    <string name="bulls_and_cows_demo_step3">Behalte den Bull.\nVerschiebe die Cow — sie wird zum Bull.</string>
+    <string name="bulls_and_cows_demo_step3">Behalte den Bull.\nVerschiebe die Cow - sie wird zum Bull.</string>
     <string name="achievement_gold_bulls_and_cows">Codeknacker</string>
     <string name="achievement_gold_bulls_and_cows_desc">Gewinne die Goldmedaille in Bulls &amp; Cows</string>
     <string name="finish_tries">Versuche: %1$s</string>
     <plurals name="finish_best_tries">
-        <item quantity="one">Bestes: %1$d Versuch</item>
-        <item quantity="other">Bestes: %1$d Versuche</item>
+        <item quantity="one">Rekord: %1$d Versuch</item>
+        <item quantity="other">Rekord: %1$d Versuche</item>
     </plurals>
     <string name="finish_new_best_tries">Neuer Bestwert!</string>
 
@@ -1008,7 +1008,7 @@
     <string name="iq_test_quit_message">Dein Fortschritt geht verloren. Der Test läuft auf Zeit und kann nicht pausiert und später fortgesetzt werden.</string>
     <string name="iq_test_result_title">Dein Ergebnis</string>
     <string name="iq_test_estimated_iq">Geschätzter IQ</string>
-    <string name="iq_test_percentile">Höher als %1$d% der Bevölkerung</string>
+    <string name="iq_test_percentile">Höher als bei %1$d% der Bevölkerung</string>
     <string name="iq_test_percentile_low">Im unteren Bereich, den dieser Test messen kann</string>
     <string name="iq_test_raw_score">%1$d von %2$d richtig</string>
     <string name="iq_test_duration">Beendet in %1$s</string>
@@ -1065,7 +1065,7 @@
     <string name="learn_topic_measurement">Messen</string>
     <string name="learn_topic_measurement_subtitle">Länge, Zeit, Masse &amp; Geschwindigkeit</string>
     <string name="learn_unit_measurement_length_title">Längen messen</string>
-    <string name="learn_unit_measurement_length_summary">Ein Lineal ab null ablesen, und in welchen Einheiten eine Länge zählt.</string>
+    <string name="learn_unit_measurement_length_summary">Ein Lineal ab null ablesen, und die Einheiten, in denen man Längen misst.</string>
     <string name="learn_measurement_length_ruler_title">Das Lineal ablesen</string>
     <string name="learn_measurement_length_ruler_summary">Bei null anlegen, am anderen Ende ablesen.</string>
     <string name="learn_measurement_length_ruler_s1_body">Ein Lineal ist in gleichen Schritten markiert. Eine Länge ist also die Anzahl dieser Schritte, die der Gegenstand überdeckt, plus den Rest eines angefangenen Schritts.</string>
@@ -1079,13 +1079,13 @@
     <string name="learn_measurement_length_ruler_s6_explanation">In jedem Zentimeter stecken zehn Millimeter, in drei Zentimetern also drei Zehner.</string>
     <string name="learn_measurement_length_units_title">Von Millimeter bis Kilometer</string>
     <string name="learn_measurement_length_units_summary">Größere Längen brauchen größere Einheiten.</string>
-    <string name="learn_measurement_length_units_s1_body">Jede Längeneinheit ist zehn, hundert oder tausend der nächstkleineren: zehn Millimeter ergeben einen Zentimeter, hundert Zentimeter einen Meter, tausend Meter einen Kilometer.</string>
+    <string name="learn_measurement_length_units_s1_body">Jede Längeneinheit besteht aus zehn, hundert oder tausend der nächstkleineren: zehn Millimeter ergeben einen Zentimeter, hundert Zentimeter einen Meter, tausend Meter einen Kilometer.</string>
     <string name="learn_measurement_length_units_s2_body">Von einer kleineren Einheit braucht es mehr, um dieselbe Länge zu decken. Eine Stufe hinunter wird also multipliziert.</string>
     <string name="learn_measurement_length_units_s3_question">Ein Band ist 3 m lang. Wie viele Zentimeter sind das?</string>
     <string name="learn_measurement_length_units_s3_explanation">Ein Meter sind hundert Zentimeter, drei Meter also drei dieser Hunderter.</string>
-    <string name="learn_measurement_length_units_s4_body">In die andere Richtung wird geteilt. Tausend Meter fassen sich zu einem Kilometer zusammen, und darum steht die Entfernung zum nächsten Ort in Kilometern.</string>
+    <string name="learn_measurement_length_units_s4_body">In die andere Richtung wird geteilt. Tausend Meter ergeben einen Kilometer, und darum steht die Entfernung zum nächsten Ort in Kilometern.</string>
     <string name="learn_measurement_length_units_s5_question">Auf einem Straßenschild stehen 2 km bis zur nächsten Stadt. Wie viele Meter sind das?</string>
-    <string name="learn_measurement_length_units_s5_explanation">Jeder Kilometer sind tausend Meter, zwei davon also zweitausend.</string>
+    <string name="learn_measurement_length_units_s5_explanation">Ein Kilometer sind tausend Meter, zwei davon also zweitausend.</string>
     <string name="learn_measurement_length_units_s6_question">Welche Einheit passt zur Entfernung zwischen zwei Städten?</string>
     <string name="learn_measurement_length_units_s6_explanation">Städte liegen tausende Meter auseinander, und genau dafür fasst der Kilometer sie zusammen.</string>
     <string name="learn_measurement_length_comparing_title">Längen vergleichen</string>
@@ -1107,7 +1107,7 @@
     <string name="learn_unit_measurement_length_q3_explanation">Eine Tür ist etwa zwei Meter hoch; in Zentimetern ginge der Wert in die Hunderter.</string>
     <string name="learn_unit_measurement_length_q4_prompt">Welche dieser Längen ist dasselbe wie 250 cm?</string>
     <string name="learn_unit_measurement_length_q4_explanation">Hundert Zentimeter auf den Meter, 250 davon sind also zweieinhalb.</string>
-    <string name="learn_unit_measurement_length_q5_explanation">Ein Meter kommt auf 100 cm, und achtzig bleibt darunter.</string>
+    <string name="learn_unit_measurement_length_q5_explanation">Ein Meter sind 100 cm, und achtzig bleibt darunter.</string>
     <string name="learn_unit_measurement_length_q6_explanation">Die Zahl ist bei allen vier gleich, also entscheidet die Einheit, und der Kilometer ist die größte.</string>
     <string name="learn_unit_measurement_time_title">Die Uhr lesen</string>
     <string name="learn_unit_measurement_time_summary">Beide Zeiger auf dem Zifferblatt, und wie lange etwas dauert.</string>
@@ -1116,7 +1116,7 @@
     <string name="learn_measurement_time_clock_s1_body">Eine Uhr hat zwei Zeiger. Der kleine zeigt auf die Stunde, und der große zählt die Minuten, die seitdem vergangen sind.</string>
     <string name="learn_measurement_time_clock_s2_body">Der große Zeiger braucht eine ganze Umdrehung für eine Stunde, und der kleine rückt in dieser Zeit zur nächsten Zahl weiter.</string>
     <string name="learn_measurement_time_clock_s3_explanation">Der große Zeiger steht senkrecht nach oben, also ist noch keine Minute vergangen.</string>
-    <string name="learn_measurement_time_clock_s4_body">Eine halbe Umdrehung des großen Zeigers sind dreißig Minuten, und so wird die Uhrzeit dann als Uhr dreißig gelesen.</string>
+    <string name="learn_measurement_time_clock_s4_body">Eine halbe Umdrehung des großen Zeigers sind dreißig Minuten, deshalb liest man dann erst die Stunde und dahinter dreißig.</string>
     <string name="learn_measurement_time_clock_s5_explanation">Der große Zeiger zeigt senkrecht nach unten, eine halbe Umdrehung von oben aus.</string>
     <string name="learn_measurement_time_clock_s6_question">Wie viele Minuten braucht der große Zeiger für eine ganze Runde?</string>
     <string name="learn_measurement_time_clock_s6_explanation">Eine ganze Umdrehung des großen Zeigers ist eine Stunde, und eine Stunde sind sechzig Minuten.</string>
@@ -1125,17 +1125,17 @@
     <string name="learn_measurement_time_quarters_s1_body">Eine Vierteldrehung des großen Zeigers sind fünfzehn Minuten, und er landet auf der 3.</string>
     <string name="learn_measurement_time_quarters_s2_body">Nach drei Vierteln steht der große Zeiger auf der 9. Das eine Viertel, das noch fehlt, zählt sich leichter als die drei vergangenen, darum heißt diese Zeit Viertel vor und trägt den Namen der kommenden Stunde.</string>
     <string name="learn_measurement_time_quarters_s3_explanation">Der große Zeiger hat ein Viertel der Runde geschafft, also sind fünfzehn Minuten vergangen.</string>
-    <string name="learn_measurement_time_quarters_s4_body">Jedes Viertel des Zifferblatts sind fünfzehn Minuten, und die vier zusammen ergeben die sechzig einer Stunde.</string>
-    <string name="learn_measurement_time_quarters_s5_explanation">Dem Zeiger fehlt ein Viertel bis nach oben, also nennt er die kommende Stunde, nicht die vergangene.</string>
+    <string name="learn_measurement_time_quarters_s4_body">Jedes Viertel des Zifferblatts entspricht fünfzehn Minuten, und die vier zusammen ergeben die sechzig einer Stunde.</string>
+    <string name="learn_measurement_time_quarters_s5_explanation">Dem Zeiger fehlt ein Viertel bis nach oben, also nennt die Uhrzeit die kommende Stunde, nicht die vergangene.</string>
     <string name="learn_measurement_time_quarters_s6_question">Wie viele Minuten sind eine Viertelstunde?</string>
     <string name="learn_measurement_time_quarters_s6_explanation">Sechzig Minuten auf vier gleiche Viertel verteilt.</string>
     <string name="learn_measurement_time_how_long_title">Wie lange dauert das?</string>
     <string name="learn_measurement_time_how_long_summary">Sekunden in Minuten, Minuten in Stunden.</string>
     <string name="learn_measurement_time_how_long_s1_body">Die Zeit steigt nicht in Zehnerschritten. Sechzig Sekunden ergeben eine Minute, sechzig Minuten eine Stunde und vierundzwanzig Stunden einen Tag.</string>
-    <string name="learn_measurement_time_how_long_s2_body">Wie lange etwas dauert, wird weitergezählt statt abgezogen. Ein Zeiger, der von Minute 10 bis Minute 45 wandert, legt 35 davon zurück.</string>
+    <string name="learn_measurement_time_how_long_s2_body">Wie lange etwas dauert, findest du durch Weiterzählen statt durch Abziehen. Ein Zeiger, der von Minute 10 bis Minute 45 wandert, legt 35 Minuten zurück.</string>
     <string name="learn_measurement_time_how_long_s3_question">Ein Film beginnt bei Minute 20 und endet bei Minute 50. Wie viele Minuten dauert er?</string>
-    <string name="learn_measurement_time_how_long_s3_explanation">Von zwanzig bis fünfzig weiterzuzählen ist die Spanne, die der Film füllt.</string>
-    <string name="learn_measurement_time_how_long_s4_body">Eine große Einheit in eine kleine zu verwandeln multipliziert: zwei Stunden sind zweimal sechzig Minuten.</string>
+    <string name="learn_measurement_time_how_long_s3_explanation">Zähl von zwanzig bis fünfzig weiter: So lange dauert der Film.</string>
+    <string name="learn_measurement_time_how_long_s4_body">Von einer großen Einheit zu einer kleinen wird multipliziert: zwei Stunden sind zweimal sechzig Minuten.</string>
     <string name="learn_measurement_time_how_long_s5_explanation">Jede Stunde bringt weitere sechzig Minuten, und drei Sechziger ergeben hundertachtzig.</string>
     <string name="learn_measurement_time_how_long_s6_explanation">Ein Tag sind vierundzwanzig Stunden, und zwei Tage das Doppelte davon.</string>
     <string name="learn_unit_measurement_time_q1_explanation">Der große Zeiger steht noch ganz oben, also steht die Stunde für sich allein.</string>
@@ -1144,10 +1144,10 @@
     <string name="learn_unit_measurement_time_q3_explanation">Eine halbe Stunde ist die Hälfte der sechzig Minuten, die eine Stunde hat.</string>
     <string name="learn_unit_measurement_time_q4_explanation">Jede Stunde bringt weitere sechzig Minuten, vier Stunden also vier davon.</string>
     <string name="learn_unit_measurement_time_q5_prompt">Der Unterricht läuft von Minute 15 bis Minute 55. Wie viele Minuten sind das?</string>
-    <string name="learn_unit_measurement_time_q5_explanation">Von fünfzehn bis fünfundfünfzig weiterzuzählen ist die Spanne, die der Unterricht füllt.</string>
-    <string name="learn_unit_measurement_time_q6_explanation">Jeder Tag sind vierundzwanzig Stunden, drei Tage also dreimal so viel.</string>
+    <string name="learn_unit_measurement_time_q5_explanation">Zähl von fünfzehn bis fünfundfünfzig weiter: So lange dauert der Unterricht.</string>
+    <string name="learn_unit_measurement_time_q6_explanation">Ein Tag hat vierundzwanzig Stunden, drei Tage also dreimal so viel.</string>
     <string name="learn_unit_measurement_money_title">Geld und Rückgeld</string>
-    <string name="learn_unit_measurement_money_summary">Münzen nach Wert zählen, und für das Rückgeld weiterzählen.</string>
+    <string name="learn_unit_measurement_money_summary">Münzen nach ihrem Wert zählen und für das Rückgeld weiterzählen.</string>
     <string name="learn_measurement_money_coins_title">Münzen zählen</string>
     <string name="learn_measurement_money_coins_summary">Zähl den Wert, nicht die Münzen.</string>
     <string name="learn_measurement_money_coins_s1_body">Münzen sind nicht alle gleich viel wert, also wird eine Handvoll nach ihrem Wert gezählt und nicht danach, wie viele Stücke es sind.</string>
@@ -1160,45 +1160,45 @@
     <string name="learn_measurement_money_coins_s6_explanation">Zwanzig und zwanzig und zehn ergeben fünfzig, und dafür gibt es genau eine Münze.</string>
     <string name="learn_measurement_money_euros_title">Cent und Euro</string>
     <string name="learn_measurement_money_euros_summary">Hundert Cent ergeben einen Euro.</string>
-    <string name="learn_measurement_money_euros_s1_body">Hundert Cent fassen sich zu einem Euro zusammen, genau wie hundert Zentimeter zu einem Meter.</string>
+    <string name="learn_measurement_money_euros_s1_body">Hundert Cent ergeben einen Euro, genau wie hundert Zentimeter einen Meter ergeben.</string>
     <string name="learn_measurement_money_euros_s2_body">Einen Euro kann man auf mehrere Arten legen: zwei Münzen zu fünfzig, fünf zu zwanzig oder zehn zu zehn ergeben dieselben hundert Cent.</string>
-    <string name="learn_measurement_money_euros_s3_explanation">Jeder Euro sind hundert Cent, zwei Euro also zwei dieser Hunderter.</string>
+    <string name="learn_measurement_money_euros_s3_explanation">Ein Euro sind hundert Cent, zwei Euro also zwei dieser Hunderter.</string>
     <string name="learn_measurement_money_euros_s4_body">In die andere Richtung wird aus je hundert Cent ein Euro, und was übrig bleibt, bleibt in Cent stehen.</string>
     <string name="learn_measurement_money_euros_s5_question">Wie viel sind 175 Cent, in Euro und Cent geschrieben?</string>
-    <string name="learn_measurement_money_euros_s5_explanation">Hundert der Cent ergeben den Euro, und die übrigen fünfundsiebzig bleiben Cent.</string>
+    <string name="learn_measurement_money_euros_s5_explanation">Hundert Cent ergeben den Euro, und die übrigen fünfundsiebzig bleiben Cent.</string>
     <string name="learn_measurement_money_euros_s6_question">Was davon ist dasselbe wie 3 Euro?</string>
     <string name="learn_measurement_money_euros_s6_explanation">Jeder Euro ist hundert Cent wert, drei davon also dreihundert.</string>
     <string name="learn_measurement_money_change_title">Das Rückgeld ausrechnen</string>
     <string name="learn_measurement_money_change_summary">Vom Preis aus weiterzählen.</string>
     <string name="learn_measurement_money_change_s1_body">Das Rückgeld ist der Abstand zwischen dem Preis und dem, was du hingelegt hast. Vom Preis aus weiterzuzählen ist leichter, als eine Zahl von der anderen abzuziehen.</string>
     <string name="learn_measurement_money_change_s2_l1">Von 35 bis 40 weiterzählen: das sind fünf Cent.</string>
-    <string name="learn_measurement_money_change_s2_l2">Von 40 bis 50 sind es zehn mehr.</string>
+    <string name="learn_measurement_money_change_s2_l2">Von 40 bis 50 kommen zehn dazu.</string>
     <string name="learn_measurement_money_change_s2_l3">Fünf und zehn zusammen ergeben fünfzehn.</string>
     <string name="learn_measurement_money_change_s3_question">Du hast 40c und das Spielzeug kostet 65c. Wie viel fehlt dir noch?</string>
-    <string name="learn_measurement_money_change_s3_explanation">Von 40 bis 65 weiterzuzählen ist die Lücke, die noch zu füllen ist.</string>
+    <string name="learn_measurement_money_change_s3_explanation">Zähl von 40 bis 65 weiter, dann hast du den Betrag, der noch fehlt.</string>
     <string name="learn_measurement_money_change_s4_body">Dasselbe Zählen klappt, egal was du hinlegst. Von 65 bis 100 sind es 35, ein ganzer Euro lässt also 35c Rückgeld übrig.</string>
     <string name="learn_measurement_money_change_s5_question">Ein Bleistift kostet 45c und du bezahlst mit 100c. Wie viele Cent ist das Rückgeld?</string>
-    <string name="learn_measurement_money_change_s5_explanation">Von 45 bis 100 weiterzuzählen füllt die Lücke, die das Rückgeld decken muss.</string>
-    <string name="learn_measurement_money_change_s6_question">Du kaufst zwei Sticker zu 20c mit 50c. Wie viel Rückgeld gibt es?</string>
-    <string name="learn_measurement_money_change_s6_explanation">Die zwei Sticker kommen zusammen auf vierzig, und von vierzig bis fünfzig bleiben zehn.</string>
+    <string name="learn_measurement_money_change_s5_explanation">Zähl von 45 bis 100 weiter: Genau diese Lücke ist das Rückgeld.</string>
+    <string name="learn_measurement_money_change_s6_question">Du kaufst zwei Sticker zu je 20c und bezahlst mit 50c. Wie viel Rückgeld gibt es?</string>
+    <string name="learn_measurement_money_change_s6_explanation">Die zwei Sticker kosten zusammen vierzig, und von vierzig bis fünfzig bleiben zehn.</string>
     <string name="learn_unit_measurement_money_q1_explanation">Zwanzig, vierzig, dann fünfundvierzig mit der kleinen Münze.</string>
-    <string name="learn_unit_measurement_money_q2_explanation">Hundert Cent auf den Euro, vier Euro kommen also auf vierhundert.</string>
-    <string name="learn_unit_measurement_money_q3_prompt">Du bezahlst 50c für einen Bleistift zu 30c. Wie viel Rückgeld bekommst du?</string>
-    <string name="learn_unit_measurement_money_q3_explanation">Vom Preis bis zu den fünfzig weiterzuzählen lässt zwanzig übrig.</string>
+    <string name="learn_unit_measurement_money_q2_explanation">Hundert Cent auf den Euro, vier Euro sind also vierhundert.</string>
+    <string name="learn_unit_measurement_money_q3_prompt">Du bezahlst einen Bleistift für 30c mit 50c. Wie viel Rückgeld bekommst du?</string>
+    <string name="learn_unit_measurement_money_q3_explanation">Zähl vom Preis bis fünfzig weiter: Es bleiben zwanzig übrig.</string>
     <string name="learn_unit_measurement_money_q4_prompt">Was davon ist dasselbe wie 250 Cent?</string>
     <string name="learn_unit_measurement_money_q4_explanation">Zwei Hunderter ergeben die zwei Euro, und fünfzig Cent bleiben übrig.</string>
     <string name="learn_unit_measurement_money_q5_prompt">Welche einzelne Münze ist so viel wert wie diese zwei zusammen?</string>
     <string name="learn_unit_measurement_money_q5_explanation">Zwei Zehner sind zwanzig, und die Zwanzig-Cent-Münze schafft das allein.</string>
     <string name="learn_unit_measurement_money_q6_prompt">Eine Karte kostet 85c. Wie viele Cent fehlen dir noch, wenn du 60c hast?</string>
-    <string name="learn_unit_measurement_money_q6_explanation">Von sechzig bis fünfundachtzig weiterzuzählen ist genau das, was noch fehlt.</string>
+    <string name="learn_unit_measurement_money_q6_explanation">Zähl von sechzig bis fünfundachtzig weiter: Genau so viel fehlt noch.</string>
     <string name="learn_unit_measurement_mass_title">Masse und Volumen</string>
     <string name="learn_unit_measurement_mass_summary">Waage und Messbecher ablesen, in Gramm und Millilitern.</string>
     <string name="learn_measurement_mass_scales_title">Die Waage ablesen</string>
     <string name="learn_measurement_mass_scales_summary">Finde heraus, was ein Strich wert ist.</string>
-    <string name="learn_measurement_mass_scales_s1_body">Eine Waage ist nicht in einzelnen Einheiten markiert. Rechne erst aus, was ein Schritt zwischen den Zahlen wert ist, bevor du etwas abliest.</string>
+    <string name="learn_measurement_mass_scales_s1_body">Eine Waage hat nicht für jede einzelne Einheit einen Strich. Rechne erst aus, was ein Schritt zwischen den Zahlen wert ist, bevor du etwas abliest.</string>
     <string name="learn_measurement_mass_scales_s2_body">Zähl die Striche auf der ganzen Runde und teil den höchsten Wert auf sie auf. Vier Striche auf ein Kilogramm heißt: jeder Strich ist 250 g wert.</string>
     <string name="learn_measurement_mass_scales_s3_explanation">Der Zeiger steht auf dem Strich genau zwischen der 400 und der 600.</string>
-    <string name="learn_measurement_mass_scales_s4_body">Tausend Gramm fassen sich zu einem Kilogramm zusammen, also wiegt man Schweres in Kilogramm und Leichtes in Gramm.</string>
+    <string name="learn_measurement_mass_scales_s4_body">Tausend Gramm ergeben ein Kilogramm, also wiegt man Schweres in Kilogramm und Leichtes in Gramm.</string>
     <string name="learn_measurement_mass_scales_s5_question">Diese Waage zeigt Gramm an. Wie viele Gramm zeigt der Zeiger?</string>
     <string name="learn_measurement_mass_scales_s5_explanation">Die Zahlen springen um 200 g, und ein kleiner Strich dazwischen sind weitere hundert.</string>
     <string name="learn_measurement_mass_scales_s6_question">Ein Paket wiegt 2 kg. Wie viele Gramm sind das?</string>
@@ -1211,14 +1211,14 @@
     <string name="learn_measurement_capacity_jugs_s4_body">Tausend Milliliter füllen einen Liter, dieselben tausend, die aus Gramm Kilogramm machen.</string>
     <string name="learn_measurement_capacity_jugs_s5_question">Wie viele Milliliter sind in diesem Messbecher?</string>
     <string name="learn_measurement_capacity_jugs_s5_explanation">Der Messbecher ist alle 200 ml beziffert, und der Stand liegt einen kleinen Strich hinter 800.</string>
-    <string name="learn_measurement_capacity_jugs_s6_explanation">Ein Liter sind tausend Milliliter, und die Hälfte bringt fünfhundert dazu.</string>
+    <string name="learn_measurement_capacity_jugs_s6_explanation">Ein Liter sind tausend Milliliter, und der halbe Liter bringt fünfhundert dazu.</string>
     <string name="learn_measurement_mass_compare_title">Vergleichen und addieren</string>
     <string name="learn_measurement_mass_compare_summary">Erst dieselbe Einheit, dann abwägen.</string>
     <string name="learn_measurement_mass_compare_s1_body">Zwei Mengen lassen sich erst vergleichen, wenn sie in derselben Einheit stehen. 800 g und 1 kg liegen gar nicht nah beieinander, bis das Kilogramm als 1000 g geschrieben ist.</string>
     <string name="learn_measurement_mass_compare_s2_explanation">Ein Kilogramm sind 1000 g, und das schlägt 800, sobald beide in Gramm gezählt werden.</string>
     <string name="learn_measurement_mass_compare_s3_body">Ein halbes Kilogramm sind 500 g und ein Viertel 250 g, denn tausend lässt sich teilen wie jede andere Zahl.</string>
     <string name="learn_measurement_mass_compare_s4_question">Zwei Dosen wiegen je 400 g. Wie viele Gramm wiegen sie zusammen?</string>
-    <string name="learn_measurement_mass_compare_s4_explanation">Zwei Dosen mit derselben Masse ergeben diese Masse verdoppelt.</string>
+    <string name="learn_measurement_mass_compare_s4_explanation">Zwei gleich schwere Dosen wiegen zusammen doppelt so viel wie eine.</string>
     <string name="learn_measurement_mass_compare_s5_question">In einem Messbecher sind 300 ml und in einem anderen 450 ml. Wie viel ist das zusammen?</string>
     <string name="learn_measurement_mass_compare_s5_explanation">In ein Gefäß gegossen addieren sich die zwei Mengen einfach.</string>
     <string name="learn_measurement_mass_compare_s6_explanation">Ein Liter sind 1000 ml, mehr als alle anderen, sobald alle in Millilitern stehen.</string>
@@ -1228,25 +1228,25 @@
     <string name="learn_unit_measurement_mass_q4_prompt">Welche Einheit passt zur Masse eines Apfels?</string>
     <string name="learn_unit_measurement_mass_q4_explanation">Ein Apfel sind ein paar hundert Gramm; Milliliter und Liter messen Flüssigkeit.</string>
     <string name="learn_unit_measurement_mass_q5_explanation">Ein Kilogramm hört bei 1000 g auf, und 1200 geht darüber hinaus.</string>
-    <string name="learn_unit_measurement_mass_q6_explanation">Jeder Liter sind tausend Milliliter, zwei Liter also zweitausend davon.</string>
+    <string name="learn_unit_measurement_mass_q6_explanation">Ein Liter sind tausend Milliliter, zwei Liter also zweitausend davon.</string>
     <string name="learn_unit_measurement_metric_title">Metrische Einheiten</string>
-    <string name="learn_unit_measurement_metric_summary">Jede Umrechnung ist ein Mal oder Geteilt durch eine Zehnerpotenz.</string>
+    <string name="learn_unit_measurement_metric_summary">Bei jeder Umrechnung wird mit einer Zehnerpotenz multipliziert oder durch sie geteilt.</string>
     <string name="learn_measurement_metric_ladder_title">Die Zehnerleiter</string>
     <string name="learn_measurement_metric_ladder_summary">Ein System, drei Größen.</string>
-    <string name="learn_measurement_metric_ladder_s1_body">Metrische Einheiten sind auf Zehnern gebaut, also ist eine Umrechnung immer ein Mal oder Geteilt durch 10, 100, 1000 oder eine andere Zehnerpotenz.</string>
+    <string name="learn_measurement_metric_ladder_s1_body">Metrische Einheiten bauen auf der Zehn auf, also wird beim Umrechnen immer mit 10, 100, 1000 oder einer anderen Zehnerpotenz multipliziert oder durch sie geteilt.</string>
     <string name="learn_measurement_metric_ladder_s2_body">Die Vorsilbe sagt, wo auf der Leiter eine Einheit sitzt. Milli ist ein Tausendstel, Zenti ein Hundertstel und Kilo ist tausend.</string>
     <string name="learn_measurement_metric_ladder_s3_explanation">Milli ist ein Tausendstel, der kleinste Schritt, den eine dieser Vorsilben nennt.</string>
-    <string name="learn_measurement_metric_ladder_s4_body">Länge, Masse und Volumen teilen sich dieselbe Leiter, also deckt ein Satz Fakten alle drei ab: tausend Meter in einem Kilometer, tausend Gramm in einem Kilogramm, tausend Milliliter in einem Liter.</string>
+    <string name="learn_measurement_metric_ladder_s4_body">Für Länge, Masse und Volumen gilt dieselbe Leiter, also musst du sie dir nur einmal merken: tausend Meter in einem Kilometer, tausend Gramm in einem Kilogramm, tausend Milliliter in einem Liter.</string>
     <string name="learn_measurement_metric_ladder_s5_explanation">Ein Zentimeter ist ein Hundertstel Meter, also bringt jeder Meter weitere hundert.</string>
     <string name="learn_measurement_metric_ladder_s6_question">Was davon ist dasselbe wie 1500 g?</string>
-    <string name="learn_measurement_metric_ladder_s6_explanation">Tausend der Gramm ergeben das Kilogramm, und die restlichen fünfhundert sind ein halbes weiteres.</string>
+    <string name="learn_measurement_metric_ladder_s6_explanation">Tausend Gramm ergeben ein Kilogramm, und die restlichen fünfhundert sind noch ein halbes.</string>
     <string name="learn_measurement_metric_converting_title">In welche Richtung</string>
     <string name="learn_measurement_metric_converting_summary">Kleinere Einheit, mehr davon.</string>
     <string name="learn_measurement_metric_converting_s1_body">Die Falle ist nicht die Zahl, sondern die Richtung. Zu einer kleineren Einheit hin kommt immer eine größere Anzahl heraus, zu einer größeren Einheit hin immer eine kleinere.</string>
     <string name="learn_measurement_metric_converting_s2_l1">Ein Kilometer sind tausend Meter.</string>
     <string name="learn_measurement_metric_converting_s2_l2">Die Frage ist also, wie viele Tausender in der Strecke stecken.</string>
     <string name="learn_measurement_metric_converting_s3_explanation">Kilogramm ist die größere Einheit, also muss die Anzahl kleiner herauskommen: durch tausend teilen.</string>
-    <string name="learn_measurement_metric_converting_s4_body">Eine Umrechnung über zwei Stufen sind zwei Sprossen auf einmal: zehn Millimeter auf den Zentimeter und hundert Zentimeter auf den Meter ergeben tausend Millimeter auf den Meter.</string>
+    <string name="learn_measurement_metric_converting_s4_body">Eine Umrechnung über zwei Stufen nimmt zwei Sprossen auf einmal: zehn Millimeter auf den Zentimeter und hundert Zentimeter auf den Meter ergeben tausend Millimeter auf den Meter.</string>
     <string name="learn_measurement_metric_converting_s5_question">Wie viele Millimeter stecken in 2 m?</string>
     <string name="learn_measurement_metric_converting_s5_explanation">In jedem Meter stecken tausend Millimeter, in zwei Metern also zweitausend.</string>
     <string name="learn_measurement_metric_converting_s6_question">Welche Umrechnung teilt, statt zu multiplizieren?</string>
@@ -1255,7 +1255,7 @@
     <string name="learn_measurement_metric_decimals_summary">Das Komma wandert, die Menge nicht.</string>
     <string name="learn_measurement_metric_decimals_s1_body">Mal zehn schiebt jede Ziffer eine Stelle hoch, also sieht es aus, als würde das Komma wandern. Die Menge hat sich nicht geändert, nur die Einheit, die sie zählt.</string>
     <string name="learn_measurement_metric_decimals_s2_explanation">Tausend Gramm auf das Kilogramm schieben jede Ziffer drei Stellen hoch.</string>
-    <string name="learn_measurement_metric_decimals_s3_body">Teilen läuft rückwärts. Aus 750 g werden 0.75 kg, denn drei Viertel von tausend sind drei Viertel von eins.</string>
+    <string name="learn_measurement_metric_decimals_s3_body">Beim Teilen geht es rückwärts. Aus 750 g werden 0.75 kg, denn drei Viertel von tausend sind drei Viertel von eins.</string>
     <string name="learn_measurement_metric_decimals_s4_explanation">Vier Zehntel der tausend Gramm, die ein Kilogramm hat.</string>
     <string name="learn_measurement_metric_decimals_s5_question">Was davon ist dasselbe wie 0.25 l?</string>
     <string name="learn_measurement_metric_decimals_s5_explanation">Ein Liter hat tausend Milliliter, und 0.25 ist ein Viertel davon.</string>
@@ -1273,7 +1273,7 @@
     <string name="learn_unit_measurement_speed_summary">Strecke in gleichen Zeitschritten, und die drei, die zusammenhängen.</string>
     <string name="learn_measurement_speed_rate_title">Strecke pro Stunde</string>
     <string name="learn_measurement_speed_rate_summary">Geschwindigkeit ist Strecke in einer Zeiteinheit.</string>
-    <string name="learn_measurement_speed_rate_s1_body">Die Geschwindigkeit sagt, wie viel Strecke in einer Zeiteinheit zurückgelegt wird. Ein Auto mit 60 km/h legt für jede Stunde, die es weiterfährt, weitere 60 km zu.</string>
+    <string name="learn_measurement_speed_rate_s1_body">Die Geschwindigkeit sagt, wie viel Strecke in einer Zeiteinheit zurückgelegt wird. Ein Auto mit 60 km/h legt in jeder Stunde, die es weiterfährt, weitere 60 km zurück.</string>
     <string name="learn_measurement_speed_rate_s2_body">Gleiche Schritte heißen gleichbleibende Geschwindigkeit. Sind die Schritte ungleich, ist Strecke durch Zeit trotzdem eine Geschwindigkeit: die durchschnittliche.</string>
     <string name="learn_measurement_speed_rate_s3_question">Ein Radfahrer fährt 15 km pro Stunde. Wie viele Kilometer sind das in 4 Stunden?</string>
     <string name="learn_measurement_speed_rate_s3_explanation">Jede Stunde bringt weitere 15 km, vier Stunden also vier davon.</string>
@@ -1281,7 +1281,7 @@
     <string name="learn_measurement_speed_rate_s5_question">Ein Zug fährt 90 km/h. Wie weit kommt er in 4 Stunden?</string>
     <string name="learn_measurement_speed_rate_s5_explanation">Jede Stunde bringt weitere 90 km, und vier davon bringen viermal so viel.</string>
     <string name="learn_measurement_speed_rate_s6_question">Ein Auto fährt 80 km/h. Wie viele Stunden braucht es für 240 km?</string>
-    <string name="learn_measurement_speed_rate_s6_explanation">Jede Stunde frisst 80 km von den 240 weg, und drei davon schaffen die ganze Strecke.</string>
+    <string name="learn_measurement_speed_rate_s6_explanation">Jede Stunde nimmt 80 km von den 240 weg, und nach dreien ist die ganze Strecke geschafft.</string>
     <string name="learn_measurement_speed_formula_title">Die drei, die zusammenhängen</string>
     <string name="learn_measurement_speed_formula_summary">Geschwindigkeit ist Strecke geteilt durch Zeit.</string>
     <string name="learn_measurement_speed_formula_s1_body">Geschwindigkeit, Strecke und Zeit sind ein Zusammenhang in drei Schreibweisen, mit s für die Geschwindigkeit, d für die Strecke und t für die Zeit. Kennst du zwei davon, folgt die dritte.</string>
@@ -1301,9 +1301,9 @@
     <string name="learn_measurement_speed_units_s3_question">Ein Auto fährt 100 m in 5 s. Wie hoch ist seine Geschwindigkeit?</string>
     <string name="learn_measurement_speed_units_s3_explanation">Die Meter auf die Sekunden verteilt ergibt die Meter, die in jeder einzelnen zurückgelegt werden.</string>
     <string name="learn_measurement_speed_units_s4_body">Von km/h zu m/s sind zwei Umrechnungen auf einmal: tausend Meter nach oben und dreitausendsechshundert Sekunden nach unten.</string>
-    <string name="learn_measurement_speed_units_s5_explanation">Zehn Meter pro Sekunde ergeben 36 km/h, sobald die Einheiten passen, und liegen damit vor dreißig.</string>
+    <string name="learn_measurement_speed_units_s5_explanation">Zehn Meter pro Sekunde ergeben 36 km/h, sobald die Einheiten passen, und das ist mehr als dreißig.</string>
     <string name="learn_measurement_speed_units_s6_question">Ein Wanderer hält 5 km/h über 3 Stunden. Wie viele Kilometer sind das?</string>
-    <string name="learn_measurement_speed_units_s6_explanation">Jede Stunde legt weitere fünf Kilometer auf die Gesamtstrecke.</string>
+    <string name="learn_measurement_speed_units_s6_explanation">Jede Stunde kommen weitere fünf Kilometer dazu.</string>
     <string name="learn_unit_measurement_speed_q1_prompt">Ein Radfahrer hält 20 km/h. Wie lange dauern 60 km?</string>
     <string name="learn_unit_measurement_speed_q1_explanation">Jede Stunde schafft 20 km, und drei davon schaffen die 60.</string>
     <string name="learn_unit_measurement_speed_q2_prompt">Was davon ergibt die Strecke?</string>
@@ -1312,9 +1312,9 @@
     <string name="learn_unit_measurement_speed_q3_explanation">Die ganze Strecke gleichmäßig auf die vier Stunden verteilt.</string>
     <string name="learn_unit_measurement_speed_q4_prompt">Was davon ist eine Geschwindigkeit?</string>
     <string name="learn_unit_measurement_speed_q4_explanation">Eine Geschwindigkeit nennt Strecke und Zeit zusammen; die anderen drei nennen nur eines von beiden.</string>
-    <string name="learn_unit_measurement_speed_q5_explanation">Zwanzig Meter pro Sekunde ergeben 72 km/h und liegen damit vor den sechzig.</string>
+    <string name="learn_unit_measurement_speed_q5_explanation">Zwanzig Meter pro Sekunde ergeben 72 km/h, und das ist mehr als sechzig.</string>
     <string name="learn_unit_measurement_speed_q6_prompt">Ein Wanderer legt 6 km in 90 Minuten zurück. Wie viele Kilometer pro Stunde sind das?</string>
-    <string name="learn_unit_measurement_speed_q6_explanation">Neunzig Minuten sind eineinhalb Stunden, also teilen sich die sechs Kilometer auf eineinhalb auf.</string>
+    <string name="learn_unit_measurement_speed_q6_explanation">Neunzig Minuten sind eineinhalb Stunden, also werden die sechs Kilometer durch eineinhalb geteilt.</string>
     <string name="learn_opt_unit_millimetres">Millimeter</string>
     <string name="learn_opt_unit_centimetres">Zentimeter</string>
     <string name="learn_opt_unit_metres">Meter</string>
@@ -1344,12 +1344,12 @@
     <string name="learn_t_millilitres_in_litres">Eine Flasche fasst %1$s Liter. Wie viele Milliliter sind das?</string>
     <string name="learn_shared_which_these_longest">Was davon ist am längsten?</string>
     <string name="learn_shared_which_faster">Was davon ist schneller?</string>
-    <string name="learn_shared_what_time_is_this">Wie spät ist es hier?</string>
+    <string name="learn_shared_what_time_is_this">Wie spät ist es?</string>
     <string name="learn_shared_how_much_altogether">Wie viel ist das zusammen?</string>
     <string name="learn_shared_what_does_scale_read">Was zeigt diese Waage an?</string>
     <string name="learn_shared_how_much_in_jug">Wie viel Flüssigkeit ist in diesem Messbecher?</string>
     <string name="learn_rulesguide_units_title">Einheiten</string>
-    <string name="learn_rulesguide_units_blurb">Was sich in was umrechnet, für den Moment, in dem du nicht mehr weißt, in welche Richtung es geht.</string>
+    <string name="learn_rulesguide_units_blurb">Was in was umgerechnet wird, falls du mal nicht mehr weißt, in welche Richtung es geht.</string>
     <string name="learn_rule_mm_cm_meaning">Zehn Millimeter in jedem Zentimeter</string>
     <string name="learn_rule_cm_m_meaning">Hundert Zentimeter in jedem Meter</string>
     <string name="learn_rule_m_km_meaning">Tausend Meter in jedem Kilometer</string>
@@ -1412,10 +1412,10 @@
     <string name="learn_unit_algebra_linear_equations_title">Lineare Gleichungen</string>
     <string name="learn_unit_algebra_linear_equations_summary">Mach Schritt für Schritt rückgängig, was mit x gemacht wurde.</string>
     <string name="learn_algebra_equations_balance_title">Die Waage im Gleichgewicht halten</string>
-    <string name="learn_algebra_equations_balance_summary">Was von einer Waagschale geht, geht auch von der anderen.</string>
+    <string name="learn_algebra_equations_balance_summary">Was du von einer Waagschale nimmst, nimmst du auch von der anderen.</string>
     <string name="learn_algebra_equations_balance_s1_body">Eine Gleichung ist eine Waage im Gleichgewicht. Die linke Waagschale trägt x und 4 Einer, die rechte trägt 9, und was x auch wiegt, die zwei Seiten stimmen überein.</string>
     <string name="learn_algebra_equations_balance_s2_body">Nimm 4 von beiden Waagschalen, und sie bleibt im Gleichgewicht. Jetzt steht x allein, und die andere Waagschale sagt, was es wiegt.</string>
-    <string name="learn_algebra_equations_balance_s3_question">x + 6 = 10. Was muss von beiden Waagschalen, damit x allein bleibt?</string>
+    <string name="learn_algebra_equations_balance_s3_question">x + 6 = 10. Was muss von beiden Waagschalen weg, damit x allein bleibt?</string>
     <string name="learn_algebra_equations_balance_s3_explanation">Die 6 teilt sich die Waagschale mit x, also muss die 6 weg.</string>
     <string name="learn_algebra_equations_balance_s4_body">Multiplizieren wird durch Dividieren rückgängig gemacht. Drei gleiche x halten 12 die Waage, also hält eines davon ein Drittel davon.</string>
     <string name="learn_algebra_equations_balance_s5_explanation">Die 12 teilt sich gleichmäßig auf die drei x auf, also ist jedes 4 wert.</string>
@@ -1423,16 +1423,16 @@
     <string name="learn_algebra_equations_twostep_title">Zwei Schritte, der Reihe nach</string>
     <string name="learn_algebra_equations_twostep_summary">Mach das Plus vor dem Mal rückgängig.</string>
     <string name="learn_algebra_equations_twostep_s1_body">Wenn zwei Dinge mit x gemacht wurden, mach sie in umgekehrter Reihenfolge rückgängig. Das Plus geht zuerst weg und das Mal zuletzt.</string>
-    <string name="learn_algebra_equations_twostep_s2_body">Fünf von beiden Waagschalen, und vier x halten 12 die Waage. Übrig bleibt eine Gleichung mit einem Schritt.</string>
-    <string name="learn_algebra_equations_twostep_s3_explanation">Die 12 teilt sich auf vier auf, also ist jedes x 3 wert.</string>
+    <string name="learn_algebra_equations_twostep_s2_body">Nimm fünf von beiden Waagschalen weg, und vier x halten 12 die Waage. Übrig bleibt eine Gleichung mit einem Schritt.</string>
+    <string name="learn_algebra_equations_twostep_s3_explanation">Die 12 teilt sich auf vier x auf, also ist jedes x 3 wert.</string>
     <string name="learn_algebra_equations_twostep_s4_body">Zuerst zu teilen würde auch die 5 teilen, und die 5 wurde nie mit etwas multipliziert. Deshalb geht das Plus zuerst weg.</string>
-    <string name="learn_algebra_equations_twostep_s5_explanation">Zwei weg lässt 20 übrig, und 20 auf fünf x aufgeteilt sind 4 für jedes.</string>
+    <string name="learn_algebra_equations_twostep_s5_explanation">Zwei weg ergibt 20, und 20 auf fünf x aufgeteilt sind 4 für jedes.</string>
     <string name="learn_algebra_equations_twostep_s6_explanation">Drei x-Blöcke und zwei Einer liegen links, und vierzehn liegen rechts.</string>
     <string name="learn_algebra_equations_bothsides_title">Buchstaben auf beiden Seiten</string>
     <string name="learn_algebra_equations_bothsides_summary">Sammle die x zuerst auf einer Waagschale.</string>
     <string name="learn_algebra_equations_bothsides_s1_body">Wenn x auf beiden Waagschalen liegt, nimm die kleinere Anzahl x von beiden weg. Hier gehen zwei weg, und links bleiben drei.</string>
     <string name="learn_algebra_equations_bothsides_s2_body">Sind die x auf einer Waagschale gesammelt, ist es wieder eine ganz normale Gleichung mit zwei Schritten.</string>
-    <string name="learn_algebra_equations_bothsides_s3_explanation">Zwei weg lässt 15 übrig, und 15 auf drei x aufgeteilt sind 5 für jedes.</string>
+    <string name="learn_algebra_equations_bothsides_s3_explanation">Zwei weg ergibt 15, und 15 auf drei x aufgeteilt sind 5 für jedes.</string>
     <string name="learn_algebra_equations_bothsides_s4_body">Nimm die x von der Waagschale weg, auf der weniger davon liegen, dann ist die Anzahl der übrigen x nie negativ.</string>
     <string name="learn_algebra_equations_bothsides_s5_question">2x + 9 = 5x. Was ist x?</string>
     <string name="learn_algebra_equations_bothsides_s5_explanation">Zwei x von beiden Waagschalen lassen 9 gegen drei x übrig, also ist jedes 3.</string>
@@ -1440,7 +1440,7 @@
     <string name="learn_unit_algebra_linear_equations_q1_prompt">x + 8 = 15. Was ist x?</string>
     <string name="learn_unit_algebra_linear_equations_q1_explanation">Die 8 geht von beiden Seiten weg, und 15 weniger 8 ist, was x wert war.</string>
     <string name="learn_unit_algebra_linear_equations_q2_explanation">Vier gleiche x teilen sich die 20 untereinander auf.</string>
-    <string name="learn_unit_algebra_linear_equations_q3_explanation">Vier weg lässt 15 übrig, und die teilen sich drei x gleichmäßig.</string>
+    <string name="learn_unit_algebra_linear_equations_q3_explanation">Vier weg ergibt 15, und die teilen sich drei x gleichmäßig.</string>
     <string name="learn_unit_algebra_linear_equations_q4_explanation">Zwei x-Blöcke und fünf Einer halten dreizehn die Waage.</string>
     <string name="learn_unit_algebra_linear_equations_q5_prompt">6x + 1 = 4x + 9. Was ist x?</string>
     <string name="learn_unit_algebra_linear_equations_q5_explanation">Vier x von beiden Seiten lassen zwei x gegen 8 übrig.</string>
@@ -1453,7 +1453,7 @@
     <string name="learn_algebra_graphs_coordinates_s2_body">Jeder Punkt auf dieser Geraden folgt einer Regel: die Höhe ist immer gleich dem Abstand nach rechts.</string>
     <string name="learn_algebra_graphs_coordinates_s3_question">Welcher dieser Punkte liegt auf der Geraden y = x?</string>
     <string name="learn_algebra_graphs_coordinates_s3_explanation">Auf dieser Geraden stimmen die zwei Zahlen immer überein, und das tut nur ein Paar.</string>
-    <string name="learn_algebra_graphs_coordinates_s4_body">Die 2 zur Regel dazu hebt die ganze Gerade um 2 an, ohne zu ändern, wie steil sie steigt.</string>
+    <string name="learn_algebra_graphs_coordinates_s4_body">Zählst du in der Regel 2 dazu, rückt die ganze Gerade um 2 nach oben, ohne dass sich ändert, wie steil sie steigt.</string>
     <string name="learn_algebra_graphs_coordinates_s5_question">Die Gerade ist y = x + 2. Was ist y, wenn x gleich 1 ist?</string>
     <string name="learn_algebra_graphs_coordinates_s5_explanation">Setz die 1 für x ein, und die Regel macht den Rest.</string>
     <string name="learn_algebra_graphs_coordinates_s6_question">Wo schneidet die Gerade y = x + 2 die y-Achse?</string>
@@ -1520,17 +1520,17 @@
     <string name="learn_algebra_inequalities_flipping_s5_question">-x ist kleiner als 4. Was ist x?</string>
     <string name="learn_algebra_inequalities_flipping_s5_explanation">Beide Seiten mit -1 zu multiplizieren dreht kleiner als in größer als um.</string>
     <string name="learn_algebra_inequalities_flipping_s6_question">2x ist höchstens 8. Was ist die größte ganze Zahl, die x sein kann?</string>
-    <string name="learn_algebra_inequalities_flipping_s6_explanation">Durch eine positive Zahl zu teilen behält das Zeichen, und höchstens lässt den Rand mitzählen.</string>
-    <string name="learn_unit_algebra_inequalities_q1_explanation">Ein offener Kreis lässt seine Zahl heraus, und die Markierung läuft nach oben.</string>
+    <string name="learn_algebra_inequalities_flipping_s6_explanation">Beim Teilen durch eine positive Zahl bleibt das Zeichen, und bei höchstens zählt der Rand mit.</string>
+    <string name="learn_unit_algebra_inequalities_q1_explanation">Ein offener Kreis schließt seine Zahl aus, und die Markierung läuft nach oben.</string>
     <string name="learn_unit_algebra_inequalities_q2_prompt">x + 4 ist größer als 9. Größer als was muss x sein?</string>
-    <string name="learn_unit_algebra_inequalities_q2_explanation">Vier von beiden Seiten weg lässt die Grenze übrig, die x übertreffen muss.</string>
+    <string name="learn_unit_algebra_inequalities_q2_explanation">Zieh vier von beiden Seiten ab, und übrig bleibt die Grenze, über der x liegen muss.</string>
     <string name="learn_unit_algebra_inequalities_q3_prompt">3x ist höchstens 15. Was ist x?</string>
-    <string name="learn_unit_algebra_inequalities_q3_explanation">Durch eine positive 3 zu teilen lässt das Zeichen in dieselbe Richtung zeigen.</string>
+    <string name="learn_unit_algebra_inequalities_q3_explanation">Beim Teilen durch eine positive 3 zeigt das Zeichen weiter in dieselbe Richtung.</string>
     <string name="learn_unit_algebra_inequalities_q4_explanation">Der Teiler ist negativ, also wird aus größer als kleiner als.</string>
     <string name="learn_unit_algebra_inequalities_q5_prompt">x ist mindestens 5. Welcher dieser Werte ist nicht erlaubt?</string>
     <string name="learn_unit_algebra_inequalities_q5_explanation">Mindestens 5 lässt die 5 selbst zu, aber nichts darunter.</string>
     <string name="learn_unit_algebra_inequalities_q6_prompt">x ist kleiner als 3. Was ist die größte ganze Zahl, die x sein kann?</string>
-    <string name="learn_unit_algebra_inequalities_q6_explanation">3 ist ausgeschlossen, also ist die größte passende die darunter.</string>
+    <string name="learn_unit_algebra_inequalities_q6_explanation">3 ist ausgeschlossen, also ist die größte passende Zahl die direkt darunter.</string>
     <string name="learn_unit_algebra_simultaneous_equations_title">Gleichungssysteme</string>
     <string name="learn_unit_algebra_simultaneous_equations_summary">Zwei Regeln zugleich, und das eine Paar, das zu beiden passt.</string>
     <string name="learn_algebra_systems_crossing_title">Zwei Geraden, ein Schnittpunkt</string>
@@ -1549,26 +1549,26 @@
     <string name="learn_algebra_systems_elimination_s2_body">Die zweite Regel trägt dasselbe einzelne y. Zieh sie von der ersten ab, dann fällt dieses y weg und es bleibt eine Gleichung nur mit x.</string>
     <string name="learn_algebra_systems_elimination_s3_explanation">Das Abziehen entfernt das y und lässt ein x allein übrig.</string>
     <string name="learn_algebra_systems_elimination_s4_body">Ist ein Buchstabe bekannt, setz ihn in eine der beiden Regeln ein, um den anderen zu finden.</string>
-    <string name="learn_algebra_systems_elimination_s5_explanation">Die 3 einzusetzen lässt eine Gleichung mit einem Schritt für y übrig.</string>
+    <string name="learn_algebra_systems_elimination_s5_explanation">Setzt du die 3 ein, bleibt für y eine Gleichung mit einem Schritt.</string>
     <string name="learn_algebra_systems_elimination_s6_question">Wenn die zwei Regeln gleich viele y mit entgegengesetzten Vorzeichen haben, was solltest du tun?</string>
     <string name="learn_algebra_systems_elimination_s6_explanation">Entgegengesetzte Vorzeichen heben sich beim Addieren auf; gleiche Vorzeichen beim Subtrahieren.</string>
     <string name="learn_algebra_systems_substitution_title">Einsetzungsverfahren</string>
     <string name="learn_algebra_systems_substitution_summary">Drücke einen Buchstaben durch den anderen aus.</string>
     <string name="learn_algebra_systems_substitution_s1_body">Wenn eine Regel schon sagt, was y ist, kann dieser ganze Term in der anderen Regel an die Stelle von y treten.</string>
-    <string name="learn_algebra_systems_substitution_s2_body">Jetzt ist nur noch ein Buchstabe übrig, und der löst sich wie jede lineare Gleichung.</string>
+    <string name="learn_algebra_systems_substitution_s2_body">Jetzt ist nur noch ein Buchstabe übrig, und die Gleichung löst du wie jede lineare Gleichung.</string>
     <string name="learn_algebra_systems_substitution_s3_question">y = x + 1 und x + y = 3. Was ist x?</string>
-    <string name="learn_algebra_systems_substitution_s3_explanation">y durch x + 1 zu ersetzen macht aus der zweiten Regel eine, in der nur x vorkommt.</string>
-    <string name="learn_algebra_systems_substitution_s4_body">Das Einsetzungsverfahren passt zu einem Paar, bei dem eine Regel schon nach einem Buchstaben aufgelöst ist; das Additionsverfahren passt, wenn keine es ist.</string>
+    <string name="learn_algebra_systems_substitution_s3_explanation">Ersetzt du y durch x + 1, kommt in der zweiten Regel nur noch x vor.</string>
+    <string name="learn_algebra_systems_substitution_s4_body">Das Einsetzungsverfahren passt, wenn eine Regel schon nach einem Buchstaben aufgelöst ist; das Additionsverfahren, wenn das bei keiner der Fall ist.</string>
     <string name="learn_algebra_systems_substitution_s5_explanation">Die zweite Regel wird zu drei x, weil y zwei davon wert ist.</string>
     <string name="learn_algebra_systems_substitution_s6_question">x = 2 und y = x + 1. Was ist y?</string>
     <string name="learn_algebra_systems_substitution_s6_explanation">Ist x bekannt, ist die zweite Regel eine einzige Addition.</string>
     <string name="learn_unit_algebra_simultaneous_equations_q1_explanation">Erst nach rechts, dann nach oben, an dem einen gemeinsamen Punkt.</string>
     <string name="learn_unit_algebra_simultaneous_equations_q2_explanation">Das Abziehen lässt zwei x gegen 4 übrig.</string>
-    <string name="learn_unit_algebra_simultaneous_equations_q3_explanation">3x an die Stelle von y zu setzen macht aus der zweiten Regel vier x.</string>
+    <string name="learn_unit_algebra_simultaneous_equations_q3_explanation">Setzt du 3x für y ein, wird aus der zweiten Regel vier x.</string>
     <string name="learn_unit_algebra_simultaneous_equations_q4_prompt">Zwei Geraden haben dieselbe Steigung, aber verschiedene Achsenabschnitte. Wie viele Lösungen gibt es?</string>
     <string name="learn_unit_algebra_simultaneous_equations_q4_explanation">Gleich steile Geraden behalten für immer denselben Abstand.</string>
     <string name="learn_unit_algebra_simultaneous_equations_q5_prompt">x + y = 5 und x - y = 1. Was ist x?</string>
-    <string name="learn_unit_algebra_simultaneous_equations_q5_explanation">Die zwei Regeln zu addieren hebt das y auf und lässt zwei x gegen 6 übrig.</string>
+    <string name="learn_unit_algebra_simultaneous_equations_q5_explanation">Addierst du die zwei Regeln, fällt das y weg, und zwei x halten 6 die Waage.</string>
     <string name="learn_unit_algebra_simultaneous_equations_q6_explanation">Ist ein Wert bekannt, wird aus dem Paar eine einzige Addition.</string>
     <string name="learn_opt_add_the_two_rules">Die zwei Regeln addieren</string>
     <string name="learn_opt_subtract_the_two_rules">Eine Regel von der anderen abziehen</string>
@@ -1585,7 +1585,7 @@
     <string name="learn_algebra_quadratics_parabola_s1_body">Ein quadratischer Term biegt den Graphen. Statt einer Geraden bekommst du eine symmetrische Kurve.</string>
     <string name="learn_algebra_quadratics_parabola_s2_body">Der tiefste Punkt ist der Scheitelpunkt, und die Kurve ist links und rechts davon spiegelgleich.</string>
     <string name="learn_algebra_quadratics_parabola_s3_question">Wie oft schneidet diese Kurve die x-Achse?</string>
-    <string name="learn_algebra_quadratics_parabola_s3_explanation">Eine Kurve, die unter die Achse taucht und wieder hoch kommt, muss sie zweimal schneiden.</string>
+    <string name="learn_algebra_quadratics_parabola_s3_explanation">Eine Kurve, die unter die Achse taucht und wieder hochkommt, muss sie zweimal schneiden.</string>
     <string name="learn_algebra_quadratics_parabola_s4_body">Wo die Kurve die x-Achse trifft, ist die Höhe null. Jede dieser Stellen heißt Nullstelle.</string>
     <string name="learn_algebra_quadratics_parabola_s5_question">Diese Kurve schneidet die x-Achse zweimal. Wo liegt der positive Schnittpunkt?</string>
     <string name="learn_algebra_quadratics_parabola_s6_question">Welche Regel ergibt eine Kurve, die nach unten geöffnet ist?</string>
@@ -1608,9 +1608,9 @@
     <string name="learn_algebra_quadratics_solving_s5_question">Diese Kurve hat zwei Nullstellen. Welche ist die positive?</string>
     <string name="learn_algebra_quadratics_solving_s5_explanation">Die Kurve kommt rechts von ihrem tiefsten Punkt wieder durch die Achse.</string>
     <string name="learn_algebra_quadratics_solving_s6_question">Was sind die Nullstellen von x im Quadrat minus 1?</string>
-    <string name="learn_algebra_quadratics_solving_s6_explanation">Es zerlegt sich in zwei Klammern, die sich nur im Vorzeichen unterscheiden.</string>
+    <string name="learn_algebra_quadratics_solving_s6_explanation">Der Term zerfällt in zwei Klammern, die sich nur im Vorzeichen unterscheiden.</string>
     <string name="learn_unit_algebra_quadratics_q1_prompt">Wie viele Nullstellen hat diese Kurve?</string>
-    <string name="learn_unit_algebra_quadratics_q1_explanation">Jeder Schnittpunkt mit der x-Achse ist eine Nullstelle, und diese Kurve macht zwei.</string>
+    <string name="learn_unit_algebra_quadratics_q1_explanation">Jeder Schnittpunkt mit der x-Achse ist eine Nullstelle, und diese Kurve hat zwei.</string>
     <string name="learn_unit_algebra_quadratics_q2_explanation">Das Paar muss addiert 5 ergeben und multipliziert 6.</string>
     <string name="learn_unit_algebra_quadratics_q3_explanation">Jede Klammer verschwindet bei dem Wert, der sie aufhebt, mit umgedrehtem Vorzeichen.</string>
     <string name="learn_unit_algebra_quadratics_q4_prompt">Was macht ein Minus vor dem quadratischen Term mit der Kurve?</string>
@@ -1626,10 +1626,10 @@
     <string name="learn_algebra_indices_notation_title">Potenzen</string>
     <string name="learn_algebra_indices_notation_summary">Kurzform dafür, etwas mit sich selbst zu multiplizieren.</string>
     <string name="learn_algebra_indices_notation_s1_body">Eine Potenz zählt, wie viele gleiche Faktoren multipliziert werden. Die kleine Zahl ist eine Anzahl, nicht etwas, womit multipliziert wird.</string>
-    <string name="learn_algebra_indices_notation_s2_body">Hoch zwei heißt quadrieren, und das ist genau die Fläche eines Quadrats mit dieser Seite.</string>
+    <string name="learn_algebra_indices_notation_s2_body">Hoch zwei heißt quadrieren, und das ist genau die Fläche eines Quadrats mit dieser Seitenlänge.</string>
     <string name="learn_algebra_indices_notation_s3_question">Was ist 3 hoch 2?</string>
-    <string name="learn_algebra_indices_notation_s3_explanation">Zwei Faktoren 3 multipliziert, und das ist das Quadrat daneben.</string>
-    <string name="learn_algebra_indices_notation_s4_body">Zwei Potenzen derselben Sache zu multiplizieren addiert die Anzahlen, denn du zählst dabei nur Faktoren.</string>
+    <string name="learn_algebra_indices_notation_s3_explanation">Zweimal der Faktor 3, miteinander multipliziert: genau das Quadrat daneben.</string>
+    <string name="learn_algebra_indices_notation_s4_body">Multiplizierst du zwei Potenzen derselben Zahl, addieren sich die Anzahlen, denn du zählst dabei nur Faktoren.</string>
     <string name="learn_algebra_indices_notation_s5_question">Vereinfache x hoch vier mal x hoch drei.</string>
     <string name="learn_algebra_indices_notation_s5_explanation">Vier Faktoren neben drei Faktoren sind zusammen sieben Faktoren.</string>
     <string name="learn_algebra_indices_notation_s6_question">Vereinfache y hoch sieben geteilt durch y hoch vier.</string>
@@ -1648,7 +1648,7 @@
     <string name="learn_algebra_indices_roots_s3_explanation">Es ist die Seite des Quadrats, das aus so vielen Fliesen besteht.</string>
     <string name="learn_algebra_indices_roots_s4_body">Eine dritte Wurzel stellt dieselbe Frage an einen Würfel: welche Seite füllt ihn, wenn man sie drei Mal nimmt.</string>
     <string name="learn_algebra_indices_roots_s5_explanation">Sieben Siebener ergeben 49, und keine andere ganze Zahl tut das.</string>
-    <string name="learn_algebra_indices_roots_s6_explanation">36 zu halbieren gibt 18, ein häufiger falscher Weg; die Wurzel ist die Seite, nicht die Hälfte.</string>
+    <string name="learn_algebra_indices_roots_s6_explanation">36 halbiert ist 18, ein häufiger Fehler; die Wurzel ist die Seite, nicht die Hälfte.</string>
     <string name="learn_unit_algebra_powers_and_roots_q1_explanation">Fünf Faktoren neben vier Faktoren sind neun Faktoren.</string>
     <string name="learn_unit_algebra_powers_and_roots_q2_explanation">Jede Leiter landet bei hoch null auf 1.</string>
     <string name="learn_unit_algebra_powers_and_roots_q4_explanation">Es ist die Seite des Quadrats, nicht die Hälfte der Fläche.</string>
@@ -1677,7 +1677,7 @@
     <string name="learn_shared_which_inequality_line">Welche Ungleichung zeigt dieser Zahlenstrahl?</string>
 
     <string name="learn_shape_guide_title">Formen-Übersicht</string>
-    <string name="learn_shape_guide_intro">%1$d Formen, gezeichnet und benannt. Tippe eine an, um sie erneut zu zeichnen.</string>
+    <string name="learn_shape_guide_intro">%1$d Formen, gezeichnet und benannt. Tippe eine an, dann wird sie noch einmal gezeichnet.</string>
     <string name="learn_rules_guide_title">Regel-Übersicht</string>
     <string name="learn_rules_guide_intro">%1$d Regeln und Vorzeichenregeln, die Grundlagen an einem Ort.</string>
 
@@ -1791,7 +1791,7 @@
     <string name="learn_g12_arithmetic_counting_s2_body">Weiterzählen ist Addieren. Sieh zu, wie drei Hüpfer auf der Zehn landen.</string>
     <string name="learn_g12_arithmetic_counting_s3_question">Starte bei 12 und zähle vier Hüpfer weiter.</string>
     <string name="learn_g12_arithmetic_counting_s3_explanation">13, 14, 15, 16 - vier Hüpfer nach rechts landen auf 16.</string>
-    <string name="learn_g12_arithmetic_counting_s4_body">Sprungzählen heißt, jedes Mal um denselben Betrag zu springen statt eins nach dem anderen. Diese Sprünge sind alle zehn.</string>
+    <string name="learn_g12_arithmetic_counting_s4_body">Sprungzählen heißt, jedes Mal um denselben Betrag zu springen statt in Einerschritten. Hier ist jeder Sprung zehn groß.</string>
     <string name="learn_g12_arithmetic_counting_s5_question">Jeder Sprung fügt denselben Betrag hinzu. Mach weiter.</string>
     <string name="learn_g12_arithmetic_counting_s5_explanation">Jeder Sprung fügt zehn hinzu, also 50 + 10 = 60.</string>
     <string name="learn_g12_arithmetic_counting_s6_question">Zähle von 40 eins zurück.</string>
@@ -1799,7 +1799,7 @@
     <string name="learn_g12_arithmetic_addsub_title">Addieren und Wegnehmen</string>
     <string name="learn_g12_arithmetic_addsub_summary">Zehn voll machen und zum Abziehen zurückzählen.</string>
     <string name="learn_g12_arithmetic_addsub_s1_l1">Zehn ist die einfache Zahl, füll das Feld also zuerst bis zehn auf.</string>
-    <string name="learn_g12_arithmetic_addsub_s1_l2">{a:6} braucht noch {b:4}, um es zu füllen.</string>
+    <string name="learn_g12_arithmetic_addsub_s1_l2">Zur {a:6} fehlen noch {b:4}, dann ist es voll.</string>
     <string name="learn_g12_arithmetic_addsub_s1_l3">Teile die {b:7} in {b:4} und {b:3}.</string>
     <string name="learn_g12_arithmetic_addsub_s2_question">Zähle die leeren Felder.</string>
     <string name="learn_g12_arithmetic_addsub_s2_explanation">Das Feld fasst zehn und {a:7} sind gefüllt, also sind noch {b:3} Felder leer.</string>
@@ -1832,10 +1832,10 @@
     <string name="learn_unit_arithmetic_counting_q6_prompt">Diese Sprünge sind alle gleich groß. Was kommt als Nächstes?</string>
     <string name="learn_unit_arithmetic_counting_q6_explanation">Jeder Sprung fügt fünf hinzu, nicht eins, also 25 + 5 = 30.</string>
     <string name="learn_unit_arithmetic_multiplication_title">Multiplikation und Division</string>
-    <string name="learn_unit_arithmetic_multiplication_summary">Gleiche Reihen, die Aufgaben, die daraus folgen, und das Aufteilen zurück.</string>
+    <string name="learn_unit_arithmetic_multiplication_summary">Gleiche Reihen, die Aufgaben, die daraus folgen, und wie man wieder aufteilt.</string>
     <string name="learn_g35_arithmetic_multiplication_title">Multiplikation als Punktefeld</string>
     <string name="learn_g35_arithmetic_multiplication_summary">Reihen und Spalten machen das Einmaleins verständlich.</string>
-    <string name="learn_g35_arithmetic_multiplication_s1_body">Multiplikation sind gleiche Reihen. Zähl die Reihen, zähl, was in jeder steckt, und die Punkte erledigen den Rest.</string>
+    <string name="learn_g35_arithmetic_multiplication_s1_body">Multiplizieren heißt gleiche Reihen zählen. Zähl die Reihen, zähl, was in jeder steckt, und die Punkte erledigen den Rest.</string>
     <string name="learn_g35_arithmetic_multiplication_s2_body">Dreh das Feld auf die Seite und kein einziger Punkt geht verloren, also schenkt dir jede gelernte Aufgabe gleich eine zweite.</string>
     <string name="learn_g35_arithmetic_multiplication_s3_question">{a:Sieben} Reihen, {b:drei} Punkte in jeder.</string>
     <string name="learn_g35_arithmetic_multiplication_s3_explanation">3, 6, 9, 12, 15, 18, 21 - sieben Dreier weitergezählt.</string>
@@ -1876,8 +1876,8 @@
     <string name="learn_unit_arithmetic_multiplication_q2_explanation">Fünf Neuner sind 45, und ein Neuner mehr macht 54.</string>
     <string name="learn_unit_arithmetic_multiplication_q3_prompt">Was ergibt dasselbe wie 7 × 4?</string>
     <string name="learn_unit_arithmetic_multiplication_q3_explanation">Das Feld auf die Seite zu drehen ändert nichts.</string>
-    <string name="learn_unit_arithmetic_multiplication_q4_explanation">In Neunerschritten weiterzuzählen erreicht 72 in genau acht Hüpfern.</string>
-    <string name="learn_unit_arithmetic_multiplication_q5_explanation">In Viererschritten weiterzuzählen erreicht 20 in fünf Hüpfern, und 3 bleibt übrig.</string>
+    <string name="learn_unit_arithmetic_multiplication_q4_explanation">In Neunerschritten erreichst du 72 nach genau acht Hüpfern.</string>
+    <string name="learn_unit_arithmetic_multiplication_q5_explanation">In Viererschritten erreichst du 20 nach fünf Hüpfern, und 3 bleiben übrig.</string>
     <string name="learn_unit_arithmetic_multiplication_q6_prompt">Ein Blech fasst 8 Reihen mit je 6 Brötchen. Wie viele Brötchen?</string>
     <string name="learn_unit_arithmetic_multiplication_q6_explanation">Fünf Sechser sind 30 und drei Sechser mehr sind 18, also fasst das Blech 48.</string>
     <string name="learn_unit_arithmetic_fractions_title">Brüche</string>
@@ -1892,12 +1892,12 @@
     <string name="learn_g35_arithmetic_fractions_s5_explanation">{b:Drei} der acht Stücke sind weg, also bleiben 5/8 des Kuchens.</string>
     <string name="learn_g35_arithmetic_fractions_s6_question">Welches davon ist ein Ganzes?</string>
     <string name="learn_g35_arithmetic_fractions_s6_explanation">Nimm alle Stücke, die es gibt, und du hast den ganzen Balken zurück.</string>
-    <string name="learn_arithmetic_fractions_equivalent_title">Brüche, die übereinstimmen</string>
+    <string name="learn_arithmetic_fractions_equivalent_title">Gleichwertige Brüche</string>
     <string name="learn_arithmetic_fractions_equivalent_summary">Verschiedene Namen für genau dieselbe Menge.</string>
     <string name="learn_arithmetic_fractions_equivalent_s1_body">Schneide jedes Stück in zwei Hälften und du bekommst doppelt so viele, jedes halb so groß. Die Färbung hat sich nicht bewegt.</string>
     <string name="learn_arithmetic_fractions_equivalent_s2_body">Was du unten machst, machst du auch oben, und die Menge bleibt genau da, wo sie war.</string>
     <string name="learn_arithmetic_fractions_equivalent_s3_question">Welcher Bruch färbt dieselbe Menge wie dieser Balken?</string>
-    <string name="learn_arithmetic_fractions_equivalent_s3_explanation">Beide Zahlen zu verdoppeln benennt 2/3 in 4/6 um, ohne die Färbung zu verschieben.</string>
+    <string name="learn_arithmetic_fractions_equivalent_s3_explanation">Verdoppelst du beide Zahlen, heißt 2/3 jetzt 4/6, ohne dass sich die Färbung ändert.</string>
     <string name="learn_arithmetic_fractions_equivalent_s4_body">Kürzen macht den Trick rückwärts: Teile oben und unten durch dieselbe Zahl und der Bruch bekommt einen einfacheren Namen.</string>
     <string name="learn_arithmetic_fractions_equivalent_s5_o4">Man kann sie nicht vergleichen</string>
     <string name="learn_arithmetic_fractions_equivalent_s5_explanation">Schneide beide in Zwölftel und es steht {a:8/12} gegen {b:9/12}.</string>
@@ -1908,7 +1908,7 @@
     <string name="learn_arithmetic_fractions_add_s1_body">Stücke gleicher Größe addieren sich einfach: {a:3} Fünftel und {b:1} Fünftel sind vier Fünftel. Die Stücke ändern ihre Größe nie, also ändert sich auch die untere Zahl nie.</string>
     <string name="learn_arithmetic_fractions_add_s2_question">Die Stücke passen schon zusammen, also addiere die oberen Zahlen und lass die untere in Ruhe.</string>
     <string name="learn_arithmetic_fractions_add_s2_explanation">Zwei Siebtel und drei Siebtel sind fünf Siebtel. Nichts wurde dünner geschnitten.</string>
-    <string name="learn_arithmetic_fractions_add_s3_body">Wegnehmen geht genauso. Von fünf Sechsteln zwei Sechstel weg lässt drei davon übrig.</string>
+    <string name="learn_arithmetic_fractions_add_s3_body">Wegnehmen geht genauso. Nimmst du von fünf Sechsteln zwei Sechstel weg, bleiben drei davon übrig.</string>
     <string name="learn_arithmetic_fractions_add_s4_body">Stücke verschiedener Größe lassen sich so nicht addieren. Benenne einen Balken um, bis beide gleich geschnitten sind.</string>
     <string name="learn_arithmetic_fractions_add_s5_l1">Eine Hälfte und ein Viertel sind verschieden groß, also lässt sich noch nichts addieren.</string>
     <string name="learn_arithmetic_fractions_add_s5_l2">Schneide die Hälfte in Viertel: {a:1}/2 ist {a:2}/4.</string>
@@ -1928,7 +1928,7 @@
     <string name="learn_g35_arithmetic_decimals_summary">Der Stellenwert geht hinter dem Komma weiter.</string>
     <string name="learn_g35_arithmetic_decimals_s1_body">Das Quadrat ist ein Ganzes. Eine Spalte davon ist ein Zehntel, und eine einzelne Zelle ist ein Hundertstel.</string>
     <string name="learn_g35_arithmetic_decimals_s1_formula">0.35 = 3 Zehntel + 5 Hundertstel</string>
-    <string name="learn_g35_arithmetic_decimals_s2_body">Ein Bruch und eine Dezimalzahl können genau dieselbe Menge sein, nur zweimal anders geschrieben.</string>
+    <string name="learn_g35_arithmetic_decimals_s2_body">Ein Bruch und eine Dezimalzahl können genau dieselbe Menge sein, nur auf zwei Arten geschrieben.</string>
     <string name="learn_g35_arithmetic_decimals_s4_body">Die Null ist keine Deko. Sie hält die Zehntelstelle leer, damit die 5 bei den Hundertsteln landet.</string>
     <string name="learn_g35_arithmetic_decimals_s4_formula">3.05 = 3 + 5 Hundertstel</string>
     <string name="learn_g35_arithmetic_decimals_s5_question">Was bedeutet 3.05 Euro?</string>
@@ -1937,7 +1937,7 @@
     <string name="learn_g35_arithmetic_decimals_s6_explanation">Vier ganze Spalten, und eine Spalte ist ein Zehntel, also 0.4 und nicht 0.04.</string>
     <string name="learn_arithmetic_decimals_compare_title">Dezimalzahlen vergleichen</string>
     <string name="learn_arithmetic_decimals_compare_summary">Eine längere Dezimalzahl ist keine größere.</string>
-    <string name="learn_arithmetic_decimals_compare_s1_body">Vergleiche zuerst die Zehntel. Erst wenn die gleich stehen, kommen die Hundertstel zu Wort.</string>
+    <string name="learn_arithmetic_decimals_compare_s1_body">Vergleiche zuerst die Zehntel. Erst wenn die gleich sind, kommen die Hundertstel zu Wort.</string>
     <string name="learn_arithmetic_decimals_compare_s2_explanation">{a:Vier} Zehntel schlagen {b:drei} Zehntel. Zusätzliche Ziffern machen eine Zahl nicht größer.</string>
     <string name="learn_arithmetic_decimals_compare_s3_body">Eine Null am Ende ändert überhaupt nichts: Es sind so oder so dieselben Zellen gefärbt.</string>
     <string name="learn_arithmetic_decimals_compare_s4_body">Geld ist eine Dezimalzahl, die du schon ohne Nachdenken liest. Ein halber Euro sind fünfzig seiner hundert Cent.</string>
@@ -1949,7 +1949,7 @@
     <string name="learn_arithmetic_decimals_compare_s6_explanation">{a:0.09} hat gar keine Zehntel, also ist sie die kleinste, so lang sie auch aussieht.</string>
     <string name="learn_arithmetic_decimals_add_title">Dezimalzahlen addieren</string>
     <string name="learn_arithmetic_decimals_add_summary">Zehntel zu Zehnteln, Hundertstel zu Hundertsteln.</string>
-    <string name="learn_arithmetic_decimals_add_s1_body">Dezimalzahlen zu addieren heißt, gleich große Stücke zu addieren, genau wie bei Brüchen: {a:4} Zehntel nehmen {b:35} Hundertstel dazu.</string>
+    <string name="learn_arithmetic_decimals_add_s1_body">Dezimalzahlen zu addieren heißt, gleich große Stücke zu addieren, genau wie bei Brüchen: Zu {a:4} Zehnteln kommen {b:35} Hundertstel dazu.</string>
     <string name="learn_arithmetic_decimals_add_s2_l1">Schreib {a:0.6} als {a:0.60}, damit beide Zahlen bis zu den Hundertsteln reichen.</string>
     <string name="learn_arithmetic_decimals_add_s2_l2">Hundertstel: 0 + {b:5}.</string>
     <string name="learn_arithmetic_decimals_add_s2_l3">Zehntel: {a:6} + {b:2}.</string>
@@ -1958,7 +1958,7 @@
     <string name="learn_arithmetic_decimals_add_s4_body">Eine Subtraktion ist dasselbe Bild rückwärts gelesen: {a:35} Hundertstel sind schon da, und {b:4} Zehntel bringen es wieder hoch auf 0.75.</string>
     <string name="learn_arithmetic_decimals_add_s5_question">Ein Bleistift kostet 0.45 Euro und ein Radiergummi 0.30 Euro. Was kosten sie zusammen?</string>
     <string name="learn_arithmetic_decimals_add_s5_explanation">Fünfundvierzig Cent und dreißig Cent ergeben fünfundsiebzig.</string>
-    <string name="learn_arithmetic_decimals_add_s6_question">Wie viel mehr Färbung würde das Quadrat füllen?</string>
+    <string name="learn_arithmetic_decimals_add_s6_question">Wie viel muss noch gefärbt werden, damit das Quadrat voll ist?</string>
     <string name="learn_arithmetic_decimals_add_s6_explanation">35 Zellen sind gefärbt, also sind 65 der hundert nicht gefärbt.</string>
     <string name="learn_unit_arithmetic_decimals_q2_o3">Sie sind gleich</string>
     <string name="learn_unit_arithmetic_decimals_q2_explanation">Fünf Zehntel schlagen vier Zehntel und fünf Hundertstel.</string>
@@ -1971,10 +1971,10 @@
     <string name="learn_unit_arithmetic_negatives_summary">Unter null, und was die zwei Vorzeichen miteinander machen.</string>
     <string name="learn_g68_arithmetic_negatives_title">Links von der Null</string>
     <string name="learn_g68_arithmetic_negatives_summary">Der Zahlenstrahl geht weiter, und die Reihenfolge auch.</string>
-    <string name="learn_g68_arithmetic_negatives_s1_body">Die Null ist nicht das Ende des Zahlenstrahls. Rechts ist weiter mehr und links weiter weniger, und links von der Null tragen die Zahlen ein Minus.</string>
-    <string name="learn_g68_arithmetic_negatives_s2_body">Eine negative Zahl ist ein Platz auf dem Strahl, kein Haufen. Minus vier ist vier Schritte links von null, dieselben vier in die andere Richtung.</string>
+    <string name="learn_g68_arithmetic_negatives_s1_body">Die Null ist nicht das Ende des Zahlenstrahls. Nach rechts wird es immer noch mehr und nach links immer noch weniger, und links von der Null tragen die Zahlen ein Minus.</string>
+    <string name="learn_g68_arithmetic_negatives_s2_body">Eine negative Zahl ist ein Platz auf dem Strahl, kein Haufen. Minus vier liegt vier Schritte links von null, dieselben vier in die andere Richtung.</string>
     <string name="learn_g68_arithmetic_negatives_s2_formula">-4 ist 4 links von 0</string>
-    <string name="learn_g68_arithmetic_negatives_s3_explanation">Am weitesten rechts auf dem Strahl gewinnt, und die Null liegt rechts von jeder negativen Zahl.</string>
+    <string name="learn_g68_arithmetic_negatives_s3_explanation">Was am weitesten rechts auf dem Strahl liegt, gewinnt, und die Null liegt rechts von jeder negativen Zahl.</string>
     <string name="learn_g68_arithmetic_negatives_s4_body">Je weiter links, desto kleiner. Deshalb ist -10 kleiner als -1, obwohl 10 mehr ist als 1.</string>
     <string name="learn_g68_arithmetic_negatives_s5_question">Ein Gefrierschrank steht auf -18 Grad und ein Kühlschrank auf -2. Was ist kälter?</string>
     <string name="learn_g68_arithmetic_negatives_s5_o1">der Gefrierschrank</string>
@@ -1988,29 +1988,29 @@
     <string name="learn_arithmetic_negatives_addsub_s1_body">Addieren geht nach rechts, Wegnehmen nach links. Die Null zu überqueren ändert daran nichts.</string>
     <string name="learn_arithmetic_negatives_addsub_s2_question">Hüpf zuerst hinauf zur Null, dann weiter.</string>
     <string name="learn_arithmetic_negatives_addsub_s2_explanation">{b:7} von den zwölf bringen dich zur Null, und die anderen {b:5} gehen darüber hinaus.</string>
-    <string name="learn_arithmetic_negatives_addsub_s3_question">Die Temperatur ist -4 und fällt um sechs weiter.</string>
+    <string name="learn_arithmetic_negatives_addsub_s3_question">Die Temperatur liegt bei -4 und fällt um weitere sechs Grad.</string>
     <string name="learn_arithmetic_negatives_addsub_s3_explanation">Sechs Schritte links von {a:-4} landen auf -10.</string>
-    <string name="learn_arithmetic_negatives_addsub_s4_body">Eine negative Zahl abzuziehen geht nach rechts, genau wie Addieren, denn wer eine Schuld los wird, steht besser da.</string>
+    <string name="learn_arithmetic_negatives_addsub_s4_body">Eine negative Zahl abzuziehen geht nach rechts, genau wie Addieren, denn wer eine Schuld loswird, steht besser da.</string>
     <string name="learn_arithmetic_negatives_addsub_s5_question">Zwei Minuszeichen hintereinander heben sich auf.</string>
-    <string name="learn_arithmetic_negatives_addsub_s5_explanation">{b:-9} abzuziehen geht neun Schritte nach rechts von {a:-2}, und das landet auf 7.</string>
+    <string name="learn_arithmetic_negatives_addsub_s5_explanation">Ziehst du {b:-9} ab, gehst du von {a:-2} neun Schritte nach rechts und landest auf 7.</string>
     <string name="learn_arithmetic_negatives_addsub_s6_body">Eine negative Zahl zu addieren ist die andere Hälfte derselben Regel: Es geht nach links, also fallen die zwei Zeichen zu einem zusammen.</string>
     <string name="learn_arithmetic_negatives_multiply_title">Multiplizieren und Dividieren</string>
     <string name="learn_arithmetic_negatives_multiply_summary">Warum zwei negative Zahlen ein positives Ergebnis geben.</string>
     <string name="learn_arithmetic_negatives_multiply_s1_body">Dreimal eine Schuld ist eine größere Schuld, also bleibt negativ mal positiv negativ.</string>
     <string name="learn_arithmetic_negatives_multiply_s2_question">Drei Reihen einer Schuld von sechs.</string>
     <string name="learn_arithmetic_negatives_multiply_s2_explanation">Drei Schritte von -6 landen auf -18.</string>
-    <string name="learn_arithmetic_negatives_multiply_s3_body">Geh eine Malreihe an der Null vorbei nach unten: 3 mal -4, dann 2, dann 1, dann keine. Jeder Schritt addiert dieselbe {b:4}, also müssen die Ergebnisse weiter ins Positive steigen, sobald die erste Zahl negativ wird.</string>
+    <string name="learn_arithmetic_negatives_multiply_s3_body">Geh eine Malreihe an der Null vorbei nach unten: 3 mal -4, dann 2 mal, dann 1 mal, dann keinmal. Jeder Schritt addiert dieselbe {b:4}, also müssen die Ergebnisse weiter ins Positive steigen, sobald die erste Zahl negativ wird.</string>
     <string name="learn_arithmetic_negatives_multiply_s4_body">Das ist schon die ganze Regel. Zwei gleiche Vorzeichen geben ein positives Ergebnis, zwei verschiedene ein negatives, und die Division verhält sich genau wie die Multiplikation.</string>
     <string name="learn_arithmetic_negatives_multiply_s5_question">Beide Vorzeichen sind hier gleich.</string>
-    <string name="learn_arithmetic_negatives_multiply_s5_explanation">Dreißig geht fünfmal in Sechser auf, und gleiche Vorzeichen geben ein positives Ergebnis.</string>
+    <string name="learn_arithmetic_negatives_multiply_s5_explanation">Die Sechs passt fünfmal in die Dreißig, und gleiche Vorzeichen geben ein positives Ergebnis.</string>
     <string name="learn_arithmetic_negatives_multiply_s6_question">Teile zuerst, dann entscheide über das Vorzeichen.</string>
-    <string name="learn_arithmetic_negatives_multiply_s6_explanation">Fünfundvierzig geht fünfmal in Neuner auf, und die zwei Vorzeichen sind verschieden, also ist das Ergebnis negativ.</string>
+    <string name="learn_arithmetic_negatives_multiply_s6_explanation">Die Neun passt fünfmal in die Fünfundvierzig, und die zwei Vorzeichen sind verschieden, also ist das Ergebnis negativ.</string>
     <string name="learn_unit_arithmetic_negatives_q1_explanation">Sechs von den neun bringen dich zur Null, und die anderen drei gehen darüber hinaus bis 3.</string>
     <string name="learn_unit_arithmetic_negatives_q2_explanation">Am weitesten links ist am kleinsten, also liegt -9 unter -2, obwohl 9 mehr ist als 2.</string>
     <string name="learn_unit_arithmetic_negatives_q3_explanation">Wegnehmen geht nach links, und acht Schritte links von -3 sind -11.</string>
     <string name="learn_unit_arithmetic_negatives_q4_explanation">Eine negative Zahl abzuziehen geht nach rechts, also ist das 7 + 5.</string>
     <string name="learn_unit_arithmetic_negatives_q5_explanation">Jeder Schritt die Leiter hinauf addiert fünf, also werden die Ergebnisse hinter der Null positiv.</string>
-    <string name="learn_unit_arithmetic_negatives_q6_explanation">Sechsunddreißig geht viermal in Neuner auf, und die Vorzeichen sind verschieden, also ist es -4.</string>
+    <string name="learn_unit_arithmetic_negatives_q6_explanation">Die Neun passt viermal in die Sechsunddreißig, und die Vorzeichen sind verschieden, also ist es -4.</string>
     <string name="learn_unit_arithmetic_ratio_title">Verhältnis und Proportionalität</string>
     <string name="learn_unit_arithmetic_ratio_summary">Teile gegen Teile zählen, sie aufteilen und sie hochrechnen.</string>
     <string name="learn_g68_arithmetic_ratio_title">Was ein Verhältnis zählt</string>
@@ -2041,17 +2041,17 @@
     <string name="learn_arithmetic_ratio_sharing_s6_explanation">Zwei Teile sind 12, also ist ein Teil 6, und die zweite Farbe nimmt drei davon.</string>
     <string name="learn_arithmetic_ratio_scaling_title">Hochrechnen und Proportionalität</string>
     <string name="learn_arithmetic_ratio_scaling_summary">Finde heraus, was einer wert ist, dann multipliziere.</string>
-    <string name="learn_arithmetic_ratio_scaling_s1_body">Bei direkter Proportionalität verdoppelt sich die eine Größe und die andere verdoppelt sich mit.</string>
+    <string name="learn_arithmetic_ratio_scaling_s1_body">Verdoppelst du bei direkter Proportionalität die eine Größe, verdoppelt sich die andere mit.</string>
     <string name="learn_arithmetic_ratio_scaling_s1_formula">4 Personen brauchen {a:300} g</string>
     <string name="learn_arithmetic_ratio_scaling_s2_body">Rechne zuerst aus, was ein einzelner wert ist. Dieser eine Schritt beantwortet jede Frage zum Hochrechnen.</string>
     <string name="learn_arithmetic_ratio_scaling_s2_formula">300 / 4 = 75 pro Person</string>
-    <string name="learn_arithmetic_ratio_scaling_s3_question">Reis für 4 Personen sind 300 g. Wie viel für 6?</string>
+    <string name="learn_arithmetic_ratio_scaling_s3_question">Für 4 Personen braucht man 300 g Reis. Wie viel für 6?</string>
     <string name="learn_arithmetic_ratio_scaling_s3_formula">{a:300} g für 4, ? g für {b:6}</string>
-    <string name="learn_arithmetic_ratio_scaling_s3_explanation">Eine Person braucht {a:75} g, also brauchen {b:6} davon 450 g.</string>
+    <string name="learn_arithmetic_ratio_scaling_s3_explanation">Eine Person braucht {a:75} g, also brauchen {b:6} Personen 450 g.</string>
     <string name="learn_arithmetic_ratio_scaling_s4_question">8 Stifte kosten 6 Euro. Was kosten 12?</string>
     <string name="learn_arithmetic_ratio_scaling_s4_explanation">Vier Stifte kosten 3 Euro, und zwölf sind drei Vierer.</string>
     <string name="learn_arithmetic_ratio_scaling_s5_question">Eine Karte ist im Maßstab 1 : 50000 gezeichnet. Eine Straße misst darauf 4 cm.</string>
-    <string name="learn_arithmetic_ratio_scaling_s5_explanation">Jeder 1 cm auf der Karte steht für {b:50000} cm in der Wirklichkeit.</string>
+    <string name="learn_arithmetic_ratio_scaling_s5_explanation">Je 1 cm auf der Karte steht für {b:50000} cm in der Wirklichkeit.</string>
     <string name="learn_arithmetic_ratio_scaling_s6_body">Nicht alles skaliert so. Zwei Maler brauchen die halbe Zeit statt der doppelten, und das ist umgekehrte Proportionalität.</string>
     <string name="learn_arithmetic_ratio_scaling_s6_formula">2 Maler x 6 Tage = 12</string>
     <string name="learn_unit_arithmetic_ratio_q1_explanation">Die erste Farbe nimmt drei Teile und die zweite fünf, in dieser Reihenfolge.</string>
@@ -2060,18 +2060,18 @@
     <string name="learn_unit_arithmetic_ratio_q3_prompt">Teile 100 Euro im Verhältnis {a:1} : {b:4}. Wie groß ist der kleinere Anteil?</string>
     <string name="learn_unit_arithmetic_ratio_q3_explanation">Fünf Teile zu 20 Euro, und der kleinere Anteil nimmt einen.</string>
     <string name="learn_unit_arithmetic_ratio_q4_prompt">Kürze das Verhältnis 15 : 25.</string>
-    <string name="learn_unit_arithmetic_ratio_q4_explanation">Beide Seiten lassen sich durch fünf teilen, und 3 : 5 geht nicht weiter.</string>
+    <string name="learn_unit_arithmetic_ratio_q4_explanation">Beide Seiten lassen sich durch fünf teilen, und 3 : 5 lässt sich nicht weiter kürzen.</string>
     <string name="learn_unit_arithmetic_ratio_q5_prompt">Ein Rezept für 6 Personen braucht 240 g Mehl. Wie viel für 9?</string>
     <string name="learn_unit_arithmetic_ratio_q5_explanation">240 g auf 6 verteilt sind 40 g pro Person, also brauchen 9 Personen 360 g.</string>
     <string name="learn_unit_arithmetic_ratio_q6_prompt">Ein Modell wird im Maßstab 1 : 200 gebaut. Wie hoch ist das Modell eines 30 m hohen Turms, in cm?</string>
     <string name="learn_unit_arithmetic_ratio_q6_explanation">30 m sind 3000 cm, und 3000 geteilt durch 200 sind 15 cm.</string>
     <string name="learn_unit_arithmetic_percent_title">Prozentrechnung</string>
-    <string name="learn_unit_arithmetic_percent_summary">Teile von hundert: sie nehmen, sie aufschlagen und sie ausrechnen.</string>
+    <string name="learn_unit_arithmetic_percent_summary">Teile von hundert: berechnen, aufschlagen und den Prozentsatz bestimmen.</string>
     <string name="learn_g68_arithmetic_percent_title">Von hundert</string>
     <string name="learn_g68_arithmetic_percent_summary">Ein Prozentsatz ist ein Hunderterquadrat, von dem ein Teil gefärbt ist.</string>
     <string name="learn_g68_arithmetic_percent_s1_body">Prozent heißt von hundert, also ist ein Prozentsatz ein Hunderterquadrat, von dem einige Felder gefärbt sind.</string>
     <string name="learn_g68_arithmetic_percent_s2_body">Ein Prozentsatz, eine Dezimalzahl und ein Bruch sind drei Namen für dieselbe gefärbte Menge.</string>
-    <string name="learn_g68_arithmetic_percent_s3_body">Um einen Prozentsatz von einer Menge zu nehmen, verteile die Menge auf die hundert Felder und zähl die gefärbten.</string>
+    <string name="learn_g68_arithmetic_percent_s3_body">Um einen Prozentsatz einer Menge zu berechnen, verteile die Menge auf die hundert Felder und zähl die gefärbten.</string>
     <string name="learn_g68_arithmetic_percent_s3_formula">{a:20}% von {b:80} = 16</string>
     <string name="learn_g68_arithmetic_percent_s4_question">Das halbe Quadrat ist gefärbt.</string>
     <string name="learn_g68_arithmetic_percent_s4_formula">50% von 64 = ?</string>
@@ -2082,18 +2082,18 @@
     <string name="learn_g68_arithmetic_percent_s6_explanation">0.4 sind 40 Felder von hundert, und nichts anderes auf der Liste erreicht das.</string>
     <string name="learn_arithmetic_percent_change_title">Aufschlagen und abziehen</string>
     <string name="learn_arithmetic_percent_change_summary">Erhöhungen, Rabatte, und warum sie sich nicht aufheben.</string>
-    <string name="learn_arithmetic_percent_change_s1_body">Eine Zunahme schlägt den Prozentsatz oben drauf; eine Abnahme zieht ihn ab.</string>
+    <string name="learn_arithmetic_percent_change_s1_body">Bei einer Zunahme kommt der Prozentsatz obendrauf; bei einer Abnahme geht er ab.</string>
     <string name="learn_arithmetic_percent_change_s2_question">Eine Jacke für 40 Euro ist um 25% reduziert. Was zahlst du?</string>
-    <string name="learn_arithmetic_percent_change_s2_explanation">Ein Viertel von {b:40} ist {a:10}, und diese {a:10} kommen weg.</string>
+    <string name="learn_arithmetic_percent_change_s2_explanation">Ein Viertel von {b:40} ist {a:10}, und diese {a:10} gehen ab.</string>
     <string name="learn_arithmetic_percent_change_s3_body">Eine einzige Multiplikation reicht, denn 20% Rabatt heißt dasselbe wie 80% behalten.</string>
     <string name="learn_arithmetic_percent_change_s4_question">Ein Fahrpreis von 60 Euro steigt um 15%. Wie hoch ist der neue Preis, in Euro?</string>
-    <string name="learn_arithmetic_percent_change_s4_explanation">15% von {a:60} sind 9, und die kommen oben drauf.</string>
+    <string name="learn_arithmetic_percent_change_s4_explanation">15% von {a:60} sind 9, und die kommen obendrauf.</string>
     <string name="learn_arithmetic_percent_change_s5_question">Erst 10% hinauf, dann 10% hinunter. Wo landest du?</string>
     <string name="learn_arithmetic_percent_change_s5_o1">wieder am Anfang</string>
     <string name="learn_arithmetic_percent_change_s5_o2">etwas besser dran</string>
     <string name="learn_arithmetic_percent_change_s5_o3">etwas schlechter dran</string>
     <string name="learn_arithmetic_percent_change_s5_o4">nicht zu sagen</string>
-    <string name="learn_arithmetic_percent_change_s5_explanation">Der Anstieg waren 10% von 100, der Rückgang aber 10% von {b:110}, also 11. Es geht mehr ab, als drauf kam.</string>
+    <string name="learn_arithmetic_percent_change_s5_explanation">Der Anstieg betrug 10% von 100, der Rückgang aber 10% von {b:110}, also 11. Es geht mehr ab, als draufkam.</string>
     <string name="learn_arithmetic_percent_change_s6_body">Genau deshalb heben sie sich nie auf: Der zweite Prozentsatz wird von einer anderen Zahl genommen als der erste.</string>
     <string name="learn_arithmetic_percent_finding_title">Den Prozentsatz ausrechnen</string>
     <string name="learn_arithmetic_percent_finding_summary">Miss die Änderung an dem, womit du angefangen hast.</string>
@@ -2113,10 +2113,10 @@
     <string name="learn_unit_arithmetic_percent_q3_prompt">Was davon ist dieselbe Menge wie 45%?</string>
     <string name="learn_unit_arithmetic_percent_q3_explanation">Prozent heißt von hundert, also sind 45% gleich 45 Hundertstel: 0.45.</string>
     <string name="learn_unit_arithmetic_percent_q4_prompt">Ein Mantel für 90 Euro ist um 30% reduziert. Was zahlst du?</string>
-    <string name="learn_unit_arithmetic_percent_q4_explanation">30% von 90 sind 27, und die kommen weg.</string>
+    <string name="learn_unit_arithmetic_percent_q4_explanation">30% von 90 sind 27, und die gehen ab.</string>
     <string name="learn_unit_arithmetic_percent_q5_prompt">Ein Preis steigt von 40 auf 50. Wie groß ist die prozentuale Zunahme?</string>
     <string name="learn_unit_arithmetic_percent_q6_prompt">100 Euro steigen um 20%, dann fallen sie um 20%. Was bleibt übrig?</string>
-    <string name="learn_unit_arithmetic_percent_q6_explanation">Der Anstieg sind 20% von 100, der Rückgang aber 20% von 120, also 24.</string>
+    <string name="learn_unit_arithmetic_percent_q6_explanation">Der Anstieg beträgt 20% von 100, der Rückgang aber 20% von 120, also 24.</string>
     <string name="learn_unit_arithmetic_standard_form_title">Wissenschaftliche Schreibweise</string>
     <string name="learn_unit_arithmetic_standard_form_summary">Riesige und winzige Zahlen als eine Ziffer und eine Zehnerpotenz geschrieben.</string>
     <string name="learn_arithmetic_standard_form_title">Eine Ziffer und eine Zehnerpotenz</string>
@@ -2139,20 +2139,20 @@
     <string name="learn_arithmetic_standard_form_small_s4_question">Lass das Komma vier Sprünge nach links wandern.</string>
     <string name="learn_arithmetic_standard_form_small_s4_explanation">Vier Sprünge links von 5.6: 0.56; 0.056; 0.0056; 0.00056.</string>
     <string name="learn_arithmetic_standard_form_small_s5_body">Eine negative vordere Zahl und ein negativer Exponent bedeuten zwei verschiedene Dinge, und jedes kann ohne das andere vorkommen.</string>
-    <string name="learn_arithmetic_standard_form_small_s6_question">Der negativste Exponent geht am weitesten nach links, also ist er der kleinste.</string>
+    <string name="learn_arithmetic_standard_form_small_s6_question">Der negativste Exponent geht am weitesten nach links, also gehört er zur kleinsten Zahl.</string>
     <string name="learn_arithmetic_standard_form_small_s6_explanation">Nur eine davon hat den Exponenten -4, und 0.0009 liegt unter jeder anderen Zahl hier.</string>
     <string name="learn_arithmetic_standard_form_calculating_title">Rechnen in wissenschaftlicher Schreibweise</string>
     <string name="learn_arithmetic_standard_form_calculating_summary">Die vorderen Zahlen werden multipliziert, die Exponenten addiert.</string>
-    <string name="learn_arithmetic_standard_form_calculating_s1_body">Die zwei Hälften reisen getrennt. Die vorderen Zahlen werden miteinander multipliziert, und die Zehnerpotenzen werden addiert.</string>
-    <string name="learn_arithmetic_standard_form_calculating_s2_l1">Die zwei Hälften reisen getrennt.</string>
-    <string name="learn_arithmetic_standard_form_calculating_s2_l2">Die vorderen Zahlen multiplizieren sich: 3 × 2 = 6.</string>
-    <string name="learn_arithmetic_standard_form_calculating_s2_l3">Die Zehnerpotenzen addieren sich: 10^4 × 10^3 = 10^7.</string>
+    <string name="learn_arithmetic_standard_form_calculating_s1_body">Die zwei Hälften werden getrennt berechnet. Die vorderen Zahlen werden miteinander multipliziert, und die Exponenten der Zehnerpotenzen werden addiert.</string>
+    <string name="learn_arithmetic_standard_form_calculating_s2_l1">Die zwei Hälften werden getrennt berechnet.</string>
+    <string name="learn_arithmetic_standard_form_calculating_s2_l2">Die vorderen Zahlen multiplizieren: 3 × 2 = 6.</string>
+    <string name="learn_arithmetic_standard_form_calculating_s2_l3">Die Exponenten addieren: 10^4 × 10^3 = 10^7.</string>
     <string name="learn_arithmetic_standard_form_calculating_s2_l4">Setz die zwei Hälften wieder zusammen.</string>
-    <string name="learn_arithmetic_standard_form_calculating_s3_question">Dividieren läuft rückwärts: Die vorderen Zahlen werden geteilt und die Exponenten subtrahiert.</string>
-    <string name="learn_arithmetic_standard_form_calculating_s4_body">Die vordere Zahl kann aus der Multiplikation zu groß für das Fenster herauskommen, und dann muss sie wieder hineingeholt werden.</string>
+    <string name="learn_arithmetic_standard_form_calculating_s3_question">Beim Dividieren geht es rückwärts: Die vorderen Zahlen werden geteilt und die Exponenten subtrahiert.</string>
+    <string name="learn_arithmetic_standard_form_calculating_s4_body">Beim Multiplizieren kann die vordere Zahl zu groß für das Fenster werden, und dann muss sie wieder hineingeholt werden.</string>
     <string name="learn_arithmetic_standard_form_calculating_s5_question">Die vorderen Zahlen ergeben 20, und das liegt außerhalb des Fensters.</string>
     <string name="learn_arithmetic_standard_form_calculating_s5_explanation">20 * 10^5 hat den richtigen Wert in der falschen Form: Lass das Komma eine Stelle nach links wandern und der Exponent steigt um eins.</string>
-    <string name="learn_arithmetic_standard_form_calculating_s6_question">Wie viel mal größer ist 8 * 10^7 als 8 * 10^4?</string>
+    <string name="learn_arithmetic_standard_form_calculating_s6_question">Wie viel mal so groß ist 8 * 10^7 wie 8 * 10^4?</string>
     <string name="learn_arithmetic_standard_form_calculating_s6_explanation">Die vorderen Zahlen sind gleich, also zählen nur die drei zusätzlichen Sprünge.</string>
     <string name="learn_unit_arithmetic_standard_form_q1_prompt">Welche ist 45 000 in wissenschaftlicher Schreibweise?</string>
     <string name="learn_unit_arithmetic_standard_form_q1_explanation">Die vordere Zahl muss zwischen 1 und 10 liegen, und 4.5 ist vier Sprünge unter 45 000.</string>
@@ -2178,7 +2178,7 @@
     <string name="learn_arithmetic_surds_s6_explanation">Eine Wurzel mit sich selbst multipliziert baut die Zahl wieder auf, aus der sie kam, genau so wie 3 Reihen zu 3 die 9 wieder aufbauen. Dass diese Wurzel nie aufhört, macht dabei keinen Unterschied.</string>
     <string name="learn_arithmetic_surds_simplify_title">Eine Wurzel vereinfachen</string>
     <string name="learn_arithmetic_surds_simplify_summary">Spalte den größten quadratischen Faktor ab.</string>
-    <string name="learn_arithmetic_surds_simplify_s1_body">Wurzeln multiplizieren sich direkt durch. Genau das erlaubt es, eine unhandliche Wurzel zu zerlegen: Spalte den größten quadratischen Faktor ab und zieh seine Wurzel exakt.</string>
+    <string name="learn_arithmetic_surds_simplify_s1_body">Wurzeln darfst du direkt miteinander multiplizieren. Genau das erlaubt es, eine unhandliche Wurzel zu zerlegen: Spalte den größten quadratischen Faktor ab und zieh seine Wurzel exakt.</string>
     <string name="learn_arithmetic_surds_simplify_s1_formula">√a * √b = √(ab)</string>
     <string name="learn_arithmetic_surds_simplify_s2_l1">Such einen quadratischen Faktor: 50 ist 25 × 2.</string>
     <string name="learn_arithmetic_surds_simplify_s2_l2">Die Wurzel teilt sich in zwei: √25 x √2.</string>
@@ -2196,9 +2196,9 @@
     <string name="learn_arithmetic_surds_arithmetic_s2_explanation">Drei von etwas und zwei mehr davon sind fünf davon. Unter der Wurzel passiert nichts.</string>
     <string name="learn_arithmetic_surds_arithmetic_s3_body">√2 + √3 lässt sich gar nicht zusammenfassen. Die zwei Wurzeln sind verschieden lang, also gibt es nichts zu addieren und die Summe ist schon fertig.</string>
     <string name="learn_arithmetic_surds_arithmetic_s3_formula">√2 + √3 bleibt, wie es ist</string>
-    <string name="learn_arithmetic_surds_arithmetic_s4_l1">Wurzeln multiplizieren sich direkt durch.</string>
+    <string name="learn_arithmetic_surds_arithmetic_s4_l1">Wurzeln direkt miteinander multiplizieren.</string>
     <string name="learn_arithmetic_surds_arithmetic_s4_l3">36 ist eine Quadratzahl.</string>
-    <string name="learn_arithmetic_surds_arithmetic_s5_explanation">Direkt durchmultipliziert ergibt sich √100, und diese Wurzel hört auf.</string>
+    <string name="learn_arithmetic_surds_arithmetic_s5_explanation">Direkt multipliziert ergibt sich √100, und diese Wurzel hört auf.</string>
     <string name="learn_arithmetic_surds_arithmetic_s6_question">Eine Wurzel im Quadrat baut die Zahl darunter wieder auf. Was ist √7 im Quadrat?</string>
     <string name="learn_arithmetic_surds_arithmetic_s6_explanation">Quadrieren und Wurzelziehen heben einander auf, also kommt die Zahl unverändert zurück.</string>
     <string name="learn_unit_arithmetic_surds_q1_prompt">Welche davon ist keine ganze Zahl?</string>
@@ -2212,14 +2212,14 @@
     <string name="learn_arithmetic_bounds_s1_body">Runden wirft Information weg. Eine Wand mit 40 cm auf 10 cm genau war nie genau 40: Alles ab 35 cm wird darauf gerundet, und alles unter 45 cm ebenso.</string>
     <string name="learn_arithmetic_bounds_s1_formula">35 &lt;= Länge &lt; 45</string>
     <string name="learn_arithmetic_bounds_s2_question">Eine Menschenmenge wird mit 500 angegeben, auf 100 genau. Wie klein könnte sie gewesen sein?</string>
-    <string name="learn_arithmetic_bounds_s2_explanation">Hundert halbiert unter 500. Von da an wird alles auf 500 gerundet.</string>
+    <string name="learn_arithmetic_bounds_s2_explanation">Die Hälfte von hundert unter 500. Von da an wird alles auf 500 gerundet.</string>
     <string name="learn_arithmetic_bounds_s3_body">Die zwei Enden werden nicht gleich behandelt. Das untere gehört dazu, denn 450 wird auf 500 aufgerundet. Das obere nicht: 550 wird auf 600 aufgerundet, also endet der Bereich knapp davor.</string>
     <string name="learn_arithmetic_bounds_s3_formula">450 &lt;= Menge &lt; 550</string>
     <string name="learn_arithmetic_bounds_s4_body">Die zwei Enden haben Namen. Die untere Grenze ist der kleinste mögliche Wert der Messung, und die obere Grenze ist die Zahl, kurz vor der sie stehen bleibt.</string>
     <string name="learn_arithmetic_bounds_s4_formula">untere 35, obere 45</string>
-    <string name="learn_arithmetic_bounds_s5_question">Ein Sack wiegt 60 kg auf 10 kg genau. Wie wenig kann er wiegen, in Kilogramm?</string>
-    <string name="learn_arithmetic_bounds_s5_explanation">Zehn halbiert unter 60. Bei 55 wird noch auf 60 aufgerundet.</string>
-    <string name="learn_arithmetic_bounds_s6_question">Ein Feld wird mit 300 m auf 50 m genau angegeben. Wo beginnt sein Bereich?</string>
+    <string name="learn_arithmetic_bounds_s5_question">Ein Sack wiegt 60 kg, auf 10 kg genau. Wie wenig kann er wiegen, in Kilogramm?</string>
+    <string name="learn_arithmetic_bounds_s5_explanation">Die Hälfte von zehn unter 60. Bei 55 wird noch auf 60 aufgerundet.</string>
+    <string name="learn_arithmetic_bounds_s6_question">Ein Feld wird mit 300 m angegeben, auf 50 m genau. Wo beginnt sein Bereich?</string>
     <string name="learn_arithmetic_bounds_s6_explanation">Die halbe Rundungseinheit auf jeder Seite: die Hälfte von 50 ist 25, also reicht der Bereich von 275 m bis knapp unter 325 m.</string>
     <string name="learn_arithmetic_bounds_significant_title">Signifikante Stellen</string>
     <string name="learn_arithmetic_bounds_significant_summary">Ab der ersten Ziffer zählen, die etwas bedeutet.</string>
@@ -2246,21 +2246,21 @@
     <string name="learn_arithmetic_bounds_calculating_s4_question">Zwei Regalbretter, jedes 50 cm auf 10 cm genau, werden aneinandergelegt. Wie weit können sie reichen?</string>
     <string name="learn_arithmetic_bounds_calculating_s4_explanation">Jedes Brett bleibt knapp unter 55, also bleiben die zwei knapp unter 110, ohne je dort anzukommen.</string>
     <string name="learn_arithmetic_bounds_calculating_s5_question">Eine Fahrt ist 120 km lang, auf 10 km genau. Wie groß ist ihre untere Grenze, in Kilometern?</string>
-    <string name="learn_arithmetic_bounds_calculating_s5_explanation">Zehn halbiert unter 120, denn 115 wird noch auf 120 aufgerundet.</string>
+    <string name="learn_arithmetic_bounds_calculating_s5_explanation">Die Hälfte von zehn unter 120, denn 115 wird noch auf 120 aufgerundet.</string>
     <string name="learn_arithmetic_bounds_calculating_s6_question">Die Subtraktion ist der Sonderfall. Welches Paar von Grenzen ergibt das größte Ergebnis?</string>
     <string name="learn_arithmetic_bounds_calculating_s6_o1">beide oberen Grenzen</string>
     <string name="learn_arithmetic_bounds_calculating_s6_o2">beide unteren Grenzen</string>
     <string name="learn_arithmetic_bounds_calculating_s6_o3">obere minus untere</string>
     <string name="learn_arithmetic_bounds_calculating_s6_o4">untere minus obere</string>
     <string name="learn_arithmetic_bounds_calculating_s6_explanation">Fang so hoch wie möglich an und zieh so wenig wie möglich ab.</string>
-    <string name="learn_unit_arithmetic_bounds_q1_prompt">Eine Masse ist 8 kg auf ein Kilogramm genau. Wo beginnt ihr Bereich?</string>
+    <string name="learn_unit_arithmetic_bounds_q1_prompt">Eine Masse ist 8 kg, auf ein Kilogramm genau. Wo beginnt ihr Bereich?</string>
     <string name="learn_unit_arithmetic_bounds_q1_explanation">Ein halbes Kilogramm unter 8, denn 7.5 wird auf 8 aufgerundet.</string>
     <string name="learn_unit_arithmetic_bounds_q2_prompt">Ein Regalbrett ist 200 cm lang, auf 10 cm genau. Welche Längen werden darauf gerundet?</string>
-    <string name="learn_unit_arithmetic_bounds_q2_explanation">Zehn halbiert auf jeder Seite, und das obere Ende gehört nicht dazu.</string>
+    <string name="learn_unit_arithmetic_bounds_q2_explanation">Die Hälfte von zehn auf jeder Seite, und das obere Ende gehört nicht dazu.</string>
     <string name="learn_unit_arithmetic_bounds_q3_explanation">5 und 7 sind die zwei Ziffern, und die 4 dahinter rundet nichts auf.</string>
     <string name="learn_unit_arithmetic_bounds_q4_explanation">Das Zählen beginnt bei der 6, und die letzte Null wurde mit Absicht geschrieben: 6, 8 und 0.</string>
-    <string name="learn_unit_arithmetic_bounds_q5_prompt">Eine Länge ist 46 cm auf einen Zentimeter genau. Wie groß ist ihre obere Grenze, in Zentimetern?</string>
-    <string name="learn_unit_arithmetic_bounds_q5_explanation">Einen halben Zentimeter über 46, und die Länge bleibt knapp darunter.</string>
+    <string name="learn_unit_arithmetic_bounds_q5_prompt">Eine Länge ist 46 cm, auf einen Zentimeter genau. Wie groß ist ihre obere Grenze, in Zentimetern?</string>
+    <string name="learn_unit_arithmetic_bounds_q5_explanation">Ein halber Zentimeter über 46, und die Länge bleibt knapp darunter.</string>
     <string name="learn_unit_arithmetic_bounds_q6_prompt">Zwei Massen, jede 20 g auf ein Gramm genau, werden addiert. Wie groß ist die untere Grenze der Summe, in Gramm?</string>
     <string name="learn_unit_arithmetic_bounds_q6_explanation">Jede ist mindestens 19.5 g, also sind die zwei zusammen mindestens 39 g.</string>
     <string name="learn_unit_geometry_flat_shapes_title">Ebene Formen</string>
@@ -2289,12 +2289,12 @@
     <string name="learn_geometry_flat_shapes_curves_s6_explanation">Nur Quadrate haben alle vier Seiten gleich lang.</string>
     <string name="learn_geometry_flat_shapes_sorting_title">Formen sortieren</string>
     <string name="learn_geometry_flat_shapes_sorting_summary">Größe und Drehung ändern nichts daran, was eine Form ist.</string>
-    <string name="learn_geometry_flat_shapes_sorting_s1_body">Formen sortieren sich nach der Anzahl ihrer Seiten, egal wie groß sie gezeichnet sind.</string>
+    <string name="learn_geometry_flat_shapes_sorting_s1_body">Formen werden nach der Anzahl ihrer Seiten sortiert, egal wie groß sie gezeichnet sind.</string>
     <string name="learn_geometry_flat_shapes_sorting_s2_body">Eine Form zu drehen ändert nicht, was sie ist. Ein Dreieck, das auf seiner Spitze steht, ist immer noch ein Dreieck.</string>
     <string name="learn_geometry_flat_shapes_sorting_s3_question">Welche Form hat eine Seite mehr als ein Fünfeck?</string>
     <string name="learn_geometry_flat_shapes_sorting_s3_explanation">Ein Fünfeck hat fünf, also ist eine mehr sechs.</string>
     <string name="learn_geometry_flat_shapes_sorting_s4_question">Eine Form hat 3 Ecken. Wie viele Seiten hat sie?</string>
-    <string name="learn_geometry_flat_shapes_sorting_s4_explanation">Seiten und Ecken kommen immer in gleicher Anzahl.</string>
+    <string name="learn_geometry_flat_shapes_sorting_s4_explanation">Eine Form hat immer genauso viele Seiten wie Ecken.</string>
     <string name="learn_geometry_flat_shapes_sorting_s5_body">Ein Quadrat ist ein Rechteck, bei dem zufällig alle vier Seiten gleich lang sind, also gehört es in beide Stapel zugleich.</string>
     <string name="learn_unit_geometry_flat_shapes_q1_explanation">Ein Fünfeck hat fünf.</string>
     <string name="learn_unit_geometry_flat_shapes_q2_prompt">Wie heißt diese Form?</string>
@@ -2362,14 +2362,14 @@
     <string name="learn_geometry_angles_adding_s5_body">Die drei Winkel in jedem Dreieck ergeben immer zusammen 180, in welche Form es auch gezogen wird.</string>
     <string name="learn_geometry_angles_adding_s6_question">Ein Dreieck hat Winkel von 40 und 75 Grad. Wie groß ist der dritte?</string>
     <string name="learn_geometry_angles_turns_title">Einmal ganz herum drehen</string>
-    <string name="learn_geometry_angles_turns_summary">Viertel-, Halb- und volle Drehungen, und was übrig bleibt.</string>
+    <string name="learn_geometry_angles_turns_summary">Viertel-, halbe und volle Drehungen, und was übrig bleibt.</string>
     <string name="learn_geometry_angles_turns_s1_body">Eine volle Drehung bringt dich dorthin zurück, wo du angefangen hast. Das sind vier rechte Winkel oder 360 Grad.</string>
     <string name="learn_geometry_angles_turns_s2_question">Wie viele rechte Winkel ergeben eine volle Drehung?</string>
     <string name="learn_geometry_angles_turns_s2_explanation">Vier Vierteldrehungen, und 4 × 90 = 360.</string>
     <string name="learn_geometry_angles_turns_s3_body">Eine halbe Drehung sind zwei rechte Winkel hintereinander, und deshalb taucht die 180 immer wieder auf.</string>
     <string name="learn_geometry_angles_turns_s4_question">Wie viel Grad hat eine Dreivierteldrehung?</string>
     <string name="learn_geometry_angles_turns_s4_explanation">Dreimal 90.</string>
-    <string name="learn_geometry_angles_turns_s5_body">Jeder Winkel hat einen überstumpfen Partner: das, was von der vollen Drehung übrig bleibt, wenn du andersherum gehst. Diese 170 lassen 190 hinter sich.</string>
+    <string name="learn_geometry_angles_turns_s5_body">Jeder Winkel hat einen überstumpfen Partner: das, was von der vollen Drehung übrig bleibt, wenn du andersherum gehst. Bei diesen 170 bleiben 190 übrig.</string>
     <string name="learn_geometry_angles_turns_s6_question">Wenn du andersherum gehst, wie viel der Drehung bleibt übrig?</string>
     <string name="learn_geometry_angles_turns_s6_explanation">Die zwei zusammen müssen eine ganze Drehung ergeben.</string>
     <string name="learn_unit_geometry_angles_q1_prompt">Wie viel Grad hat dieser Winkel?</string>
@@ -2389,18 +2389,18 @@
     <string name="learn_g35_geometry_quadrilaterals_s3_question">Was gilt immer für eine Raute?</string>
     <string name="learn_g35_geometry_quadrilaterals_s3_o1">Sie hat vier rechte Winkel</string>
     <string name="learn_g35_geometry_quadrilaterals_s3_o4">Sie hat drei Seiten</string>
-    <string name="learn_g35_geometry_quadrilaterals_s3_explanation">Eine Raute ist ein umgekipptes Quadrat: gleich lange Seiten, beliebige Winkel.</string>
+    <string name="learn_g35_geometry_quadrilaterals_s3_explanation">Eine Raute ist ein schief gedrücktes Quadrat: gleich lange Seiten, beliebige Winkel.</string>
     <string name="learn_g35_geometry_quadrilaterals_s4_body">Die Winkel in einem Viereck ergeben immer zusammen 360, denn es zerfällt in zwei Dreiecke mit je 180.</string>
     <string name="learn_g35_geometry_quadrilaterals_s5_question">Wie viel Grad ergeben die Winkel in einem Viereck zusammen?</string>
     <string name="learn_g35_geometry_quadrilaterals_s5_explanation">Teile es in zwei Dreiecke: 180 + 180.</string>
     <string name="learn_g35_geometry_quadrilaterals_s6_question">Drei Winkel sind 90, 90 und 100. Wie groß ist der vierte?</string>
     <string name="learn_geometry_quadrilaterals_triangles_title">Dreiecke sortieren</string>
     <string name="learn_geometry_quadrilaterals_triangles_summary">Nach ihren Seiten und nach ihrem größten Winkel.</string>
-    <string name="learn_geometry_quadrilaterals_triangles_s1_body">Dreiecke sortieren sich nach ihren Seiten. Drei gleich lange Seiten heißt gleichseitig, zwei heißt gleichschenklig, und gar keine heißt ungleichseitig.</string>
-    <string name="learn_geometry_quadrilaterals_triangles_s2_body">Sie sortieren sich auch nach ihrem größten Winkel. Ein rechtwinkliges Dreieck hat eine rechte Ecke, und kein Dreieck kann zwei davon haben.</string>
+    <string name="learn_geometry_quadrilaterals_triangles_s1_body">Dreiecke sortiert man nach ihren Seiten. Drei gleich lange Seiten heißt gleichseitig, zwei heißt gleichschenklig, und gar keine heißt ungleichseitig.</string>
+    <string name="learn_geometry_quadrilaterals_triangles_s2_body">Man sortiert sie auch nach ihrem größten Winkel. Ein rechtwinkliges Dreieck hat eine rechte Ecke, und kein Dreieck kann zwei davon haben.</string>
     <string name="learn_geometry_quadrilaterals_triangles_s3_question">Ein Dreieck hat genau zwei gleich lange Seiten. Wie heißt es?</string>
     <string name="learn_geometry_quadrilaterals_triangles_s3_explanation">Zwei gleich lange Seiten, und die zwei Winkel ihnen gegenüber sind ebenfalls gleich.</string>
-    <string name="learn_geometry_quadrilaterals_triangles_s4_body">Ein gleichseitiges Dreieck hat zu seinen drei gleich langen Seiten auch drei gleiche Winkel, und 180 durch drei geteilt lässt je 60.</string>
+    <string name="learn_geometry_quadrilaterals_triangles_s4_body">Ein gleichseitiges Dreieck hat zu seinen drei gleich langen Seiten auch drei gleiche Winkel, und 180 durch drei geteilt ergibt je 60.</string>
     <string name="learn_geometry_quadrilaterals_triangles_s5_question">Wie viel Grad hat jeder Winkel eines gleichseitigen Dreiecks?</string>
     <string name="learn_geometry_quadrilaterals_triangles_s6_question">Kann ein Dreieck zwei rechte Winkel haben?</string>
     <string name="learn_geometry_quadrilaterals_triangles_s6_o1">Ja</string>
@@ -2419,7 +2419,7 @@
     <string name="learn_geometry_quadrilaterals_family_s4_o3">Nur wenn es ein Quadrat ist</string>
     <string name="learn_geometry_quadrilaterals_family_s4_o4">Nur wenn alle vier Seiten gleich lang sind</string>
     <string name="learn_geometry_quadrilaterals_family_s4_explanation">Ein Parallelogramm verlangt nur zwei Paar parallele Seiten, und die hat ein Rechteck.</string>
-    <string name="learn_geometry_quadrilaterals_family_s5_body">Ein Trapez hat nur ein Paar paralleler Seiten, und dieses eine fehlende Paar lässt es außerhalb der Parallelogramm-Familie.</string>
+    <string name="learn_geometry_quadrilaterals_family_s5_body">Ein Trapez hat nur ein Paar paralleler Seiten, und weil das zweite Paar fehlt, gehört es nicht zur Parallelogramm-Familie.</string>
     <string name="learn_geometry_quadrilaterals_family_s6_question">Wie viele Paare paralleler Seiten hat ein Parallelogramm?</string>
     <string name="learn_geometry_quadrilaterals_family_s6_explanation">Beide Paare gegenüberliegender Seiten verlaufen parallel.</string>
     <string name="learn_unit_geometry_quadrilaterals_q1_explanation">Das ist die Definition einer Raute.</string>
@@ -2463,7 +2463,7 @@
     <string name="learn_geometry_symmetry_around_title">Symmetrie zum Sehen</string>
     <string name="learn_geometry_symmetry_around_summary">Buchstaben und alltägliche Formen.</string>
     <string name="learn_geometry_symmetry_around_s1_body">Buchstaben, Blätter und Gesichter tragen alle Symmetrie in sich, und das ist ein großer Teil davon, warum sie richtig aussehen.</string>
-    <string name="learn_geometry_symmetry_around_s3_body">Manche Formen falten sich in eine Richtung, in die andere aber nicht. Ein gleichschenkliges Dreieck hat genau eine Achse, gerade herunter von seiner besonderen Ecke.</string>
+    <string name="learn_geometry_symmetry_around_s3_body">Manche Formen lassen sich in eine Richtung falten, in die andere aber nicht. Ein gleichschenkliges Dreieck hat genau eine Achse, von seiner Spitze gerade nach unten.</string>
     <string name="learn_geometry_symmetry_around_s4_question">Welcher Großbuchstabe hat eine waagerechte Symmetrieachse?</string>
     <string name="learn_geometry_symmetry_around_s4_explanation">Falte E in der Mitte quer und der obere Arm landet auf dem unteren.</string>
     <string name="learn_geometry_symmetry_around_s5_body">Eine Form kann Drehsymmetrie haben und gar keine Faltlinie. S und N passen beide nach einer halben Drehung, aber keines lässt sich auf sich selbst falten.</string>
@@ -2564,7 +2564,7 @@
     <string name="learn_unit_geometry_pythagoras_q5_o4">Sie sind immer gleich lang</string>
     <string name="learn_unit_geometry_pythagoras_q5_explanation">Die Hypotenuse liegt dem größten Winkel gegenüber, und der rechte Winkel ist hier der größte.</string>
     <string name="learn_unit_geometry_circles_title">Kreise</string>
-    <string name="learn_unit_geometry_circles_summary">Woher pi kommt, und die zwei Formeln, die es speist.</string>
+    <string name="learn_unit_geometry_circles_summary">Woher pi kommt, und die zwei Formeln, in denen es steckt.</string>
     <string name="learn_g68_geometry_circles_title">Radius, Durchmesser und pi</string>
     <string name="learn_g68_geometry_circles_summary">Woher pi kommt.</string>
     <string name="learn_g68_geometry_circles_s1_body">Der Durchmesser geht durch die Mitte, also ist er doppelt so lang wie der Radius.</string>
@@ -2582,22 +2582,22 @@
     <string name="learn_geometry_circles_area_s4_question">Ein Kreis hat den Radius 4 cm. Wie groß ist seine Fläche in Quadratzentimetern, wenn pi als 3.14 gerechnet wird?</string>
     <string name="learn_geometry_circles_area_s4_explanation">16 Quadrateinheiten, jede pi wert.</string>
     <string name="learn_geometry_circles_area_s5_body">Der Umfang benutzt den Radius einmal, die Fläche zweimal. Das ist der ganze Unterschied zwischen den zwei Formeln, und deshalb sind ihre Einheiten verschieden.</string>
-    <string name="learn_geometry_circles_area_s6_explanation">Der Radius wird quadriert, also verdoppelt sein Verdoppeln das Ergebnis gleich zweimal.</string>
+    <string name="learn_geometry_circles_area_s6_explanation">Der Radius wird quadriert, also verdoppelt sich das Ergebnis gleich zweimal, wenn du ihn verdoppelst.</string>
     <string name="learn_geometry_circles_using_title">Rückwärts rechnen</string>
     <string name="learn_geometry_circles_using_summary">Vom Umfang oder von der Fläche zurück zum Kreis.</string>
     <string name="learn_geometry_circles_using_s1_body">Jede Kreisaufgabe beginnt damit, zu klären, welche Größe gegeben ist. Zuerst zu halbieren oder zu verdoppeln verhindert die meisten Fehler.</string>
     <string name="learn_geometry_circles_using_s2_question">Ein Kreis hat den Umfang 31.4 cm, mit pi als 3.14. Wie groß ist sein Durchmesser?</string>
     <string name="learn_geometry_circles_using_s2_explanation">Umfang geteilt durch pi ergibt wieder den Durchmesser.</string>
-    <string name="learn_geometry_circles_using_s3_body">Die Formeln laufen in beide Richtungen. Der Umfang teilt sich zurück zum Durchmesser, und die Fläche wird durch pi geteilt und dann zurück zum Radius gewurzelt.</string>
+    <string name="learn_geometry_circles_using_s3_body">Die Formeln laufen in beide Richtungen. Teilst du den Umfang durch pi, bekommst du den Durchmesser; teilst du die Fläche durch pi und ziehst die Wurzel, bekommst du den Radius.</string>
     <string name="learn_geometry_circles_using_s4_question">Ein Kreis hat die Fläche 78.5 Quadratzentimeter, mit pi als 3.14. Wie groß ist der Radius mal sich selbst?</string>
-    <string name="learn_geometry_circles_using_s4_explanation">Durch pi zu teilen lässt r im Quadrat übrig, und der Radius selbst ist dessen Quadratwurzel.</string>
+    <string name="learn_geometry_circles_using_s4_explanation">Teilst du durch pi, bleibt r im Quadrat übrig, und der Radius selbst ist dessen Quadratwurzel.</string>
     <string name="learn_geometry_circles_using_s5_body">Ein halber Kreis behält die halbe gebogene Kante, bekommt aber den Durchmesser als gerade dazu, also ist sein Umfang nicht einfach der halbe Kreisumfang.</string>
     <string name="learn_geometry_circles_using_s6_question">Ein Halbkreis hat den Durchmesser 10 cm. Wie lang ist seine gebogene Kante, mit pi als 3.14?</string>
     <string name="learn_geometry_circles_using_s6_explanation">Einmal ganz herum sind 31.4 cm, und die gebogene Kante ist die Hälfte davon.</string>
     <string name="learn_unit_geometry_circles_q1_prompt">Der Durchmesser ist 18 cm. Wie groß ist der Radius?</string>
     <string name="learn_unit_geometry_circles_q2_prompt">Umfang eines Kreises mit 10 cm Durchmesser, pi als 3.14?</string>
     <string name="learn_unit_geometry_circles_q3_prompt">Fläche eines Kreises mit 4 cm Radius, pi als 3.14?</string>
-    <string name="learn_unit_geometry_circles_q4_prompt">Welche Formel gibt den Umfang?</string>
+    <string name="learn_unit_geometry_circles_q4_prompt">Welche Formel ergibt den Umfang?</string>
     <string name="learn_unit_geometry_circles_q4_explanation">Zwei Radien ergeben den Durchmesser, und pi Durchmesser ergeben den Weg herum.</string>
     <string name="learn_unit_geometry_circles_q5_explanation">In der Flächenformel wird der Radius quadriert.</string>
     <string name="learn_unit_geometry_circles_q6_prompt">Ein Kreis hat den Umfang 62.8 cm, pi als 3.14. Wie groß ist sein Durchmesser?</string>
@@ -2641,11 +2641,11 @@
     <string name="learn_geometry_volume_cylinders_s3_formula">1 Liter = 1000 cm³</string>
     <string name="learn_geometry_volume_cylinders_s4_question">Ein Behälter ist 10 mal 10 mal 10 cm. Wie viele Liter fasst er?</string>
     <string name="learn_geometry_volume_cylinders_s4_explanation">1000 Kubikzentimeter, und das ist genau ein Liter.</string>
-    <string name="learn_geometry_volume_cylinders_s5_body">Den Radius eines Zylinders zu verdoppeln gibt das vierfache Volumen, denn der Radius wird quadriert. Seine Höhe zu verdoppeln verdoppelt es nur.</string>
+    <string name="learn_geometry_volume_cylinders_s5_body">Verdoppelst du den Radius eines Zylinders, vervierfacht sich das Volumen, denn der Radius wird quadriert. Verdoppelst du die Höhe, verdoppelt es sich nur.</string>
     <string name="learn_geometry_volume_cylinders_s6_question">Die Höhe eines Zylinders wird verdoppelt und sein Radius bleibt gleich. Sein Volumen wird multipliziert mit...</string>
     <string name="learn_geometry_volume_cylinders_s6_explanation">Die Höhe kommt in der Formel einmal vor, also ändert sie das Ergebnis einmal.</string>
     <string name="learn_unit_geometry_volume_q1_prompt">Wie groß ist das Volumen einer Schachtel von 5 mal 4 mal 3 cm?</string>
-    <string name="learn_unit_geometry_volume_q2_prompt">Was gibt das Volumen jedes Prismas?</string>
+    <string name="learn_unit_geometry_volume_q2_prompt">Was ergibt das Volumen jedes Prismas?</string>
     <string name="learn_unit_geometry_volume_q2_o1">Umfang x Höhe</string>
     <string name="learn_unit_geometry_volume_q2_o2">Querschnitt x Länge</string>
     <string name="learn_unit_geometry_volume_q2_explanation">Der Querschnitt wiederholt sich unverändert.</string>
@@ -2687,11 +2687,11 @@
     <string name="learn_geometry_similarity_using_title">Ähnliche Dreiecke nutzen</string>
     <string name="learn_geometry_similarity_using_summary">Ein Seitenpaar legt alle anderen fest.</string>
     <string name="learn_geometry_similarity_using_s1_body">Zwei Dreiecke mit gleichen Winkeln müssen ähnlich sein, also legt ein einziges Seitenpaar jede andere Länge zwischen ihnen fest.</string>
-    <string name="learn_geometry_similarity_using_s2_body">Ordne die Seiten in derselben Reihenfolge zu, bevor du teilst, sonst kommt der Faktor auf dem Kopf heraus.</string>
+    <string name="learn_geometry_similarity_using_s2_body">Ordne die Seiten in derselben Reihenfolge zu, bevor du teilst, sonst steht der Faktor auf dem Kopf.</string>
     <string name="learn_geometry_similarity_using_s3_question">Ein Dreieck hat die Seiten 3 und 4. Ein ähnliches hat 9 an der Stelle der 3. Was steht an der Stelle der 4?</string>
     <string name="learn_geometry_similarity_using_s3_explanation">Der Faktor ist 9 / 3 = 3, also wird aus der 4 eine 12.</string>
     <string name="learn_geometry_similarity_using_s4_question">Ein 2 m langer Stab wirft einen 3 m langen Schatten. Ein Baum wirft im selben Moment einen 30 m langen Schatten. Wie hoch ist der Baum, in Metern?</string>
-    <string name="learn_geometry_similarity_using_s4_explanation">Der Schatten ist zehnmal länger, also ist der Baum zehnmal höher als der Stab.</string>
+    <string name="learn_geometry_similarity_using_s4_explanation">Der Schatten ist zehnmal so lang, also ist der Baum zehnmal so hoch wie der Stab.</string>
     <string name="learn_geometry_similarity_using_s5_body">Schatten, Karten und Maßstabszeichnungen sind alle dieselbe Idee: ein einziger Faktor, der durch jede Länge im Bild geht.</string>
     <string name="learn_geometry_similarity_using_s6_explanation">Die Flächen liegen um den Faktor 2.25 auseinander, und die Quadratwurzel aus 2.25 ist 1.5.</string>
     <string name="learn_unit_geometry_similarity_q1_prompt">Zwei ähnliche Formen haben den Streckfaktor 3. Ihre Flächen unterscheiden sich um den Faktor...</string>
@@ -2704,7 +2704,7 @@
     <string name="learn_unit_geometry_similarity_q5_explanation">Die Flächen liegen um den Faktor 2.25 auseinander, und 1.5 im Quadrat ist 2.25.</string>
     <string name="learn_unit_geometry_similarity_q6_prompt">Ein 3-4-5-Dreieck wird mit 4 gestreckt. Wie lang ist seine längste Seite?</string>
     <string name="learn_unit_geometry_transformations_title">Abbildungen</string>
-    <string name="learn_unit_geometry_transformations_summary">Schieben, spiegeln, drehen und die Größe ändern, und was jede davon erhält.</string>
+    <string name="learn_unit_geometry_transformations_summary">Schieben, spiegeln, drehen und die Größe ändern, und was dabei jeweils erhalten bleibt.</string>
     <string name="learn_g910_geometry_transformations_title">Verschiebungen und Spiegelungen</string>
     <string name="learn_g910_geometry_transformations_summary">Verschiebungen und Spiegelungen im Gitter.</string>
     <string name="learn_g910_geometry_transformations_s1_body">Verschiebungen schieben, Spiegelungen klappen um, Drehungen drehen, Streckungen ändern die Größe.</string>
@@ -2713,7 +2713,7 @@
     <string name="learn_g910_geometry_transformations_s4_body">Eine Spiegelung an der y-Achse dreht nur das Vorzeichen von x um.</string>
     <string name="learn_g910_geometry_transformations_s4_formula">(x, y) wird zu (-x, y)</string>
     <string name="learn_g910_geometry_transformations_s5_question">Spiegle diesen Punkt an der x-Achse. Wie lautet die neue y-Koordinate?</string>
-    <string name="learn_g910_geometry_transformations_s5_explanation">Eine Spiegelung an der x-Achse macht y negativ.</string>
+    <string name="learn_g910_geometry_transformations_s5_explanation">Eine Spiegelung an der x-Achse kehrt das Vorzeichen von y um.</string>
     <string name="learn_g910_geometry_transformations_s6_question">Eine Spiegelung an der x-Achse ändert das Vorzeichen von...</string>
     <string name="learn_g910_geometry_transformations_s6_o1">nur x</string>
     <string name="learn_g910_geometry_transformations_s6_o2">nur y</string>
@@ -2728,7 +2728,7 @@
     <string name="learn_geometry_transformations_rotations_s3_question">Dreh diesen Punkt um 180 Grad um den Ursprung. Wo landet er?</string>
     <string name="learn_geometry_transformations_rotations_s3_explanation">Eine halbe Drehung schickt einen Punkt geradewegs durch den Ursprung, also drehen sich beide Vorzeichen um.</string>
     <string name="learn_geometry_transformations_rotations_s4_question">Dreh diesen Punkt um 180 Grad um den Ursprung. Wie lautet seine neue x-Koordinate?</string>
-    <string name="learn_geometry_transformations_rotations_s5_body">Eine Drehung erhält jede Länge und jeden Winkel, also ist das Bild kongruent zum Ausgangspunkt.</string>
+    <string name="learn_geometry_transformations_rotations_s5_body">Eine Drehung erhält jede Länge und jeden Winkel, also ist das Bild kongruent zur Ausgangsform.</string>
     <string name="learn_geometry_transformations_rotations_s6_question">Was davon lässt jede Länge unverändert?</string>
     <string name="learn_geometry_transformations_rotations_s6_explanation">Nur eine Streckung ändert die Größe, und ihr Faktor ist es, der das tut.</string>
     <string name="learn_geometry_transformations_enlargements_title">Streckungen</string>
@@ -2739,7 +2739,7 @@
     <string name="learn_geometry_transformations_enlargements_s3_o1">Jede Länge verdoppelt sich</string>
     <string name="learn_geometry_transformations_enlargements_s3_o2">Jede Länge halbiert sich</string>
     <string name="learn_geometry_transformations_enlargements_s3_o3">Nichts ändert sich</string>
-    <string name="learn_geometry_transformations_enlargements_s3_explanation">Der Faktor multipliziert jede Länge, und mit einer Hälfte zu multiplizieren macht sie kürzer.</string>
+    <string name="learn_geometry_transformations_enlargements_s3_explanation">Der Faktor multipliziert jede Länge, und mit ein halb multipliziert wird sie kürzer.</string>
     <string name="learn_geometry_transformations_enlargements_s4_body">Ein negativer Faktor schickt die Form durch das Zentrum und auf der anderen Seite wieder hinaus, wo sie auf dem Kopf ankommt.</string>
     <string name="learn_geometry_transformations_enlargements_s4_formula">k = -1 ist eine halbe Drehung</string>
     <string name="learn_geometry_transformations_enlargements_s5_question">Eine 3 cm lange Seite wird mit dem Streckfaktor 4 gestreckt. Wie lang ist sie jetzt, in cm?</string>
@@ -2754,7 +2754,7 @@
     <string name="learn_unit_geometry_transformations_q6_o2">halb so lang</string>
     <string name="learn_unit_geometry_transformations_q6_o3">gleich groß</string>
     <string name="learn_unit_geometry_transformations_q6_o4">auf den Kopf gestellt</string>
-    <string name="learn_unit_geometry_transformations_q6_explanation">Der Faktor multipliziert jede Länge, und eine Hälfte verkürzt sie.</string>
+    <string name="learn_unit_geometry_transformations_q6_explanation">Der Faktor multipliziert jede Länge, und der Faktor ein halb verkürzt sie.</string>
     <string name="learn_unit_geometry_circle_theorems_title">Kreissätze</string>
     <string name="learn_unit_geometry_circle_theorems_summary">Winkel im Mittelpunkt und am Rand, Sehnenvierecke und Tangenten.</string>
     <string name="learn_g910_geometry_circle_theorems_title">Winkel im Mittelpunkt und am Rand</string>
@@ -2769,7 +2769,7 @@
     <string name="learn_g910_geometry_circle_theorems_s6_explanation">Die Hälfte des Mittelpunktswinkels, wie groß der auch sein mag.</string>
     <string name="learn_geometry_circle_theorems_cyclic_title">Sehnenvierecke</string>
     <string name="learn_geometry_circle_theorems_cyclic_summary">Gegenüberliegende Winkel ergeben zusammen 180.</string>
-    <string name="learn_geometry_circle_theorems_cyclic_s1_body">Ein Sehnenviereck hat alle vier Ecken auf dem Kreis liegen.</string>
+    <string name="learn_geometry_circle_theorems_cyclic_s1_body">Bei einem Sehnenviereck liegen alle vier Ecken auf dem Kreis.</string>
     <string name="learn_geometry_circle_theorems_cyclic_s2_body">Seine gegenüberliegenden Winkel ergeben zusammen 180.</string>
     <string name="learn_geometry_circle_theorems_cyclic_s3_question">Ein Winkel eines Sehnenvierecks ist 110. Wie viel Grad hat der gegenüberliegende?</string>
     <string name="learn_geometry_circle_theorems_cyclic_s4_explanation">Die zwei müssen zusammen 180 ergeben.</string>
@@ -2851,7 +2851,7 @@
     <string name="learn_shape_semicircle_name">Halbkreis</string>
     <string name="learn_shape_semicircle_fact">Ein halber Kreis, entlang seines Durchmessers geschnitten</string>
     <string name="learn_shape_star_name">Stern</string>
-    <string name="learn_shape_star_fact">5 Zacken · 10 Seiten, abwechselnd ein und aus</string>
+    <string name="learn_shape_star_fact">5 Zacken · 10 Seiten, abwechselnd nach innen und außen</string>
     <string name="learn_shape_cube_name">Würfel</string>
     <string name="learn_shape_cube_fact">6 quadratische Flächen · 12 Kanten · 8 Ecken</string>
     <string name="learn_shape_cuboid_name">Quader</string>
@@ -2879,12 +2879,12 @@
     <string name="learn_rulesguide_decimals_title">Dezimalzahlen und Prozente</string>
     <string name="learn_rulesguide_decimals_blurb">Dieselbe Menge auf drei Arten geschrieben.</string>
     <string name="learn_rulesguide_powers_title">Potenzen und Wurzeln</string>
-    <string name="learn_rulesguide_powers_blurb">Kurzschrift für das Multiplizieren einer Zahl mit sich selbst, und wie man es rückgängig macht.</string>
+    <string name="learn_rulesguide_powers_blurb">Kurzschreibweise für das Multiplizieren einer Zahl mit sich selbst, und wie man es rückgängig macht.</string>
     <string name="learn_rulesguide_rounding_title">Runden</string>
     <string name="learn_rulesguide_rounding_blurb">Eine Zahl auf die Größe kürzen, nach der die Frage verlangt.</string>
     <string name="learn_rule_minus_of_minus_meaning">Ein Minus vor einem Minus hebt es auf</string>
-    <string name="learn_rule_subtract_negative_meaning">Eine negative Zahl abzuziehen addiert</string>
-    <string name="learn_rule_add_negative_meaning">Eine negative Zahl zu addieren zieht ab</string>
+    <string name="learn_rule_subtract_negative_meaning">Eine negative Zahl abziehen heißt addieren</string>
+    <string name="learn_rule_add_negative_meaning">Eine negative Zahl addieren heißt abziehen</string>
     <string name="learn_rule_times_two_negatives_meaning">Zwei negative Zahlen ergeben multipliziert eine positive</string>
     <string name="learn_rule_times_one_negative_meaning">Eine negative Zahl dreht das Vorzeichen um</string>
     <string name="learn_rule_divide_negatives_meaning">Für die Division gilt dieselbe Vorzeichenregel wie für die Multiplikation</string>
@@ -2917,7 +2917,7 @@
     <string name="learn_rule_percent_of_meaning">Für einen Prozentsatz einer Menge erst durch 100 teilen, dann multiplizieren</string>
     <string name="learn_rule_percent_of_example">20% von 80 = 16</string>
     <string name="learn_rule_times_ten_meaning">Mal zehn schiebt das Komma eine Stelle nach rechts</string>
-    <string name="learn_rule_power_zero_meaning">Hoch eins ist sie selbst, und hoch null ist eins</string>
+    <string name="learn_rule_power_zero_meaning">Hoch eins bleibt die Zahl gleich, und hoch null ist eins</string>
     <string name="learn_rule_root_meaning">Eine Quadratwurzel macht ein Quadrat rückgängig: das, was mit sich selbst multipliziert wurde</string>
     <string name="learn_rule_powers_of_ten_meaning">Eine Zehnerpotenz ist eine Eins mit so vielen Nullen</string>
     <string name="learn_rule_powers_of_ten_example">10⁶ = 1 Million</string>
@@ -2931,7 +2931,7 @@
     <string name="learn_rule_times_zero_meaning">Alles mal null ist null</string>
     <string name="learn_rule_zero_shared_meaning">Null aufgeteilt bleibt null</string>
     <string name="learn_rule_square_meaning">Ein Quadrat ist eine Zahl mal sich selbst</string>
-    <string name="learn_rule_cube_meaning">Eine dritte Potenz sind drei davon multipliziert</string>
+    <string name="learn_rule_cube_meaning">Eine dritte Potenz sind drei gleiche Faktoren</string>
     <string name="learn_shape_triangular_prism_name">Dreiecksprisma</string>
     <string name="learn_shape_triangular_prism_fact">Zwei Dreiecksenden, dazwischen drei Rechtecke</string>
 
@@ -3062,7 +3062,7 @@
     <string name="learn_shared_which_ratio_matches_bar">Welches Verhältnis passt zum Balken?</string>
     <string name="learn_shared_which_shape_two_pairs_parallel">Welche Form hat zwei Paare paralleler Seiten und vier gleich lange Seiten?</string>
     <string name="learn_shared_which_square_shaded_more">Welches Quadrat ist stärker gefärbt?</string>
-    <string name="learn_shared_which_these_could_be_three">Was davon könnten die drei Seiten eines rechtwinkligen Dreiecks sein?</string>
+    <string name="learn_shared_which_these_could_be_three">Welche davon könnten die drei Seiten eines rechtwinkligen Dreiecks sein?</string>
     <string name="learn_shared_which_these_largest">Was davon ist am größten?</string>
     <string name="learn_shared_which_these_not_true_square">Was davon gilt NICHT für ein Quadrat?</string>
     <string name="learn_shared_which_these_smallest">Was davon ist am kleinsten?</string>

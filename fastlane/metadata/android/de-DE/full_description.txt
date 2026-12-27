@@ -1,7 +1,7 @@
 Minispiele für Gedächtnis, Fokus, Logik und Mathe, und dazu Mathe lernen mit Lektionen und Zertifikaten.
 
 <b>Kopfrechnen</b>:
-Folge den Ausdrücken; jedes Ergebnis ist die Basis für den nächsten.
+Folge den Rechnungen; jedes Ergebnis ist der Start für die nächste.
 
 <b>Kettenrechnung</b>:
 Löse die Formel Schritt für Schritt.
@@ -13,7 +13,7 @@ Erreiche das Ziel nur mit den gegebenen Zahlen und Operatoren.
 Löse die Brüche.
 
 <b>Wertevergleich</b>:
-Nimm den Ausdruck mit dem höchsten Wert.
+Wähle den Ausdruck mit dem höchsten Wert.
 
 <b>Blasensumme</b>:
 Addiere die Zahlen auf den schwebenden Blasen.
@@ -37,25 +37,25 @@ Merk dir die Formen, dann erkenne die versteckte.
 Felder leuchten auf; tippe sie in derselben Reihenfolge nach.
 
 <b>Farbverwirrung</b>:
-Tippe die Farbe der Tinte, nicht die, die das Wort nennt.
+Tippe die Farbe der Tinte an, nicht die, die das Wort nennt.
 
 <b>Farbige Formen</b>:
 Addiere die Punkte der richtigen Aussagen.
 
 <b>Orbit-Tracker</b>:
-Verfolge die markierten Bälle, während sie sich bewegen.
+Verfolge die markierten Kugeln, während sie sich bewegen.
 
 <b>Blitzmenge</b>:
-Tippe die Seite mit mehr Punkten.
+Tippe auf die Seite mit mehr Punkten.
 
 <b>Mini-Sudoku</b>:
-Jede Zeile, Spalte und jeder Block einmal jede Ziffer.
+Jede Ziffer einmal pro Zeile, Spalte und Block.
 
 <b>Mini-Schach</b>:
 Spiele das Szenario als Weiß gegen die CPU zu Ende.
 
 <b>Solo-Schach</b>:
-Schlage, bis nur der König bleibt. Jeder Zug muss schlagen.
+Schlage, bis nur der König bleibt. Schlagen ist Pflicht.
 
 <b>Mini-Dame</b>:
 Finde als Schwarz die Gewinnkombination auf dem 6x6-Brett.
@@ -73,7 +73,7 @@ Teile das Gitter in Rechtecke passend zu ihren Zahlen.
 Male das Meer um nummerierte Inseln, ohne 2x2-Block.
 
 <b>Katzen-Damen</b>:
-Eine Katze pro Zeile, Spalte und Farbzone; keine darf sich berühren.
+Eine Katze pro Zeile, Spalte und Farbzone; keine darf eine andere berühren.
 
 <b>Knoten</b>:
 Verbinde farbige Paare ohne Kreuzung; jedes Feld muss voll sein.
@@ -85,16 +85,16 @@ Verschiebe den Stapel auf den rechten Stab.
 Tippe die Zahlen so schnell du kannst der Reihe nach an.
 
 <b>Flaggen</b>:
-Nenne das Land; ein Fehler beendet den Lauf.
+Nenne das Land; ein Fehler beendet den Durchgang.
 
 <b>Zifferngedächtnis</b>:
-Merk dir Ziffern, löse kurz eine Rechnung, dann erinnere sie.
+Merk dir Ziffern, löse eine kurze Rechnung, gib die Ziffern wieder.
 
 <b>Finde das Neue</b>:
-Tippe das Tier, das du noch nicht gesehen hast.
+Tippe auf das Tier, das du noch nicht gesehen hast.
 
 <b>N-Back</b>:
-Tippe Match, wenn die Form die von vor N Schritten wiederholt.
+Tippe auf Treffer, wenn die Form die von vor N Schritten wiederholt.
 
 <b>Wordle</b>:
 Errate das Fünf-Buchstaben-Wort in sechs Versuchen.
@@ -109,7 +109,7 @@ Springe mit Stiften, bis einer übrig bleibt.
 Klassisches Sudoku, mehrere Schwierigkeitsstufen.
 
 <b>Schach</b>:
-Volles Schach gegen die CPU oder zu zweit auf einem Gerät.
+Komplettes Schach gegen die CPU oder zu zweit auf einem Gerät.
 
 <b>IQ-Test</b>:
 30 Matrizenrätsel in 15 Minuten, mit geschätztem IQ. Nur zum Spaß.
@@ -124,16 +124,16 @@ Errate die geheime 4-stellige Zahl.
 Tippe die wachsende Sequenz jede Runde von vorn nach.
 
 <b>Prisma räumen</b>:
-Tausche passende Kacheln, räume Reihen, leere das Feld.
+Tausche passende Kacheln, räume Reihen ab und leere das Feld.
 
 <b>Trio</b>:
 Finde drei Karten mit gleicher Form, Füllung oder Anzahl.
 
 <b>Mentale Rotation</b>:
-Ist der zweite Block der erste gedreht, oder gespiegelt?
+Ist der zweite Block der erste gedreht oder gespiegelt?
 
 <b>Mentale Flexibilität</b>:
-Ein Hinweispaar setzt die Regel; treffe das Ziel auf diesem Merkmal.
+Ein Paar gibt die Regel vor; wähle das Feld, das dem Ziel in diesem Merkmal gleicht.
 
 <b>Regelwechsel</b>:
 Sortiere Karten nach einer versteckten Regel, die sich ändert, sobald du sie hast.
