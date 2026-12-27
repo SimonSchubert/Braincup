@@ -7,7 +7,7 @@
     <string name="button_back">Volver</string>
     <string name="button_play_again">Jugar de nuevo</string>
     <string name="button_play_next_level">Jugar siguiente nivel</string>
-    <string name="finish_max_level_reached">Nivel máximo alcanzado. Espera a nuevo contenido.</string>
+    <string name="finish_max_level_reached">Nivel máximo alcanzado. Espera a que haya contenido nuevo.</string>
     <string name="finish_congruency_effect_title">Coste de congruencia</string>
     <string name="finish_congruency_effect_value">%1$s ms</string>
     <string name="finish_congruency_effect_explainer">Cuánto más tardaste cuando la palabra no coincidía con la tinta</string>
@@ -22,7 +22,7 @@
     <string name="achievements_button">Logros (%1$d/%2$d)</string>
     <string name="number_pad_backspace">Borrar el último dígito</string>
 
-    <string name="quit_game_title">¿Salir del juego?</string>
+    <string name="quit_game_title">¿Salir de la partida?</string>
     <string name="quit_game_message">Tu progreso en esta partida no se guardará.</string>
     <string name="game_goal_label">Meta</string>
     <string name="game_follow_directions">Sigue las instrucciones:</string>
@@ -55,16 +55,16 @@
     <string name="game_fraction_calculation">Cálculo de fracciones</string>
     <string name="game_value_comparison">Comparación de valores</string>
     <string name="game_path_finder">Buscador de caminos</string>
-    <string name="game_mini_sudoku">Mini Sudoku</string>
+    <string name="game_mini_sudoku">Mini sudoku</string>
     <string name="game_visual_memory">Memoria visual</string>
     <string name="game_pattern_sequence">Secuencia de patrones</string>
-    <string name="game_ghost_grid">Cuadrícula Fantasma</string>
-    <string name="game_color_confusion">Confusión de Colores</string>
+    <string name="game_ghost_grid">Cuadrícula fantasma</string>
+    <string name="game_color_confusion">Confusión de colores</string>
     <string name="game_flock">Bandada</string>
     <string name="game_rail_yard">Patio de maniobras</string>
-    <string name="game_orbit_tracker">Rastreador de Órbitas</string>
+    <string name="game_orbit_tracker">Rastreador de órbitas</string>
     <string name="game_bubble_sum">Suma burbujas</string>
-    <string name="game_bubble_sum_desc">Suma los números de las burbujas flotantes. Luego parpadean: recuérdalos.</string>
+    <string name="game_bubble_sum_desc">Suma los números de las burbujas flotantes. Más adelante, los números parpadean: recuérdalos.</string>
     <string name="bubble_sum_instruction">¿Cuál es la suma?</string>
     <string name="bubble_sum_demo_title">Suma los números flotantes</string>
     <string name="bubble_sum_demo_blink">Recuerda los valores cuando desaparecen.</string>
@@ -89,16 +89,16 @@
     <string name="head_count_demo_answer">Quedan dos dentro.</string>
     <string name="achievement_gold_quick_sum">Ábaco relámpago</string>
     <string name="achievement_gold_quick_sum_desc">Gana la medalla de oro en Suma rápida</string>
-    <string name="game_flash_crowd">Multitud Relámpago</string>
+    <string name="game_flash_crowd">Multitud relámpago</string>
     <string name="game_schulte_table">Tabla de Schulte</string>
-    <string name="game_mini_chess">Mini Ajedrez</string>
-    <string name="game_mini_checkers">Mini Damas</string>
+    <string name="game_mini_chess">Mini ajedrez</string>
+    <string name="game_mini_checkers">Mini damas</string>
     <string name="game_lights_out">Apaga las luces</string>
     <string name="game_sliding_puzzle">Rompecabezas deslizante</string>
     <string name="game_tower_of_hanoi">Torres de Hanói</string>
     <string name="game_shikaku">Shikaku</string>
     <string name="game_nurikabe">Nurikabe</string>
-    <string name="game_cat_queens">Reinas Felinas</string>
+    <string name="game_cat_queens">Reinas felinas</string>
     <string name="game_knot">Nudo</string>
     <string name="game_solo_chess">Ajedrez en solitario</string>
 
@@ -110,7 +110,7 @@
     <string name="game_fraction_calculation_desc">Resuelve las fracciones.</string>
     <string name="game_value_comparison_desc">Selecciona la expresión con el valor más alto.</string>
     <string name="game_path_finder_desc">Comienza en la posición marcada y sigue las flechas para encontrar el destino.</string>
-    <string name="game_mini_sudoku_desc">Rellena la pequeña cuadrícula para que cada fila, columna y bloque contenga cada número exactamente una vez.</string>
+    <string name="game_mini_sudoku_desc">Rellena la cuadrícula pequeña para que cada fila, columna y bloque contenga cada número exactamente una vez.</string>
     <string name="game_visual_memory_desc">Memoriza las formas en la cuadrícula, luego identifica la forma oculta cuando termine el temporizador.</string>
     <string name="game_pattern_sequence_desc">Descubre la regla que recorre cada fila de la cuadrícula y elige la pieza que la completa.</string>
     <string name="game_ghost_grid_desc">Observa cómo se iluminan las casillas una por una y luego tócalas en el mismo orden.</string>
@@ -121,7 +121,7 @@
     <string name="game_flash_crowd_desc">Los puntos parpadean brevemente en cada lado. Toca el lado que tenía más puntos. ¡No cuentes, confía en tu instinto!</string>
     <string name="game_schulte_table_desc">Toca los números en orden a partir del 1 lo más rápido que puedas.</string>
     <string name="game_schulte_instruction">Toca los números en orden: 1, 2, 3...</string>
-    <string name="game_mini_chess_desc">Termina el escenario de ajedrez como blancas. Da jaque mate al CPU antes de que te lo dé a ti.</string>
+    <string name="game_mini_chess_desc">Termina el escenario de ajedrez con blancas. Da jaque mate a la CPU antes de que te lo dé a ti.</string>
     <string name="game_mini_checkers_desc">Cada tablero esconde una combinación para ti con negras: una serie de jugadas que deja a la CPU una sola respuesta cada vez. Encuéntrala y gana.</string>
     <string name="game_lights_out_desc">Apaga todas las luces. Cada toque cambia la celda y sus cuatro vecinas.</string>
     <string name="game_sliding_puzzle_desc">Desliza las piezas al espacio vacío para ponerlas en orden.</string>
@@ -146,7 +146,7 @@
     <string name="moves_label">Movimientos: %1$d</string>
     <string name="mini_chess_thinking">La CPU está pensando…</string>
     <string name="mini_chess_round_won">Jaque mate</string>
-    <string name="mini_chess_round_lost">El CPU te hizo jaque mate</string>
+    <string name="mini_chess_round_lost">La CPU te dio jaque mate</string>
     <string name="mini_chess_round_draw">Empate</string>
     <string name="mini_chess_reset">Reiniciar</string>
     <string name="mini_chess_xp_gained">+%1$d XP</string>
@@ -172,7 +172,7 @@
     <string name="color_orange">Naranja</string>
     <string name="color_turquoise">Turquesa</string>
     <string name="color_pink">Rosa</string>
-    <string name="color_light_grey">Gris Claro</string>
+    <string name="color_light_grey">Gris claro</string>
     <string name="color_black">Negro</string>
     <string name="color_white">Blanco</string>
 
@@ -188,10 +188,10 @@
     <string name="shape_house">Casa</string>
     <string name="shape_arrow">Flecha</string>
 
-    <string name="solution_pointing_up">%2$s apuntando arriba (%1$s)</string>
-    <string name="solution_pointing_right">%2$s apuntando derecha (%1$s)</string>
-    <string name="solution_pointing_down">%2$s apuntando abajo (%1$s)</string>
-    <string name="solution_pointing_left">%2$s apuntando izquierda (%1$s)</string>
+    <string name="solution_pointing_up">%2$s hacia arriba (%1$s)</string>
+    <string name="solution_pointing_right">%2$s hacia la derecha (%1$s)</string>
+    <string name="solution_pointing_down">%2$s hacia abajo (%1$s)</string>
+    <string name="solution_pointing_left">%2$s hacia la izquierda (%1$s)</string>
     <string name="solution_figure">%2$s (%1$s)</string>
     <string name="solution_column_row">columna %1$d y fila %2$d</string>
     <string name="hint_remember">Recuerda %1$d</string>
@@ -202,12 +202,12 @@
 
     <string name="daily_challenge_title">Desafío diario</string>
     <plurals name="daily_challenge_subtitle_start">
-        <item quantity="one">Juega %1$d juego para mantener tu racha</item>
-        <item quantity="other">Juega %1$d juegos para mantener tu racha</item>
+        <item quantity="one">Juega %1$d partida para mantener tu racha</item>
+        <item quantity="other">Juega %1$d partidas para mantener tu racha</item>
     </plurals>
     <plurals name="daily_challenge_subtitle_start_no_streak">
-        <item quantity="one">Juega %1$d juego para empezar tu racha</item>
-        <item quantity="other">Juega %1$d juegos para empezar tu racha</item>
+        <item quantity="one">Juega %1$d partida para empezar tu racha</item>
+        <item quantity="other">Juega %1$d partidas para empezar tu racha</item>
     </plurals>
     <string name="daily_challenge_subtitle_progress">En progreso · %1$d de %2$d</string>
     <string name="daily_challenge_subtitle_done">Listo por hoy. ¡Vuelve mañana!</string>
@@ -239,7 +239,7 @@
     <string name="title_master">Maestro</string>
     <string name="title_grandmaster">Gran Maestro</string>
 
-    <string name="achievement_gold_mini_sudoku">Sabio del Sudoku</string>
+    <string name="achievement_gold_mini_sudoku">Sabio del sudoku</string>
     <string name="achievement_gold_mini_chess">Virtuoso del final</string>
     <string name="achievement_gold_mini_checkers">As de la combinación</string>
     <string name="achievement_gold_lights_out">Apagón total</string>
@@ -273,15 +273,15 @@
     <string name="achievement_mind_marathoner">Maratonista mental</string>
     <string name="achievement_iron_streak">Racha de hierro</string>
 
-    <string name="achievement_gold_mini_sudoku_desc">Gana la medalla de oro en Mini Sudoku</string>
-    <string name="achievement_gold_mini_chess_desc">Gana la medalla de oro en Mini Chess</string>
-    <string name="achievement_gold_mini_checkers_desc">Gana la medalla de oro en Mini Damas</string>
-    <string name="achievement_gold_lights_out_desc">Gana la medalla de oro en Lights Out</string>
-    <string name="achievement_gold_sliding_puzzle_desc">Gana la medalla de oro en Sliding Puzzle</string>
+    <string name="achievement_gold_mini_sudoku_desc">Gana la medalla de oro en Mini sudoku</string>
+    <string name="achievement_gold_mini_chess_desc">Gana la medalla de oro en Mini ajedrez</string>
+    <string name="achievement_gold_mini_checkers_desc">Gana la medalla de oro en Mini damas</string>
+    <string name="achievement_gold_lights_out_desc">Gana la medalla de oro en Apaga las luces</string>
+    <string name="achievement_gold_sliding_puzzle_desc">Gana la medalla de oro en Rompecabezas deslizante</string>
     <string name="achievement_gold_tower_of_hanoi_desc">Gana la medalla de oro en Torres de Hanói</string>
     <string name="achievement_gold_shikaku_desc">Gana la medalla de oro en Shikaku</string>
     <string name="achievement_gold_nurikabe_desc">Gana la medalla de oro en Nurikabe</string>
-    <string name="achievement_gold_cat_queens_desc">Gana la medalla de oro en Reinas Felinas</string>
+    <string name="achievement_gold_cat_queens_desc">Gana la medalla de oro en Reinas felinas</string>
     <string name="achievement_gold_knot_desc">Gana la medalla de oro en Nudo</string>
     <string name="achievement_gold_solo_chess_desc">Gana la medalla de oro en Ajedrez en solitario</string>
     <string name="achievement_gold_path_finder_desc">Gana la medalla de oro en Buscador de caminos</string>
@@ -292,46 +292,46 @@
     <string name="achievement_gold_chain_calculation_desc">Gana la medalla de oro en Cálculo en cadena</string>
     <string name="achievement_gold_fraction_calculation_desc">Gana la medalla de oro en Cálculo de fracciones</string>
     <string name="achievement_gold_value_comparison_desc">Gana la medalla de oro en Comparación de valores</string>
-    <string name="achievement_gold_ghost_grid_desc">Gana la medalla de oro en Cuadrícula Fantasma</string>
+    <string name="achievement_gold_ghost_grid_desc">Gana la medalla de oro en Cuadrícula fantasma</string>
     <string name="achievement_gold_visual_memory_desc">Gana la medalla de oro en Memoria visual</string>
-    <string name="achievement_gold_orbit_tracker_desc">Gana la medalla de oro en Rastreador de Órbitas</string>
+    <string name="achievement_gold_orbit_tracker_desc">Gana la medalla de oro en Rastreador de órbitas</string>
     <string name="achievement_gold_pattern_sequence_desc">Gana la medalla de oro en Secuencia de patrones</string>
-    <string name="achievement_gold_color_confusion_desc">Gana la medalla de oro en Confusión de Colores</string>
+    <string name="achievement_gold_color_confusion_desc">Gana la medalla de oro en Confusión de colores</string>
     <string name="achievement_gold_flock_desc">Gana la medalla de oro en Bandada</string>
     <string name="achievement_gold_rail_yard_desc">Gana la medalla de oro en Patio de maniobras</string>
     <string name="achievement_gold_head_count_desc">Gana la medalla de oro en Vaivén</string>
-    <string name="achievement_gold_flash_crowd_desc">Gana la medalla de oro en Multitud Relámpago</string>
+    <string name="achievement_gold_flash_crowd_desc">Gana la medalla de oro en Multitud relámpago</string>
     <string name="achievement_gold_schulte_table_desc">Gana la medalla de oro en Tabla de Schulte</string>
     <string name="achievement_gold_flags_desc">Gana la medalla de oro en Banderas</string>
 
     <string name="achievement_mind_marathoner_desc">Acumula 10.000 puntos en total</string>
     <string name="achievement_iron_streak_desc">Entrena 30 días seguidos</string>
 
-    <string name="achievement_sudoku_beginner">Brote de Sudoku</string>
+    <string name="achievement_sudoku_beginner">Brote de sudoku</string>
     <string name="achievement_sudoku_beginner_desc">Resuelve los 10 puzzles del nivel Principiante</string>
-    <string name="achievement_sudoku_easy">Erudito del Sudoku</string>
+    <string name="achievement_sudoku_easy">Erudito del sudoku</string>
     <string name="achievement_sudoku_easy_desc">Resuelve los 10 puzzles del nivel Fácil</string>
-    <string name="achievement_sudoku_medium">Estratega del Sudoku</string>
+    <string name="achievement_sudoku_medium">Estratega del sudoku</string>
     <string name="achievement_sudoku_medium_desc">Resuelve los 10 puzzles del nivel Medio</string>
-    <string name="achievement_sudoku_hard">Verdugo del Sudoku</string>
+    <string name="achievement_sudoku_hard">Verdugo del sudoku</string>
     <string name="achievement_sudoku_hard_desc">Resuelve los 10 puzzles del nivel Difícil</string>
-    <string name="achievement_sudoku_expert">Soberano del Sudoku</string>
+    <string name="achievement_sudoku_expert">Soberano del sudoku</string>
     <string name="achievement_sudoku_expert_desc">Resuelve los 10 puzzles del nivel Experto</string>
     <string name="game_flags">Banderas</string>
     <string name="game_flags_desc">Identifica el país por su bandera. Cada ronda añade más opciones y una respuesta incorrecta termina la partida.</string>
     <string name="game_flags_score">Puntuación: %1$d</string>
     <string name="game_flags_best">Mejor: %1$d</string>
-    <string name="game_digit_memory">Memoria de Dígitos</string>
+    <string name="game_digit_memory">Memoria de dígitos</string>
     <string name="game_digit_memory_desc">Memoriza una secuencia de dígitos, resuelve un problema matemático rápido y luego recuerda los dígitos.</string>
-    <string name="digit_memory_memorize">Memorizar</string>
-    <string name="digit_memory_solve">Resolver</string>
-    <string name="digit_memory_recall">Recordar</string>
+    <string name="digit_memory_memorize">Memoriza</string>
+    <string name="digit_memory_solve">Resuelve</string>
+    <string name="digit_memory_recall">Recuerda</string>
     <string name="achievement_gold_digit_memory">Cazacódigos</string>
-    <string name="achievement_gold_digit_memory_desc">Gana la medalla de oro en Memoria de Dígitos</string>
-    <string name="game_spot_the_new">Detecta lo Nuevo</string>
-    <string name="game_spot_the_new_desc">Toca el animal que no hayas visto antes. Un error termina el juego.</string>
-    <string name="achievement_gold_spot_the_new">Ojos Frescos</string>
-    <string name="achievement_gold_spot_the_new_desc">Gana la medalla de oro en Detecta lo Nuevo</string>
+    <string name="achievement_gold_digit_memory_desc">Gana la medalla de oro en Memoria de dígitos</string>
+    <string name="game_spot_the_new">Detecta lo nuevo</string>
+    <string name="game_spot_the_new_desc">Toca el animal que no hayas visto antes. Un error termina la partida.</string>
+    <string name="achievement_gold_spot_the_new">Ojos frescos</string>
+    <string name="achievement_gold_spot_the_new_desc">Gana la medalla de oro en Detecta lo nuevo</string>
     <string name="game_wordle">Wordle</string>
     <string name="game_wordle_desc">Adivina la palabra oculta de cinco letras en seis intentos. La respuesta siempre es un sustantivo.</string>
     <string name="achievement_gold_wordle">Maestro de palabras</string>
@@ -357,8 +357,8 @@
     <string name="simon_says_demo_title">Observa y repite</string>
     <string name="simon_says_demo_watch">En cada ronda solo se ilumina el botón nuevo.</string>
     <string name="simon_says_demo_repeat">Ahora toca toda la secuencia, desde el primer botón.</string>
-    <string name="achievement_gold_simon_says">Guardián de Patrones</string>
-    <string name="achievement_gold_simon_says_desc">Gana la medalla de oro en Simon Says</string>
+    <string name="achievement_gold_simon_says">Guardián de patrones</string>
+    <string name="achievement_gold_simon_says_desc">Gana la medalla de oro en Simón dice</string>
     <string name="instructions_best_score">Mejor puntuación: %1$s</string>
     <string name="instructions_leaderboard">Ver clasificación</string>
     <string name="science_note_based_on">Basado en %1$s</string>
@@ -383,7 +383,7 @@
     <string name="science_n_back_paradigm">Tarea N-Back</string>
     <string name="science_n_back_summary">Una medida estándar de la actualización de la memoria de trabajo: mantener al día una ventana móvil de los últimos elementos y juzgar con ella mientras sigue avanzando.</string>
     <string name="science_rule_shift_paradigm">Test de clasificación de tarjetas de Wisconsin</string>
-    <string name="science_rule_shift_summary">Una medida estándar de la formación de conceptos: hallar la regla de clasificación con nada más que un acierto-o-fallo, y luego notar cuándo cambia en silencio.</string>
+    <string name="science_rule_shift_summary">Una medida estándar de la formación de conceptos: descubrir la regla de clasificación sabiendo solo si aciertas o fallas, y notar después cuándo cambia sin avisar.</string>
     <string name="science_tower_of_hanoi_paradigm">Torres de Hanói</string>
     <string name="science_tower_of_hanoi_summary">Una medida estándar de la planificación: el rompecabezas exige movimientos que deshacen el avance antes de poder llegar a la meta.</string>
     <string name="brain_cup_button">Clasificación Braincup</string>
@@ -517,7 +517,7 @@
     <string name="country_lithuania">Lituania</string>
     <string name="country_luxembourg">Luxemburgo</string>
     <string name="country_macao">Macao</string>
-    <string name="country_macedonia">Macedonia</string>
+    <string name="country_macedonia">Macedonia del Norte</string>
     <string name="country_madagascar">Madagascar</string>
     <string name="country_malawi">Malaui</string>
     <string name="country_malaysia">Malasia</string>
@@ -580,11 +580,11 @@
     <string name="country_sierra_leone">Sierra Leona</string>
     <string name="country_singapore">Singapur</string>
     <string name="country_slovakia">Eslovaquia</string>
-    <string name="country_slovenia">Slovenia</string>
+    <string name="country_slovenia">Eslovenia</string>
     <string name="country_solomon_islands">Islas Salomón</string>
     <string name="country_somalia">Somalia</string>
     <string name="country_south_africa">Sudáfrica</string>
-    <string name="country_south_georgia_and_the_south_sandwich_islands">South Georgia and the South Sandwich Islands</string>
+    <string name="country_south_georgia_and_the_south_sandwich_islands">Islas Georgias del Sur y Sandwich del Sur</string>
     <string name="country_south_korea">Corea del Sur</string>
     <string name="country_south_sudan">Sudán del Sur</string>
     <string name="country_spain">España</string>
@@ -663,7 +663,7 @@
     <string name="accounts_edit_title">Editar cuenta</string>
     <string name="accounts_delete">Eliminar</string>
     <string name="accounts_delete_title">Eliminar cuenta</string>
-    <string name="accounts_delete_confirm">¿Eliminar %1$s? Los puntos y logros de esta cuenta se quedan en el dispositivo y se perderán.</string>
+    <string name="accounts_delete_confirm">¿Eliminar %1$s? Los puntos y logros de esta cuenta solo están en este dispositivo y se perderán.</string>
     <string name="accounts_save">Guardar</string>
     <string name="accounts_name_label">Nombre</string>
     <string name="accounts_play_desc">Guardado en Play Games</string>
@@ -677,20 +677,20 @@
     <string name="normal_sudoku_erase">Borrar</string>
     <string name="normal_sudoku_notes_mode">Notas</string>
     <string name="normal_sudoku_pen_mode">Bolígrafo</string>
-    <string name="normal_sudoku_notes_toggle">Activar modo notas</string>
+    <string name="normal_sudoku_notes_toggle">Activar o desactivar las notas</string>
     <string name="normal_sudoku_reset">Reiniciar</string>
     <string name="normal_sudoku_reset_title">¿Reiniciar el tablero?</string>
     <string name="normal_sudoku_reset_message">Se borran todas las cifras y notas que has escrito. Las pistas iniciales se mantienen.</string>
-    <string name="normal_sudoku_not_solved">No del todo correcto</string>
+    <string name="normal_sudoku_not_solved">No es del todo correcto</string>
     <string name="normal_sudoku_puzzle_label">%1$d</string>
     <string name="normal_sudoku_section_progress">%1$d / %2$d</string>
     <string name="normal_sudoku_solved">¡Resuelto!</string>
     <string name="normal_sudoku_title">Sudoku</string>
     <string name="normal_chess_button">Ajedrez normal</string>
     <string name="normal_chess_title">Ajedrez</string>
-    <string name="normal_chess_mode_cpu">Jugar contra CPU</string>
-    <string name="normal_chess_mode_human">Jugar contra humano</string>
-    <string name="normal_chess_mode_human_subtitle">Pasar y jugar en un dispositivo</string>
+    <string name="normal_chess_mode_cpu">Jugar contra la CPU</string>
+    <string name="normal_chess_mode_human">Dos jugadores</string>
+    <string name="normal_chess_mode_human_subtitle">Por turnos en el mismo dispositivo</string>
     <string name="normal_chess_difficulty">Dificultad</string>
     <string name="normal_chess_difficulty_easy">Fácil</string>
     <string name="normal_chess_difficulty_medium">Medio</string>
@@ -736,7 +736,7 @@
     <string name="checkmate_restart">Reiniciar</string>
     <string name="checkmate_next">Siguiente problema</string>
     <string name="checkmate_puzzle_number">Problema %1$d de %2$d</string>
-    <string name="checkmate_rating">Puntuación %1$d</string>
+    <string name="checkmate_rating">Dificultad %1$d</string>
     <string name="checkmate_stats">Resueltos %1$d · Racha %2$d · Récord %3$d</string>
 
 
@@ -749,25 +749,25 @@
     <string name="achievement_matchstick_master">Maestro de fósforos</string>
     <string name="achievement_matchstick_master_desc">Resuelve todos los acertijos de fósforos</string>
 
-    <string name="peg_solitaire_button">Solitario</string>
-    <string name="peg_solitaire_title">Solitario</string>
+    <string name="peg_solitaire_button">Senku</string>
+    <string name="peg_solitaire_title">Senku</string>
     <string name="peg_solitaire_pegs_left">Fichas restantes: %1$d</string>
-    <string name="peg_solitaire_howto">Salta una ficha sobre otra a un agujero vacío. Deja solo una ficha en el tablero.</string>
+    <string name="peg_solitaire_howto">Salta con una ficha por encima de otra hasta un hueco vacío. Deja solo una ficha en el tablero.</string>
     <string name="peg_solitaire_won">¡Resuelto! Queda una ficha.</string>
     <string name="peg_solitaire_won_perfect">¡Perfecto! Última ficha en el centro.</string>
     <string name="peg_solitaire_stuck">No quedan movimientos.</string>
     <string name="peg_solitaire_undo">Deshacer</string>
     <string name="peg_solitaire_restart">Reiniciar</string>
-    <string name="achievement_peg_solitaire_perfect">Maestro del solitario</string>
-    <string name="achievement_peg_solitaire_perfect_desc">Termina el solitario inglés con una ficha en el centro</string>
+    <string name="achievement_peg_solitaire_perfect">Maestro del senku</string>
+    <string name="achievement_peg_solitaire_perfect_desc">Termina el senku inglés con una ficha en el centro</string>
     <string name="achievement_checkmate_master">Maestro del mate</string>
     <string name="achievement_checkmate_master_desc">Resuelve los 60 problemas de mate</string>
 
     <string name="reversi_button">Reversi</string>
     <string name="reversi_title">Reversi</string>
-    <string name="reversi_mode_cpu">Jugar contra CPU</string>
-    <string name="reversi_mode_human">Jugar contra humano</string>
-    <string name="reversi_mode_human_subtitle">Pasar y jugar en un dispositivo</string>
+    <string name="reversi_mode_cpu">Jugar contra la CPU</string>
+    <string name="reversi_mode_human">Dos jugadores</string>
+    <string name="reversi_mode_human_subtitle">Por turnos en el mismo dispositivo</string>
     <string name="reversi_howto">Atrapa una línea de fichas rivales entre dos tuyas para darles la vuelta. Gana quien tenga más fichas al final.</string>
     <string name="reversi_difficulty">Dificultad</string>
     <string name="reversi_difficulty_normal">Normal</string>
@@ -796,9 +796,9 @@
 
     <string name="checkers_button">Damas</string>
     <string name="checkers_title">Damas</string>
-    <string name="checkers_mode_cpu">Jugar contra CPU</string>
-    <string name="checkers_mode_human">Jugar contra humano</string>
-    <string name="checkers_mode_human_subtitle">Pasar y jugar en un dispositivo</string>
+    <string name="checkers_mode_cpu">Jugar contra la CPU</string>
+    <string name="checkers_mode_human">Dos jugadores</string>
+    <string name="checkers_mode_human_subtitle">Por turnos en el mismo dispositivo</string>
     <string name="checkers_howto">Avanza en diagonal y salta las fichas rivales para comértelas. Comer es obligatorio. Llega a la última fila para coronar una dama, que se mueve hacia delante y hacia atrás.</string>
     <string name="checkers_difficulty">Dificultad</string>
     <string name="checkers_difficulty_easy">Fácil</string>
@@ -852,18 +852,18 @@
     <string name="path_finder_demo_title">Sigue las flechas</string>
     <string name="path_finder_demo_caption">Comienza en la casilla naranja y sigue las flechas hasta el destino.</string>
     <string name="schulte_demo_title">Tócalos en orden</string>
-    <string name="lights_out_demo_title">Apágalos todos</string>
+    <string name="lights_out_demo_title">Apágalas todas</string>
     <string name="orbit_tracker_demo_title">Sigue los objetivos en movimiento</string>
-    <string name="orbit_tracker_demo_watch">Mantenlos en la vista mientras se mueven.</string>
+    <string name="orbit_tracker_demo_watch">No los pierdas de vista mientras se mueven.</string>
     <string name="orbit_tracker_demo_correct">Encontraste todos los objetivos.</string>
-    <string name="flash_crowd_demo_title">Detecta la mayor cantidad</string>
-    <string name="flash_crowd_demo_glance">Puntos destellan en cada lado.</string>
-    <string name="flash_crowd_demo_answer">Amarillo tenía más.</string>
-    <string name="anomaly_demo_title">Encuentra el que no encaja</string>
-    <string name="anomaly_demo_color">Estos comparten una forma. Toca el que tiene un color diferente.</string>
-    <string name="anomaly_demo_shape">Estos comparten un color. Toca el que tiene una forma diferente.</string>
+    <string name="flash_crowd_demo_title">Detecta el grupo más numeroso</string>
+    <string name="flash_crowd_demo_glance">Aparecen puntos en cada lado.</string>
+    <string name="flash_crowd_demo_answer">En el amarillo había más.</string>
+    <string name="anomaly_demo_title">Encuentra la que no encaja</string>
+    <string name="anomaly_demo_color">Estas comparten la forma. Toca la que tiene un color diferente.</string>
+    <string name="anomaly_demo_shape">Estas comparten el color. Toca la que tiene una forma diferente.</string>
     <string name="anomaly_demo_correct">Correcto. Esa es la anomalía.</string>
-    <string name="sliding_puzzle_demo_title">Deslízalos en orden</string>
+    <string name="sliding_puzzle_demo_title">Deslízalas hasta ordenarlas</string>
     <string name="tower_of_hanoi_invalid_move">Los discos grandes no pueden ir sobre los pequeños</string>
     <string name="mini_sudoku_demo_title">Rellena los números que faltan</string>
     <string name="mini_sudoku_demo_mistake">Dos 1 en la misma fila no está permitido.</string>
@@ -877,8 +877,8 @@
     <string name="pattern_sequence_demo_rule">Cada fila usa las mismas tres formas en un orden desplazado.</string>
     <string name="color_confusion_demo_title">La tinta cuenta, no la palabra</string>
     <string name="flags_demo_title">Nombra el país</string>
-    <string name="mental_calculation_demo_title">Lleva el resultado hacia adelante</string>
-    <string name="mental_calculation_demo_keep">%1$d se lleva del resultado anterior.</string>
+    <string name="mental_calculation_demo_title">Sigue con el resultado anterior</string>
+    <string name="mental_calculation_demo_keep">%1$d viene del resultado anterior.</string>
     <string name="chain_calculation_demo_title">Respeta el orden de las operaciones</string>
     <string name="fraction_calculation_demo_title">Multiplica las fracciones</string>
     <string name="sherlock_calculation_demo_title">Alcanza el número objetivo</string>
@@ -899,7 +899,7 @@
     <string name="flock_demo_caption_trap">Seguir a la bandada es la trampa.</string>
     <string name="flock_demo_caption_recover">El pájaro del medio siempre es la respuesta.</string>
     <string name="rail_yard_demo_title">Lleva cada tren a casa</string>
-    <string name="rail_yard_demo_caption_colour">Cada tren quiere la estación de su color.</string>
+    <string name="rail_yard_demo_caption_colour">Cada tren va a la estación de su color.</string>
     <string name="rail_yard_demo_caption_switch">Toca una aguja para desviar el tren.</string>
     <string name="rail_yard_demo_caption_many">Vigila todos los trenes a la vez.</string>
     <string name="spot_the_new_demo_title">Detecta el nuevo</string>
@@ -910,28 +910,28 @@
     <string name="game_prism_clear">Despejar prisma</string>
     <string name="game_prism_clear_desc">Intercambia fichas iguales para borrar líneas de tres o más. Vacía todo el tablero para ganar.</string>
     <string name="prism_clear_restart">Reiniciar</string>
-    <string name="prism_clear_stuck">No quedan movimientos. Deshaz un movimiento o reinicia el nivel.</string>
+    <string name="prism_clear_stuck">No quedan combinaciones. Deshaz un movimiento o reinicia el nivel.</string>
     <string name="achievement_gold_prism_clear">Claridad de cristal</string>
-    <string name="achievement_gold_prism_clear_desc">Gana la medalla de oro en Prism Clear</string>
+    <string name="achievement_gold_prism_clear_desc">Gana la medalla de oro en Despejar prisma</string>
     <string name="prism_clear_undo">Deshacer</string>
     <string name="game_missing_operators">Operadores que faltan</string>
     <string name="game_missing_operators_desc">Encuentra los operadores que faltan (+, -, *, /) para que la ecuación sea verdadera.</string>
     <string name="missing_operators_demo_title">Encuentra los operadores que faltan</string>
-    <string name="missing_operators_demo_desc">Selecciona los operadores para que la ecuación sea verdadera. Se evalúan con la precedencia matemática estándar.</string>
+    <string name="missing_operators_demo_desc">Selecciona los operadores para que la ecuación sea verdadera. Se aplica el orden habitual de las operaciones.</string>
     <string name="achievement_gold_missing_operators">Maestro de operadores</string>
-    <string name="achievement_gold_missing_operators_desc">Gana la medalla de oro en Missing Operators</string>
+    <string name="achievement_gold_missing_operators_desc">Gana la medalla de oro en Operadores que faltan</string>
 
     <string name="game_bulls_and_cows">Bulls &amp; Cows</string>
-    <string name="game_bulls_and_cows_desc">Adivina el número secreto de 4 dígitos con dígitos únicos. Bulls = dígito correcto en la posición correcta. Cows = dígito correcto en posición incorrecta.</string>
+    <string name="game_bulls_and_cows_desc">Adivina el número secreto de 4 dígitos, todos distintos. Bulls = dígito correcto en la posición correcta. Cows = dígito correcto en la posición incorrecta.</string>
     <string name="bulls_and_cows_bulls">Bulls: %1$d</string>
     <string name="bulls_and_cows_cows">Cows: %1$d</string>
-    <string name="bulls_and_cows_secret_was">El secreto era %1$s</string>
+    <string name="bulls_and_cows_secret_was">El número secreto era %1$s</string>
     <string name="bulls_and_cows_demo_title">Descifra el código secreto</string>
     <string name="bulls_and_cows_demo_bull">Bull</string>
     <string name="bulls_and_cows_demo_cow">Cow</string>
     <string name="bulls_and_cows_demo_miss">Fallo</string>
     <string name="bulls_and_cows_demo_step2">Bull = posición correcta.\nCow = dígito correcto, posición incorrecta.</string>
-    <string name="bulls_and_cows_demo_step3">Mantén el Bull.\nMueve la Cow — se convierte en Bull.</string>
+    <string name="bulls_and_cows_demo_step3">Mantén el Bull.\nMueve la Cow: se convierte en Bull.</string>
     <string name="achievement_gold_bulls_and_cows">Rompecódigos</string>
     <string name="achievement_gold_bulls_and_cows_desc">Gana la medalla de oro en Bulls &amp; Cows</string>
     <string name="finish_tries">Intentos: %1$s</string>
@@ -975,15 +975,15 @@
     <string name="trio_wrong_trait">%1$s: dos iguales y una distinta</string>
     <string name="trio_demo_group_set">Trío</string>
     <string name="trio_demo_group_not_set">No es un trío</string>
-    <string name="mental_rotations_demo_title">Gíralo en tu mente</string>
-    <string name="mental_rotations_demo_turn">Gira el bloque de la derecha sobre el de la izquierda.</string>
+    <string name="mental_rotations_demo_title">Gíralo mentalmente</string>
+    <string name="mental_rotations_demo_turn">Gira el bloque derecho hasta que encaje con el izquierdo.</string>
     <string name="mental_rotations_demo_same">Encaja. El mismo bloque.</string>
     <string name="mental_rotations_demo_mirrored">No encaja nunca. Imagen especular.</string>
     <string name="achievement_gold_trio">Triple visión</string>
     <string name="achievement_gold_mental_rotations">Maestro del giro</string>
     <string name="achievement_gold_mental_flex">Cambio rápido</string>
-    <string name="achievement_gold_rule_shift">Rompe reglas</string>
-    <string name="achievement_gold_trio_desc">Gana la medalla de oro en Trio</string>
+    <string name="achievement_gold_rule_shift">Rompereglas</string>
+    <string name="achievement_gold_trio_desc">Gana la medalla de oro en Trío</string>
     <string name="achievement_gold_mental_rotations_desc">Gana la medalla de oro en Rotaciones mentales</string>
     <string name="achievement_gold_mental_flex_desc">Gana la medalla de oro en Flexibilidad mental</string>
     <string name="achievement_gold_rule_shift_desc">Gana la medalla de oro en Cambio de regla</string>
@@ -994,7 +994,7 @@
     <string name="iq_test_intro_body">%1$d ejercicios, %2$d minutos. Cada ejercicio es una cuadrícula de 3x3 a la que le falta un panel. Descubre la regla que recorre las filas y elige el panel que va en la esquina vacía. Los ejercicios se vuelven más difíciles a medida que avanzas.</string>
     <string name="iq_test_intro_pacing">No hay límite de tiempo por ejercicio. Puedes volver atrás, saltarte preguntas y cambiar tus respuestas hasta que se acabe el tiempo.</string>
     <string name="iq_test_disclaimer">Esto es una estimación basada en un solo tipo de ejercicio de razonamiento, hecha para divertirse. No es una evaluación clínica ni un diagnóstico, y ninguna puntuación de aquí dice nada sobre tu valía ni tu capacidad.</string>
-    <string name="iq_test_retake_note">Las puntuaciones suelen subir al repetir porque ya conoces este tipo de ejercicio. Toma tu primer resultado como el más sincero.</string>
+    <string name="iq_test_retake_note">Las puntuaciones suelen subir al repetir porque ya conoces este tipo de ejercicio. Toma tu primer resultado como el más fiable.</string>
     <string name="iq_test_start">Empezar test</string>
     <string name="iq_test_history_title">Resultados anteriores</string>
     <string name="iq_test_item_counter">Ejercicio %1$d de %2$d</string>
@@ -1039,30 +1039,30 @@
     <string name="menu_best_score">Mejor %1$s</string>
     <string name="menu_iq_untaken">Aún sin hacer</string>
     <string name="menu_not_played">Aún sin jugar</string>
-    <string name="menu_chess_caption">Contra CPU o un amigo</string>
-    <string name="menu_reversi_caption">Contra CPU o un amigo</string>
-    <string name="menu_checkers_caption">Contra CPU o un amigo</string>
+    <string name="menu_chess_caption">Contra la CPU o un amigo</string>
+    <string name="menu_reversi_caption">Contra la CPU o un amigo</string>
+    <string name="menu_checkers_caption">Contra la CPU o un amigo</string>
     <string name="menu_peg_caption">Deja una sola ficha</string>
     <string name="category_memory">Memoria</string>
     <string name="category_logic">Lógica</string>
     <string name="category_perception">Percepción</string>
     <string name="category_math">Matemáticas</string>
     <!-- Learn section -->
-    <string name="learn_section_title">Aprender mates</string>
+    <string name="learn_section_title">Aprender matemáticas</string>
     <string name="learn_section_subtitle">Todavía en beta. Habrá nuevos temas y mejoras muy pronto.</string>
     <string name="learn_section_certificates">%1$d / %2$d certificados</string>
-    <string name="learn_title">Aprender mates</string>
+    <string name="learn_title">Aprender matemáticas</string>
     <string name="learn_unit_progress">%1$d / %2$d certificados</string>
     <string name="learn_topic_intro">Recórrelos en orden. Cada paso se apoya en el anterior.</string>
     <string name="learn_topic_certificates">%1$d de %2$d certificados</string>
     <string name="learn_ages">Edades %1$s</string>
 
     <string name="learn_topic_arithmetic">Aritmética</string>
-    <string name="learn_topic_arithmetic_subtitle">Números &amp; operaciones</string>
+    <string name="learn_topic_arithmetic_subtitle">Números y operaciones</string>
     <string name="learn_topic_geometry">Geometría</string>
-    <string name="learn_topic_geometry_subtitle">Ángulos, triángulos &amp; círculos</string>
+    <string name="learn_topic_geometry_subtitle">Ángulos, triángulos y círculos</string>
     <string name="learn_topic_measurement">Medición</string>
-    <string name="learn_topic_measurement_subtitle">Longitud, tiempo, masa &amp; velocidad</string>
+    <string name="learn_topic_measurement_subtitle">Longitud, tiempo, masa y velocidad</string>
     <string name="learn_unit_measurement_length_title">Medir longitudes</string>
     <string name="learn_unit_measurement_length_summary">Leer una regla desde el cero, y las unidades en que se cuenta una longitud.</string>
     <string name="learn_measurement_length_ruler_title">Leer la regla</string>
@@ -1075,18 +1075,18 @@
     <string name="learn_measurement_length_ruler_s4_explanation">Serrar un trozo lo quita, así que el palo pierde cuatro de sus doce centímetros.</string>
     <string name="learn_measurement_length_ruler_s5_body">Entre las marcas numeradas hay otras más pequeñas. Diez de esos milímetros llenan un solo centímetro, y por eso una regla parece tan cargada.</string>
     <string name="learn_measurement_length_ruler_s6_question">¿Cuántos milímetros mide una línea de 3 cm?</string>
-    <string name="learn_measurement_length_ruler_s6_explanation">Cada centímetro guarda diez milímetros, así que tres centímetros guardan tres decenas.</string>
+    <string name="learn_measurement_length_ruler_s6_explanation">Cada centímetro tiene diez milímetros, así que tres centímetros tienen tres decenas.</string>
     <string name="learn_measurement_length_units_title">De milímetros a kilómetros</string>
     <string name="learn_measurement_length_units_summary">Las longitudes grandes piden unidades grandes.</string>
     <string name="learn_measurement_length_units_s1_body">Cada unidad de longitud vale diez, cien o mil de la anterior: diez milímetros hacen un centímetro, cien centímetros hacen un metro y mil metros hacen un kilómetro.</string>
     <string name="learn_measurement_length_units_s2_body">De una unidad más pequeña hacen falta más para cubrir la misma longitud, así que bajar un peldaño multiplica.</string>
     <string name="learn_measurement_length_units_s3_question">Una cinta mide 3 m. ¿Cuántos centímetros son?</string>
     <string name="learn_measurement_length_units_s3_explanation">Un metro son cien centímetros, así que tres metros son tres de esas centenas.</string>
-    <string name="learn_measurement_length_units_s4_body">En el otro sentido se divide. Mil metros se recogen en un kilómetro, y por eso la distancia al siguiente pueblo se da en kilómetros.</string>
+    <string name="learn_measurement_length_units_s4_body">En el otro sentido se divide. Mil metros forman un kilómetro, y por eso la distancia al siguiente pueblo se da en kilómetros.</string>
     <string name="learn_measurement_length_units_s5_question">Una señal dice 2 km hasta el pueblo siguiente. ¿Cuántos metros son?</string>
     <string name="learn_measurement_length_units_s5_explanation">Cada kilómetro son mil metros, así que dos de ellos son dos mil.</string>
     <string name="learn_measurement_length_units_s6_question">¿Qué unidad va bien para la distancia entre dos pueblos?</string>
-    <string name="learn_measurement_length_units_s6_explanation">Los pueblos están a miles de metros, y recogerlos es justo para lo que sirve el kilómetro.</string>
+    <string name="learn_measurement_length_units_s6_explanation">Los pueblos están a miles de metros unos de otros, y para distancias así está el kilómetro.</string>
     <string name="learn_measurement_length_comparing_title">Comparar longitudes</string>
     <string name="learn_measurement_length_comparing_summary">Primero la misma unidad, luego comparar.</string>
     <string name="learn_measurement_length_comparing_s1_body">Dos longitudes no se pueden comparar hasta que se cuentan en la misma unidad. 90 cm y 1 m no se parecen en nada hasta que el metro se escribe como 100 cm.</string>
@@ -1101,7 +1101,7 @@
     <string name="learn_unit_measurement_length_q1_prompt">¿Cuánto mide este bolígrafo?</string>
     <string name="learn_unit_measurement_length_q1_explanation">Lee la marca a la que llega el otro extremo, contando desde cero.</string>
     <string name="learn_unit_measurement_length_q2_prompt">¿Cuántos milímetros hay en 5 cm?</string>
-    <string name="learn_unit_measurement_length_q2_explanation">En cada centímetro caben diez milímetros, así que cinco centímetros guardan cinco decenas.</string>
+    <string name="learn_unit_measurement_length_q2_explanation">En cada centímetro caben diez milímetros, así que en cinco centímetros caben cinco decenas.</string>
     <string name="learn_unit_measurement_length_q3_prompt">¿Qué unidad va bien para la altura de una puerta?</string>
     <string name="learn_unit_measurement_length_q3_explanation">Una puerta mide unos dos metros; en centímetros la medida se iría a las centenas.</string>
     <string name="learn_unit_measurement_length_q4_prompt">¿Cuál de estas es la misma longitud que 250 cm?</string>
@@ -1159,17 +1159,17 @@
     <string name="learn_measurement_money_coins_s6_explanation">Veinte y veinte y diez llegan a cincuenta, y hay una moneda para exactamente eso.</string>
     <string name="learn_measurement_money_euros_title">Céntimos y euros</string>
     <string name="learn_measurement_money_euros_summary">Cien céntimos hacen un euro.</string>
-    <string name="learn_measurement_money_euros_s1_body">Cien céntimos se recogen en un euro, igual que cien centímetros se recogen en un metro.</string>
+    <string name="learn_measurement_money_euros_s1_body">Cien céntimos forman un euro, igual que cien centímetros forman un metro.</string>
     <string name="learn_measurement_money_euros_s2_body">Hay más de una manera de hacer un euro: dos monedas de cincuenta, cinco de veinte o diez de diez llegan a los mismos cien céntimos.</string>
     <string name="learn_measurement_money_euros_s3_explanation">Cada euro son cien céntimos, así que dos euros son dos de esas centenas.</string>
-    <string name="learn_measurement_money_euros_s4_body">En el otro sentido, cada cien céntimos se pliegan en un euro y lo que sobra se queda en céntimos.</string>
+    <string name="learn_measurement_money_euros_s4_body">En el otro sentido, cada cien céntimos forman un euro y lo que sobra se queda en céntimos.</string>
     <string name="learn_measurement_money_euros_s5_question">¿Cuánto son 175 céntimos, escrito en euros y céntimos?</string>
     <string name="learn_measurement_money_euros_s5_explanation">Cien de los céntimos hacen el euro, y los setenta y cinco que sobran se quedan en céntimos.</string>
     <string name="learn_measurement_money_euros_s6_question">¿Cuál de estos es lo mismo que 3 euros?</string>
     <string name="learn_measurement_money_euros_s6_explanation">Cada euro vale cien céntimos, así que tres llegan a trescientos.</string>
     <string name="learn_measurement_money_change_title">Calcular el cambio</string>
     <string name="learn_measurement_money_change_summary">Cuenta hacia delante desde el precio.</string>
-    <string name="learn_measurement_money_change_s1_body">El cambio es el hueco entre lo que cuesta algo y lo que has entregado. Contar hacia delante desde el precio es más fácil que restar un número del otro.</string>
+    <string name="learn_measurement_money_change_s1_body">El cambio es la diferencia entre lo que cuesta algo y lo que has entregado. Contar hacia delante desde el precio es más fácil que restar un número del otro.</string>
     <string name="learn_measurement_money_change_s2_l1">Cuenta de 35 a 40: son cinco céntimos.</string>
     <string name="learn_measurement_money_change_s2_l2">De 40 a 50 hay diez más.</string>
     <string name="learn_measurement_money_change_s2_l3">Cinco y diez juntos hacen quince.</string>
@@ -1187,7 +1187,7 @@
     <string name="learn_unit_measurement_money_q4_prompt">¿Cuál de estos es lo mismo que 250 céntimos?</string>
     <string name="learn_unit_measurement_money_q4_explanation">Dos centenas hacen los dos euros, y sobran cincuenta céntimos.</string>
     <string name="learn_unit_measurement_money_q5_prompt">¿Qué moneda sola vale lo mismo que estas dos juntas?</string>
-    <string name="learn_unit_measurement_money_q5_explanation">Dos dieces son veinte, y la moneda de veinte céntimos hace ese trabajo sola.</string>
+    <string name="learn_unit_measurement_money_q5_explanation">Dos monedas de diez son veinte, y la moneda de veinte céntimos vale eso ella sola.</string>
     <string name="learn_unit_measurement_money_q6_prompt">Una entrada cuesta 85c. ¿Cuántos céntimos más necesitas si tienes 60c?</string>
     <string name="learn_unit_measurement_money_q6_explanation">Contar hacia delante de sesenta a ochenta y cinco es lo que todavía falta.</string>
     <string name="learn_unit_measurement_mass_title">Masa y capacidad</string>
@@ -1197,7 +1197,7 @@
     <string name="learn_measurement_mass_scales_s1_body">Una balanza no está marcada en unidades sueltas. Averigua cuánto vale un paso entre los números antes de leer nada en ella.</string>
     <string name="learn_measurement_mass_scales_s2_body">Cuenta las marcas de la vuelta entera y reparte entre ellas la lectura más alta. Cuatro marcas por kilogramo quiere decir que cada marca vale 250 g.</string>
     <string name="learn_measurement_mass_scales_s3_explanation">La aguja está en la marca que queda a mitad de camino entre el 400 y el 600.</string>
-    <string name="learn_measurement_mass_scales_s4_body">Mil gramos se recogen en un kilogramo, así que lo pesado se pesa en kilogramos y lo ligero en gramos.</string>
+    <string name="learn_measurement_mass_scales_s4_body">Mil gramos forman un kilogramo, así que lo pesado se pesa en kilogramos y lo ligero en gramos.</string>
     <string name="learn_measurement_mass_scales_s5_question">Esta balanza mide en gramos. ¿Cuántos gramos marca la aguja?</string>
     <string name="learn_measurement_mass_scales_s5_explanation">Los números suben 200 g de un salto, y una marca pequeña entre dos de ellos son otros cien.</string>
     <string name="learn_measurement_mass_scales_s6_question">Un paquete pesa 2 kg. ¿Cuántos gramos son?</string>
@@ -1205,35 +1205,35 @@
     <string name="learn_measurement_capacity_jugs_title">Leer la jarra</string>
     <string name="learn_measurement_capacity_jugs_summary">Lee el nivel, no las marcas.</string>
     <string name="learn_measurement_capacity_jugs_s1_body">La capacidad es cuánto cabe en un recipiente. Una jarra está marcada por el costado, y el nivel al que llega el líquido es la lectura.</string>
-    <string name="learn_measurement_capacity_jugs_s2_body">Los números de esta jarra están a doscientos mililitros unos de otros, no a uno. Contarlos en vez de leerlos es como 400 ml se convierten en 2.</string>
+    <string name="learn_measurement_capacity_jugs_s2_body">Los números de esta jarra van de doscientos en doscientos mililitros, no de uno en uno. Si los cuentas en vez de leerlos, 400 ml se convierten en 2.</string>
     <string name="learn_measurement_capacity_jugs_s3_explanation">El nivel se queda en la marca de en medio entre el 400 y el 600.</string>
     <string name="learn_measurement_capacity_jugs_s4_body">Mil mililitros llenan un litro, los mismos mil que convierten gramos en kilogramos.</string>
     <string name="learn_measurement_capacity_jugs_s5_question">¿Cuántos mililitros hay en esta jarra?</string>
-    <string name="learn_measurement_capacity_jugs_s5_explanation">La jarra está numerada cada 200 ml, y el nivel está una marca pequeña pasado el 800.</string>
+    <string name="learn_measurement_capacity_jugs_s5_explanation">La jarra está numerada cada 200 ml, y el nivel está una marca pequeña por encima del 800.</string>
     <string name="learn_measurement_capacity_jugs_s6_explanation">Un litro son mil mililitros, y la mitad trae quinientos más.</string>
     <string name="learn_measurement_mass_compare_title">Comparar y sumar</string>
-    <string name="learn_measurement_mass_compare_summary">Primero la misma unidad, luego se sopesan.</string>
+    <string name="learn_measurement_mass_compare_summary">Primero la misma unidad, luego se comparan.</string>
     <string name="learn_measurement_mass_compare_s1_body">Dos cantidades solo se pueden comparar cuando están en la misma unidad. 800 g y 1 kg no se parecen nada hasta que el kilogramo se escribe como 1000 g.</string>
     <string name="learn_measurement_mass_compare_s2_explanation">Un kilogramo son 1000 g, que gana a 800 en cuanto los dos se cuentan en gramos.</string>
     <string name="learn_measurement_mass_compare_s3_body">Medio kilogramo son 500 g y un cuarto son 250 g, porque mil se parte igual que cualquier otro número.</string>
     <string name="learn_measurement_mass_compare_s4_question">Dos latas pesan 400 g cada una. ¿Cuántos gramos pesan juntas?</string>
-    <string name="learn_measurement_mass_compare_s4_explanation">Dos latas de la misma masa llegan a esa masa doblada.</string>
-    <string name="learn_measurement_mass_compare_s5_question">Una jarra tiene 300 ml y otra tiene 450 ml. ¿Cuánto es eso junto?</string>
+    <string name="learn_measurement_mass_compare_s4_explanation">Dos latas de la misma masa pesan juntas el doble.</string>
+    <string name="learn_measurement_mass_compare_s5_question">Una jarra tiene 300 ml y otra tiene 450 ml. ¿Cuánto hay en total?</string>
     <string name="learn_measurement_mass_compare_s5_explanation">Echadas en un mismo recipiente, las dos cantidades simplemente se suman.</string>
     <string name="learn_measurement_mass_compare_s6_explanation">Un litro son 1000 ml, más que cualquiera de los otros en cuanto están todos en mililitros.</string>
     <string name="learn_unit_measurement_mass_q1_explanation">Una marca pequeña es la mitad de los 200 que saltan los números, así que la aguja está en 300.</string>
-    <string name="learn_unit_measurement_mass_q2_explanation">Los números están a 200 ml unos de otros, y el nivel está en la marca justo pasada la primera.</string>
+    <string name="learn_unit_measurement_mass_q2_explanation">Los números están separados 200 ml, y el nivel está en la marca que sigue al primero.</string>
     <string name="learn_unit_measurement_mass_q3_explanation">Mil gramos por kilogramo, así que tres kilogramos son tres mil.</string>
     <string name="learn_unit_measurement_mass_q4_prompt">¿Qué unidad va bien para la masa de una manzana?</string>
     <string name="learn_unit_measurement_mass_q4_explanation">Una manzana son un par de cientos de gramos; los mililitros y los litros miden líquido.</string>
-    <string name="learn_unit_measurement_mass_q5_explanation">Un kilogramo se para en 1000 g, y 1200 lo pasa.</string>
+    <string name="learn_unit_measurement_mass_q5_explanation">Un kilogramo son solo 1000 g, y 1200 los supera.</string>
     <string name="learn_unit_measurement_mass_q6_explanation">Cada litro son mil mililitros, así que dos litros son dos mil de ellos.</string>
     <string name="learn_unit_measurement_metric_title">Unidades métricas</string>
     <string name="learn_unit_measurement_metric_summary">Toda conversión multiplica o divide por una potencia de diez.</string>
     <string name="learn_measurement_metric_ladder_title">La escalera de diez</string>
     <string name="learn_measurement_metric_ladder_summary">Un sistema, tres magnitudes.</string>
-    <string name="learn_measurement_metric_ladder_s1_body">Las unidades métricas están construidas sobre dieces, así que una conversión siempre es multiplicar o dividir por 10, 100, 1000 u otra potencia de diez.</string>
-    <string name="learn_measurement_metric_ladder_s2_body">El prefijo dice a qué altura de la escalera se sienta una unidad. Mili es una milésima, centi una centésima y kilo son mil.</string>
+    <string name="learn_measurement_metric_ladder_s1_body">Las unidades métricas se basan en el diez, así que una conversión siempre es multiplicar o dividir por 10, 100, 1000 u otra potencia de diez.</string>
+    <string name="learn_measurement_metric_ladder_s2_body">El prefijo dice a qué altura de la escalera está una unidad. Mili es una milésima, centi una centésima y kilo son mil.</string>
     <string name="learn_measurement_metric_ladder_s3_explanation">Mili es una milésima, el paso más pequeño que nombra cualquiera de estos prefijos.</string>
     <string name="learn_measurement_metric_ladder_s4_body">Longitud, masa y capacidad comparten la escalera, así que un solo juego de datos vale para las tres: mil metros en un kilómetro, mil gramos en un kilogramo, mil mililitros en un litro.</string>
     <string name="learn_measurement_metric_ladder_s5_explanation">El centímetro es una centésima de metro, así que cada metro trae otros cien.</string>
@@ -1247,7 +1247,7 @@
     <string name="learn_measurement_metric_converting_s3_explanation">El kilogramo es la unidad más grande, así que la cuenta tiene que salir menor: dividir entre mil.</string>
     <string name="learn_measurement_metric_converting_s4_body">Una conversión de dos pasos son dos peldaños a la vez: diez milímetros por centímetro y cien centímetros por metro hacen mil milímetros por metro.</string>
     <string name="learn_measurement_metric_converting_s5_question">¿Cuántos milímetros hay en 2 m?</string>
-    <string name="learn_measurement_metric_converting_s5_explanation">Hay mil milímetros en cada metro, así que dos metros guardan dos mil.</string>
+    <string name="learn_measurement_metric_converting_s5_explanation">Hay mil milímetros en cada metro, así que en dos metros hay dos mil.</string>
     <string name="learn_measurement_metric_converting_s6_question">¿Qué conversión divide en vez de multiplicar?</string>
     <string name="learn_measurement_metric_converting_s6_explanation">El kilogramo es la unidad más grande, e ir a una unidad más grande siempre deja menos.</string>
     <string name="learn_measurement_metric_decimals_title">Decimales en una conversión</string>
@@ -1278,21 +1278,21 @@
     <string name="learn_measurement_speed_rate_s3_explanation">Cada hora suma otros 15 km, así que cuatro horas suman cuatro de ellos.</string>
     <string name="learn_measurement_speed_rate_s4_body">Al revés, la distancia se divide: 150 km recorridos en 3 horas son 50 km en cada una.</string>
     <string name="learn_measurement_speed_rate_s5_question">Un tren va a 90 km/h. ¿Cuánto recorre en 4 horas?</string>
-    <string name="learn_measurement_speed_rate_s5_explanation">Cada hora suma otros 90 km, y cuatro de ellas suman cuatro veces más.</string>
+    <string name="learn_measurement_speed_rate_s5_explanation">Cada hora suma otros 90 km, así que cuatro horas suman cuatro veces esa distancia.</string>
     <string name="learn_measurement_speed_rate_s6_question">Un coche va a 80 km/h. ¿Cuántas horas tarda en recorrer 240 km?</string>
-    <string name="learn_measurement_speed_rate_s6_explanation">Cada hora se come 80 km de los 240, y tres de ellas los despejan.</string>
+    <string name="learn_measurement_speed_rate_s6_explanation">En cada hora se recorren 80 km de los 240, y con tres horas se completan.</string>
     <string name="learn_measurement_speed_formula_title">Las tres que se enlazan</string>
     <string name="learn_measurement_speed_formula_summary">La velocidad es la distancia repartida entre el tiempo.</string>
     <string name="learn_measurement_speed_formula_s1_body">Velocidad, distancia y tiempo son una sola relación escrita de tres maneras, con s para la velocidad, d para la distancia y t para el tiempo. Conoce dos y la tercera sale sola.</string>
     <string name="learn_measurement_speed_formula_s2_body">Reordenada, la distancia es la velocidad multiplicada por el tiempo que se mantiene.</string>
     <string name="learn_measurement_speed_formula_s3_question">¿Cuál de estas da el tiempo?</string>
-    <string name="learn_measurement_speed_formula_s3_explanation">El tiempo es en lo que se reparte la distancia cuando va a esa velocidad.</string>
+    <string name="learn_measurement_speed_formula_s3_explanation">El tiempo sale de repartir la distancia entre la velocidad.</string>
     <string name="learn_measurement_speed_formula_s4_l1">La distancia es la velocidad multiplicada por el tiempo.</string>
     <string name="learn_measurement_speed_formula_s4_l3">Tres horas con sesenta kilómetros en cada una.</string>
     <string name="learn_measurement_speed_formula_s5_question">Un corredor recorre 12 km en 2 horas. ¿Cuál es la velocidad en km/h?</string>
     <string name="learn_measurement_speed_formula_s5_explanation">Repartir la distancia por igual entre las horas da lo que vale una hora.</string>
     <string name="learn_measurement_speed_formula_s6_question">¿Cuánto tardan 240 km a 60 km/h?</string>
-    <string name="learn_measurement_speed_formula_s6_explanation">Cada hora despeja 60 km, y hacen falta cuatro para despejar 240.</string>
+    <string name="learn_measurement_speed_formula_s6_explanation">En cada hora se recorren 60 km, y hacen falta cuatro para llegar a 240.</string>
     <string name="learn_measurement_speed_units_title">Unidades de velocidad</string>
     <string name="learn_measurement_speed_units_summary">Lee la unidad y la cuenta se lee sola.</string>
     <string name="learn_measurement_speed_units_s1_body">Una velocidad nombra siempre las dos unidades: km/h son kilómetros por cada hora y m/s son metros por cada segundo. La barra es la palabra por.</string>
@@ -1304,7 +1304,7 @@
     <string name="learn_measurement_speed_units_s6_question">Un caminante mantiene 5 km/h durante 3 horas. ¿Cuántos kilómetros son?</string>
     <string name="learn_measurement_speed_units_s6_explanation">Cada hora suma otros cinco kilómetros al total.</string>
     <string name="learn_unit_measurement_speed_q1_prompt">Un ciclista mantiene 20 km/h. ¿Cuánto tardan 60 km?</string>
-    <string name="learn_unit_measurement_speed_q1_explanation">Cada hora despeja 20 km, y tres de ellas despejan los 60.</string>
+    <string name="learn_unit_measurement_speed_q1_explanation">En cada hora se recorren 20 km, y con tres se llega a los 60.</string>
     <string name="learn_unit_measurement_speed_q2_prompt">¿Cuál de estas da la distancia?</string>
     <string name="learn_unit_measurement_speed_q2_explanation">La distancia se acumula a esa velocidad mientras dura el tiempo, así que las dos se multiplican.</string>
     <string name="learn_unit_measurement_speed_q3_prompt">Un tren recorre 300 km en 4 horas. ¿Cuál es su velocidad media?</string>
@@ -1362,7 +1362,7 @@
     <string name="learn_rule_speed_rule">velocidad = distancia ÷ tiempo</string>
     <string name="learn_rule_speed_meaning">La velocidad es la distancia recorrida en una unidad de tiempo</string>
     <string name="learn_topic_algebra">Álgebra</string>
-    <string name="learn_topic_algebra_subtitle">Expresiones &amp; ecuaciones</string>
+    <string name="learn_topic_algebra_subtitle">Expresiones y ecuaciones</string>
     <string name="learn_unit_algebra_expressions_title">Expresiones y variables</string>
     <string name="learn_unit_algebra_expressions_summary">Letras que representan números, y cómo ordenarlas.</string>
     <string name="learn_algebra_expressions_letters_title">Letras para números</string>
@@ -1714,17 +1714,17 @@
 
     <string name="learn_certificate_title">Certificado</string>
     <string name="learn_certificate_headline">Certificado de logro</string>
-    <string name="learn_certificate_intro">Esto certifica un resultado aprobado en</string>
+    <string name="learn_certificate_intro">Certifica que se ha aprobado la prueba de</string>
     <string name="learn_certificate_earned">Conseguido el %1$s</string>
     <string name="learn_certificate_view">Ver certificado</string>
     <string name="learn_certificate_awarded">Certificado conseguido</string>
 
     <string name="achievement_learn_first_certificate">Certificado</string>
-    <string name="achievement_learn_first_certificate_desc">Aprueba tu primera prueba de tema en Aprender mates.</string>
+    <string name="achievement_learn_first_certificate_desc">Aprueba tu primera prueba de tema en Aprender matemáticas.</string>
     <string name="achievement_learn_topic_certificates">El mejor de la clase</string>
-    <string name="achievement_learn_topic_certificates_desc">Consigue todos los certificados de un tema de Aprende Matemáticas.</string>
-    <string name="achievement_learn_all_certificates">Erudito de las mates</string>
-    <string name="achievement_learn_all_certificates_desc">Consigue un certificado en cada subtema de Aprende Matemáticas.</string>
+    <string name="achievement_learn_topic_certificates_desc">Consigue todos los certificados de un tema de Aprender matemáticas.</string>
+    <string name="achievement_learn_all_certificates">Erudito de las matemáticas</string>
+    <string name="achievement_learn_all_certificates_desc">Consigue un certificado en cada subtema de Aprender matemáticas.</string>
 
     <!-- Learn figures: the words a diagram writes on itself. -->
     <plurals name="learn_fig_sides_corners">
@@ -1769,7 +1769,7 @@
     <string name="learn_fig_percent_of">%1$s% de %2$s</string>
     <string name="learn_fig_gradient">pendiente %1$s</string>
     <string name="learn_fig_cos">cos = %1$s</string>
-    <string name="learn_fig_sin">sin = %1$s</string>
+    <string name="learn_fig_sin">sen = %1$s</string>
     <string name="learn_fig_degrees">%1$d°</string>
     <string name="learn_fig_mean_value">media %1$s</string>
     <string name="learn_fig_mean">media</string>
@@ -1819,7 +1819,7 @@
     <string name="learn_g12_arithmetic_tens_s6_explanation">Las barras empatan a seis, así que deciden las unidades sueltas, y {b:8} gana a {a:3}.</string>
     <string name="learn_unit_arithmetic_counting_q1_prompt">¿Qué viene después?</string>
     <string name="learn_unit_arithmetic_counting_q1_explanation">Cada salto suma diez, así que después de 40 viene 50.</string>
-    <string name="learn_unit_arithmetic_counting_q2_explanation">El 9 coge 1 del 6 para llegar a diez, y los otros 5 siguen más allá.</string>
+    <string name="learn_unit_arithmetic_counting_q2_explanation">El 9 toma 1 del 6 para llegar a diez, y los otros 5 siguen más allá.</string>
     <string name="learn_unit_arithmetic_counting_q3_explanation">Salta cuatro hacia atrás para caer en diez, y los dos últimos saltos llegan a 8.</string>
     <string name="learn_unit_arithmetic_counting_q4_prompt">¿Cuántas unidades sueltas hay aquí?</string>
     <string name="learn_unit_arithmetic_counting_q4_explanation">Las unidades sueltas son los cubos individuales, o sea tres; las cinco barras valen 50.</string>
@@ -1842,7 +1842,7 @@
     <string name="learn_g35_arithmetic_multiplication_s6_explanation">{a:Cuatro} filas de {b:siete}: 7, 14, 21, 28.</string>
     <string name="learn_arithmetic_multiplication_facts_title">Productos que ya te sabes</string>
     <string name="learn_arithmetic_multiplication_facts_summary">Convierte una multiplicación difícil en dos fáciles.</string>
-    <string name="learn_arithmetic_multiplication_facts_s1_body">Nadie cuenta siete filas punto a punto. Coge las {a:5} filas que todo el mundo se sabe y suma las {b:2} que quedan.</string>
+    <string name="learn_arithmetic_multiplication_facts_s1_body">Nadie cuenta siete filas punto a punto. Toma las {a:5} filas que todo el mundo se sabe y suma las {b:2} que quedan.</string>
     <string name="learn_arithmetic_multiplication_facts_s2_l1">Las de cinco son las fáciles, así que separa primero {a:5} filas.</string>
     <string name="learn_arithmetic_multiplication_facts_s2_l3">Queda {b:1} fila de ocho.</string>
     <string name="learn_arithmetic_multiplication_facts_s3_body">Diez filas es lo más fácil de contar: el número con un cero escrito detrás.</string>
@@ -1880,14 +1880,14 @@
     <string name="learn_unit_arithmetic_fractions_summary">Qué significan los dos números, cómo igualarlos y cómo sumarlos.</string>
     <string name="learn_g35_arithmetic_fractions_title">Poner nombre a las partes</string>
     <string name="learn_g35_arithmetic_fractions_summary">Para qué sirve cada uno de los dos números.</string>
-    <string name="learn_g35_arithmetic_fractions_s1_body">El número de abajo dice en cuántos trozos iguales se ha cortado la barra. El de arriba dice cuántos coges.</string>
+    <string name="learn_g35_arithmetic_fractions_s1_body">El número de abajo dice en cuántos trozos iguales se ha cortado la barra. El de arriba dice cuántos tomas.</string>
     <string name="learn_g35_arithmetic_fractions_s2_explanation">Dos coloreados de cinco trozos en total, así que el cinco va abajo.</string>
     <string name="learn_g35_arithmetic_fractions_s3_body">Cuantos más trozos tiene la barra, más fino es cada uno. Un octavo es una porción más estrecha que un cuarto.</string>
     <string name="learn_g35_arithmetic_fractions_s4_explanation">Mismo número abajo, así que los trozos son del mismo tamaño: {b:cinco} de ellos ganan a {a:tres}.</string>
     <string name="learn_g35_arithmetic_fractions_s5_question">Una tarta se corta en 8 porciones y se comen 3. ¿Cuántos octavos quedan en el plato?</string>
     <string name="learn_g35_arithmetic_fractions_s5_explanation">{b:Tres} de los ocho trozos ya no están, así que queda 5/8 de la tarta.</string>
     <string name="learn_g35_arithmetic_fractions_s6_question">¿Cuál de estos es un entero?</string>
-    <string name="learn_g35_arithmetic_fractions_s6_explanation">Coge todos los trozos que hay y tienes la barra entera otra vez.</string>
+    <string name="learn_g35_arithmetic_fractions_s6_explanation">Toma todos los trozos que hay y tienes la barra entera otra vez.</string>
     <string name="learn_arithmetic_fractions_equivalent_title">Fracciones que valen lo mismo</string>
     <string name="learn_arithmetic_fractions_equivalent_summary">Nombres distintos para exactamente la misma cantidad.</string>
     <string name="learn_arithmetic_fractions_equivalent_s1_body">Parte cada trozo por la mitad y tendrás el doble de trozos, cada uno la mitad de grande. La parte coloreada no se ha movido.</string>
@@ -2139,10 +2139,10 @@
     <string name="learn_arithmetic_standard_form_small_s6_explanation">Solo una de estas tiene exponente -4, y 0.0009 queda por debajo de cualquier otro número de aquí.</string>
     <string name="learn_arithmetic_standard_form_calculating_title">Calcular en notación científica</string>
     <string name="learn_arithmetic_standard_form_calculating_summary">Los números de delante se multiplican, los exponentes se suman.</string>
-    <string name="learn_arithmetic_standard_form_calculating_s1_body">Las dos mitades viajan por separado. Los números de delante se multiplican entre sí y las potencias de diez se suman.</string>
+    <string name="learn_arithmetic_standard_form_calculating_s1_body">Las dos mitades viajan por separado. Los números de delante se multiplican entre sí y los exponentes se suman.</string>
     <string name="learn_arithmetic_standard_form_calculating_s2_l1">Las dos mitades viajan por separado.</string>
     <string name="learn_arithmetic_standard_form_calculating_s2_l2">Los números de delante se multiplican: 3 × 2 = 6.</string>
-    <string name="learn_arithmetic_standard_form_calculating_s2_l3">Las potencias de diez se suman: 10^4 × 10^3 = 10^7.</string>
+    <string name="learn_arithmetic_standard_form_calculating_s2_l3">Los exponentes se suman: 10^4 × 10^3 = 10^7.</string>
     <string name="learn_arithmetic_standard_form_calculating_s2_l4">Vuelve a juntar las dos mitades.</string>
     <string name="learn_arithmetic_standard_form_calculating_s3_question">Dividir lo hace al revés: los números de delante se dividen y los exponentes se restan.</string>
     <string name="learn_arithmetic_standard_form_calculating_s4_body">El número de delante puede salir de la multiplicación demasiado grande para el intervalo, y entonces hay que devolverlo dentro.</string>
@@ -2181,7 +2181,7 @@
     <string name="learn_arithmetic_surds_simplify_s2_l3">√25 es exactamente 5.</string>
     <string name="learn_arithmetic_surds_simplify_s2_l4">A 2 no le queda ningún factor cuadrado, así que se queda bajo la raíz.</string>
     <string name="learn_arithmetic_surds_simplify_s3_question">Busca primero el factor cuadrado.</string>
-    <string name="learn_arithmetic_surds_simplify_s4_body">Coge el mayor factor cuadrado que encuentres. Partir √72 por 4 deja 2√18, que todavía da trabajo; por 36 se acaba de un solo paso.</string>
+    <string name="learn_arithmetic_surds_simplify_s4_body">Toma el mayor factor cuadrado que encuentres. Partir √72 por 4 deja 2√18, que todavía da trabajo; por 36 se acaba de un solo paso.</string>
     <string name="learn_arithmetic_surds_simplify_s5_question">√12 se simplifica como a√3. ¿Cuánto vale a?</string>
     <string name="learn_arithmetic_surds_simplify_s5_explanation">12 es 4 × 3, y √4 es exactamente 2.</string>
     <string name="learn_arithmetic_surds_simplify_s6_question">Tres de estas todavía esconden un factor cuadrado.</string>
@@ -2238,7 +2238,7 @@
     <string name="learn_arithmetic_bounds_calculating_s2_l3">Cada tabla mide menos de 45 cm.</string>
     <string name="learn_arithmetic_bounds_calculating_s2_l4">Dos de esas se quedan por debajo de 90 cm.</string>
     <string name="learn_arithmetic_bounds_calculating_s2_result">de 70 cm a algo menos de 90 cm</string>
-    <string name="learn_arithmetic_bounds_calculating_s3_body">Para una suma, coge las dos cotas superiores para llegar lo más alto posible, y las dos cotas inferiores para llegar lo más bajo posible.</string>
+    <string name="learn_arithmetic_bounds_calculating_s3_body">Para una suma, toma las dos cotas superiores para llegar lo más alto posible, y las dos cotas inferiores para llegar lo más bajo posible.</string>
     <string name="learn_arithmetic_bounds_calculating_s4_question">Dos estantes, cada uno de 50 cm redondeado a los 10 cm más próximos, se ponen uno detrás de otro. ¿Hasta dónde pueden llegar?</string>
     <string name="learn_arithmetic_bounds_calculating_s4_explanation">Cada estante se queda justo antes de 55, así que los dos se quedan justo antes de 110 sin llegar nunca.</string>
     <string name="learn_arithmetic_bounds_calculating_s5_question">Un viaje es de 120 km redondeado a los 10 km más próximos. ¿Cuál es su cota inferior, en kilómetros?</string>
@@ -2303,8 +2303,8 @@
     <string name="learn_unit_geometry_flat_shapes_q6_o4">Tiene un borde curvo</string>
     <string name="learn_unit_geometry_flat_shapes_q6_explanation">Los lados iguales están enfrentados. Solo un cuadrado tiene los cuatro iguales.</string>
     <string name="learn_unit_geometry_solid_shapes_title">Cuerpos geométricos</string>
-    <string name="learn_unit_geometry_solid_shapes_summary">Caras, aristas y vértices en formas que puedes coger.</string>
-    <string name="learn_g12_geometry_solid_shapes_title">Formas que puedes coger</string>
+    <string name="learn_unit_geometry_solid_shapes_summary">Caras, aristas y vértices en formas que puedes sostener.</string>
+    <string name="learn_g12_geometry_solid_shapes_title">Formas que puedes sostener</string>
     <string name="learn_g12_geometry_solid_shapes_summary">Caras, aristas y vértices.</string>
     <string name="learn_g12_geometry_solid_shapes_s1_body">Los cuerpos ocupan espacio, así que tienen parte delantera y trasera además de la de arriba.</string>
     <string name="learn_g12_geometry_solid_shapes_s2_body">Las caras son las partes planas, las aristas son donde se juntan dos caras, y los vértices son donde se juntan las aristas.</string>
@@ -2404,7 +2404,7 @@
     <string name="learn_geometry_quadrilaterals_triangles_s6_o3">Solo si es isósceles</string>
     <string name="learn_geometry_quadrilaterals_triangles_s6_o4">Solo si se dibuja bastante grande</string>
     <string name="learn_geometry_quadrilaterals_triangles_s6_explanation">Dos ángulos rectos ya se gastan los 180 enteros y no dejan nada para el tercero.</string>
-    <string name="learn_geometry_quadrilaterals_family_title">El árbol de familia</string>
+    <string name="learn_geometry_quadrilaterals_family_title">El árbol genealógico</string>
     <string name="learn_geometry_quadrilaterals_family_summary">Una misma forma puede llevar varios nombres a la vez.</string>
     <string name="learn_geometry_quadrilaterals_family_s1_body">Los nombres de los cuadriláteros se meten unos dentro de otros en vez de excluirse. Todo cuadrado es también un rectángulo y también un rombo.</string>
     <string name="learn_geometry_quadrilaterals_family_s2_explanation">Esa es la definición de rombo, y un cuadrado es el caso especial con ángulos rectos.</string>
@@ -2428,7 +2428,7 @@
     <string name="learn_unit_geometry_quadrilaterals_q5_o1">Es un rectángulo y un rombo</string>
     <string name="learn_unit_geometry_quadrilaterals_q5_o2">Es un trapecio y nada más</string>
     <string name="learn_unit_geometry_quadrilaterals_q5_o4">Tiene tres ángulos rectos</string>
-    <string name="learn_unit_geometry_quadrilaterals_q5_explanation">Cumple las dos definiciones a la vez, y para eso está el árbol de familia.</string>
+    <string name="learn_unit_geometry_quadrilaterals_q5_explanation">Cumple las dos definiciones a la vez, y para eso está el árbol genealógico.</string>
     <string name="learn_unit_geometry_quadrilaterals_q6_prompt">Cada ángulo de un triángulo equilátero mide...</string>
     <string name="learn_unit_geometry_symmetry_title">Simetría</string>
     <string name="learn_unit_geometry_symmetry_summary">Ejes de simetría, simetría de giro y dónde aparecen las dos.</string>
@@ -2458,7 +2458,7 @@
     <string name="learn_geometry_symmetry_rotational_s6_explanation">Cada lado puede ocupar el sitio del anterior.</string>
     <string name="learn_geometry_symmetry_around_title">Simetría a la vista</string>
     <string name="learn_geometry_symmetry_around_summary">Letras y formas de todos los días.</string>
-    <string name="learn_geometry_symmetry_around_s1_body">Las letras, las hojas y las caras llevan simetría, y esa es buena parte de la razón por la que se ven bien.</string>
+    <string name="learn_geometry_symmetry_around_s1_body">Las letras, las hojas y las caras tienen simetría, y esa es buena parte de la razón por la que se ven bien.</string>
     <string name="learn_geometry_symmetry_around_s3_body">Algunas formas se doblan por un lado pero no por el otro. Un triángulo isósceles tiene exactamente un eje, que baja recto desde su vértice distinto.</string>
     <string name="learn_geometry_symmetry_around_s4_question">¿Qué letra mayúscula tiene un eje de simetría horizontal?</string>
     <string name="learn_geometry_symmetry_around_s4_explanation">Dobla la E por la mitad y el brazo de arriba cae sobre el de abajo.</string>
@@ -2669,7 +2669,7 @@
     <string name="learn_g910_geometry_similarity_s6_explanation">Todo cuadrado tiene cuatro ángulos rectos y cuatro lados iguales, así que solo puede cambiar el factor. Un rectángulo largo y uno corto no coinciden.</string>
     <string name="learn_geometry_similarity_area_title">Escalar el área y el volumen</string>
     <string name="learn_geometry_similarity_area_summary">La longitud por k, el área por k al cuadrado, el volumen por k al cubo.</string>
-    <string name="learn_geometry_similarity_area_s1_body">El área no se escala como la longitud: duplica los lados y te salen cuatro veces los cuadrados.</string>
+    <string name="learn_geometry_similarity_area_s1_body">El área no se escala como la longitud: duplica los lados y obtienes el cuádruple de cuadrados.</string>
     <string name="learn_geometry_similarity_area_s1_formula">longitud x k, área x k², volumen x k³</string>
     <string name="learn_geometry_similarity_area_s2_question">A una forma se le aplica una homotecia de factor 4. Su área queda multiplicada por...</string>
     <string name="learn_geometry_similarity_area_s2_explanation">El área se escala con el cuadrado del factor.</string>
@@ -2679,7 +2679,7 @@
     <string name="learn_geometry_similarity_area_s4_explanation">Tres direcciones, cada una tres veces mayor.</string>
     <string name="learn_geometry_similarity_area_s5_body">También se lee al revés. Si dos áreas están en la razón 9 : 1, las longitudes están en la razón 3 : 1.</string>
     <string name="learn_geometry_similarity_area_s6_question">Dos cuerpos semejantes tienen volúmenes de 8 cm³ y 64 cm³. ¿Cuál es el factor de escala?</string>
-    <string name="learn_geometry_similarity_area_s6_explanation">Los volúmenes se llevan 8 veces, y la raíz cúbica de 8 es 2.</string>
+    <string name="learn_geometry_similarity_area_s6_explanation">Un volumen es 8 veces el otro, y la raíz cúbica de 8 es 2.</string>
     <string name="learn_geometry_similarity_using_title">Usar triángulos semejantes</string>
     <string name="learn_geometry_similarity_using_summary">Un par de lados fija todos los demás.</string>
     <string name="learn_geometry_similarity_using_s1_body">Dos triángulos con los mismos ángulos tienen que ser semejantes, así que un solo par de lados fija todas las demás longitudes entre ellos.</string>
@@ -2689,7 +2689,7 @@
     <string name="learn_geometry_similarity_using_s4_question">Un palo de 2 m proyecta una sombra de 3 m. Un árbol proyecta a la vez una sombra de 30 m. ¿Cuánto mide el árbol, en metros?</string>
     <string name="learn_geometry_similarity_using_s4_explanation">La sombra es diez veces más larga, así que el árbol es diez veces más alto que el palo.</string>
     <string name="learn_geometry_similarity_using_s5_body">Las sombras, los mapas y los planos a escala son todos la misma idea: un solo factor aplicado a todas las longitudes del dibujo.</string>
-    <string name="learn_geometry_similarity_using_s6_explanation">Las áreas se llevan 2.25 veces, y la raíz cuadrada de 2.25 es 1.5.</string>
+    <string name="learn_geometry_similarity_using_s6_explanation">Un área es 2.25 veces la otra, y la raíz cuadrada de 2.25 es 1.5.</string>
     <string name="learn_unit_geometry_similarity_q1_prompt">Dos formas semejantes tienen factor de escala 3. Sus áreas se diferencian en un factor de...</string>
     <string name="learn_unit_geometry_similarity_q1_explanation">El área se escala con el cuadrado.</string>
     <string name="learn_unit_geometry_similarity_q3_prompt">A un cuerpo se le aplica una homotecia de factor 2. Su volumen queda multiplicado por...</string>
@@ -2697,7 +2697,7 @@
     <string name="learn_unit_geometry_similarity_q4_prompt">¿Qué pareja tiene que ser siempre semejante?</string>
     <string name="learn_unit_geometry_similarity_q4_o4">Dos cometas cualesquiera</string>
     <string name="learn_unit_geometry_similarity_q4_explanation">Entre dos cuadrados lo único que puede cambiar es el factor de escala.</string>
-    <string name="learn_unit_geometry_similarity_q5_explanation">Las áreas se llevan 2.25 veces, y 1.5 al cuadrado es 2.25.</string>
+    <string name="learn_unit_geometry_similarity_q5_explanation">Un área es 2.25 veces la otra, y 1.5 al cuadrado es 2.25.</string>
     <string name="learn_unit_geometry_similarity_q6_prompt">A un triángulo 3-4-5 se le aplica una homotecia de factor 4. ¿Cuánto mide su lado más largo?</string>
     <string name="learn_unit_geometry_transformations_title">Transformaciones</string>
     <string name="learn_unit_geometry_transformations_summary">Deslizar, voltear, girar y cambiar de tamaño, y qué conserva cada una.</string>
@@ -2773,7 +2773,7 @@
     <string name="learn_geometry_circle_theorems_cyclic_s6_question">Dando la vuelta a un cuadrilátero inscrito, tres ángulos miden 70, 100 y 110. ¿Cuánto mide el cuarto?</string>
     <string name="learn_geometry_circle_theorems_cyclic_s6_explanation">El 70 y el 110 ya forman una pareja de opuestos, así que el cuarto ángulo hace pareja con el 100.</string>
     <string name="learn_geometry_circle_theorems_tangents_title">Tangentes</string>
-    <string name="learn_geometry_circle_theorems_tangents_summary">Tocar una sola vez y cortar el radio en ángulo recto.</string>
+    <string name="learn_geometry_circle_theorems_tangents_summary">Tocar una sola vez y cortar al radio en ángulo recto.</string>
     <string name="learn_geometry_circle_theorems_tangents_s1_body">Una tangente toca la circunferencia en un solo punto y nunca la cruza.</string>
     <string name="learn_geometry_circle_theorems_tangents_s2_body">Una tangente siempre corta en ángulo recto al radio trazado hasta ese punto.</string>
     <string name="learn_geometry_circle_theorems_tangents_s2_formula">tangente corta al radio a 90</string>
@@ -2807,7 +2807,7 @@
     <string name="learn_shapeguide_curves_title">Formas redondas</string>
     <string name="learn_shapeguide_curves_blurb">Las formas que no se describen contando lados rectos.</string>
     <string name="learn_shapeguide_solids_title">Cuerpos geométricos</string>
-    <string name="learn_shapeguide_solids_blurb">Formas que puedes coger con la mano. Una cara es un lado plano y una arista es donde se juntan dos caras.</string>
+    <string name="learn_shapeguide_solids_blurb">Formas que puedes sostener en la mano. Una cara es un lado plano y una arista es donde se juntan dos caras.</string>
     <string name="learn_shape_triangle_name">Triángulo</string>
     <string name="learn_shape_quadrilateral_name">Cuadrilátero</string>
     <string name="learn_shape_pentagon_name">Pentágono</string>
